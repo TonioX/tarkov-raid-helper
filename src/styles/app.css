@@ -48,7 +48,7 @@ h3 { font-size: 1rem; font-weight: 700; }
 
 /* Player profile */
 .profile { position: sticky; top: var(--nav); z-index: 20; height: var(--profile); display: flex; align-items: center; gap: 24px; padding: 0 20px; background: var(--raised); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: thin; white-space: nowrap; }
-.profile ul { display: flex; gap: 14px; margin-left: auto; }
+.profile ul { display: flex; gap: 10px; margin-left: auto; }
 .profile li { display: flex; align-items: center; gap: 5px; }
 .profile label { display: flex; align-items: center; gap: 8px; }
 .profile select, .profile input[type='number'] { height: 32px; padding: 0 5px; background: var(--ground); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
@@ -56,6 +56,19 @@ h3 { font-size: 1rem; font-weight: 700; }
 .profile-toggle { cursor: pointer; }
 .profile-toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--amber); }
 .profile-toggle b { color: var(--amber); font-variant-numeric: tabular-nums; }
+
+/* Backup */
+.profile > .button { padding: 3px 12px; }
+.backup { width: min(520px, calc(100vw - 32px)); padding: 24px; background: var(--raised); color: var(--bone); border: 1px solid var(--edge); white-space: normal; }
+.backup[open], .backup-confirm { display: grid; gap: 14px; }
+.backup::backdrop { background: oklch(0.1 0 0 / .7); }
+.backup h2 { font-size: 2rem; }
+.backup .button { cursor: pointer; }
+.backup .button:focus-within { outline: 2px solid var(--amber); outline-offset: 2px; }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.backup-done { color: var(--sage); font-weight: 600; }
+.button.is-primary { background: var(--bone); color: var(--ground); font-weight: 600; }
+.button.is-primary:hover { background: var(--amber); }
 
 /* Controls */
 .button { display: inline-block; padding: 7px 14px; border: 1px solid var(--edge); background: none; text-decoration: none; }

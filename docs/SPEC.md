@@ -53,6 +53,8 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 
 **Progression** (dans le navigateur, `localStorage`) : chaque quête est à faire, en cours ou terminée. La faction est un réglage global.
 
+**Sauvegarde** : export et import d'un fichier JSON (progression, profil, faction). L'import montre le contenu du fichier et demande confirmation avant de remplacer. Un fichier illisible, étranger ou d'une version plus récente est refusé sans rien modifier.
+
 ## 4. Règles de calcul des objets
 
 1. Une quête demande souvent de *trouver* puis de *remettre* le même objet : compté une seule fois.
@@ -101,4 +103,4 @@ Points d'extension :
 
 ## 7. Pistes suivantes
 
-Export de la progression, mise à jour planifiée des données, planque et troc.
+Mise à jour planifiée des données, planque et troc.

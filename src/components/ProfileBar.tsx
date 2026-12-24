@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { BackupDialog } from './BackupDialog.tsx'
 import { isAvailable, MAX_LEVEL } from '../domain/availability.ts'
 import { forFaction, statusOf } from '../domain/filter.ts'
 import { useI18n } from '../i18n/index.tsx'
@@ -71,6 +72,7 @@ export function ProfileBar() {
         <NumberField label={t.profile.level} value={profile.level} min={1} max={MAX_LEVEL}
           onChange={(level) => setProfile({ level })} />
       </label>
+      <BackupDialog />
       <ul>
         {fields.map(({ trader, level, reputation }) => (
           <li key={trader.slug}>

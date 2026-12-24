@@ -1,43 +1,24 @@
 import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { MAX_LEVEL, type Profile } from '../domain/availability.ts'
-import type { FactionChoice, Progress, Status } from '../domain/filter.ts'
+import type { Profile } from '../domain/availability.ts'
+import type { FactionChoice, Status } from '../domain/filter.ts'
+import { sanitize, type Saved } from '../domain/save.ts'
 
 const KEY = 'tarkov-raid-helper/v1'
-
-interface Saved {
-  progress: Progress
-  faction: FactionChoice
-  profile: Profile
-  availableOnly: boolean
-}
 
 interface ProgressState extends Saved {
   setStatus: (ids: string[], status: Status) => void
   setFaction: (faction: FactionChoice) => void
   setProfile: (change: Partial<Profile>) => void
   setAvailableOnly: (on: boolean) => void
+  /** Replaces progress, faction and profile. */
+  restore: (saved: Pick<Saved, 'progress' | 'faction' | 'profile'>) => void
 }
-
-const numbers = (value: unknown): Record<string, number> =>
-  Object.fromEntries(Object.entries(value && typeof value === 'object' ? value : {})
-    .filter((e): e is [string, number] => Number.isFinite(e[1])))
 
 function parse(raw: string | null): Saved {
   try {
-    const saved = JSON.parse(raw ?? '{}') ?? {}
-    const level = Math.round(saved.profile?.level)
-    return {
-      progress: saved.progress && typeof saved.progress === 'object' ? saved.progress : {},
-      faction: ['BEAR', 'USEC'].includes(saved.faction) ? saved.faction : 'all',
-      profile: {
-        level: level >= 1 && level <= MAX_LEVEL ? level : 1,
-        loyalty: numbers(saved.profile?.loyalty),
-        reputation: numbers(saved.profile?.reputation),
-      },
-      availableOnly: saved.availableOnly === true,
-    }
+    return sanitize(JSON.parse(raw ?? 'null'))
   } catch {
-    return parse(null)
+    return sanitize(null)
   }
 }
 
@@ -90,6 +71,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setFaction: (faction) => update((s) => ({ ...s, faction })),
     setProfile: (change) => update((s) => ({ ...s, profile: { ...s.profile, ...change } })),
     setAvailableOnly: (availableOnly) => update((s) => ({ ...s, availableOnly })),
+    restore: ({ progress, faction, profile }) => update((s) => ({ ...s, progress, faction, profile })),
   }), [saved, update])
 
   return <ProgressContext value={value}>{children}</ProgressContext>

@@ -7,6 +7,7 @@ import { ancestors, buildGraph, descendants, findCycle, requiredCompletions } fr
 import { keyNeeds, questNeeds, sumNeeds } from '../src/domain/needs.ts'
 import geometries from '../src/data/map-geometry.json'
 import { contains, floorOf, rotate, type MapGeometry } from '../src/domain/geometry.ts'
+import { fromFile, sanitize, toFile, type Saved } from '../src/domain/save.ts'
 import type { Dataset, Objective, PrereqStatus, Quest } from '../src/domain/types.ts'
 
 const objective = (o: Partial<Objective>): Objective =>
@@ -252,5 +253,36 @@ describe('availability', () => {
       }
     }
     expect(mine.filter((q) => !progress[q.id]).map((q) => q.slug)).toEqual([])
+  })
+})
+
+describe('backup', () => {
+  const saved: Saved = {
+    progress: { a: 'done', b: 'active' },
+    faction: 'USEC',
+    profile: { level: 23, loyalty: { prapor: 3 }, reputation: { fence: -1.5 } },
+    availableOnly: true,
+  }
+  const now = new Date('2026-12-24T12:00:00Z')
+
+  it('restores what was exported', () => {
+    expect(fromFile(toFile(saved, now), new Set(['a', 'b']))).toEqual({
+      saved: { progress: saved.progress, faction: 'USEC', profile: saved.profile }, exportedAt: now, unknown: 0,
+    })
+  })
+  it('skips and counts quests that no longer exist', () => {
+    expect(fromFile(toFile(saved, now), new Set(['a']))).toMatchObject({ saved: { progress: { a: 'done' } }, unknown: 1 })
+  })
+  it('refuses anything else', () => {
+    const none = new Set<string>()
+    for (const text of ['', '{oops']) expect(fromFile(text, none)).toBe('unreadable')
+    for (const text of ['null', '[]', '42', '{"progress":{}}']) expect(fromFile(text, none)).toBe('foreign')
+    expect(fromFile(toFile(saved, now).replace('"version": 1', '"version": 2'), none)).toBe('newer')
+  })
+  it('cleans damaged values', () => {
+    expect(sanitize({ progress: { a: 'done', b: 'hacked', c: 1 }, faction: 'X', profile: { level: 999, loyalty: { p: '4', q: 2 } } }))
+      .toEqual({
+        progress: { a: 'done' }, faction: 'all', profile: { level: 1, loyalty: { q: 2 }, reputation: {} }, availableOnly: false,
+      })
   })
 })

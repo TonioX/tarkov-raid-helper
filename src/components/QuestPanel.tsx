@@ -210,7 +210,7 @@ export function QuestPanel({ slug }: { slug: string }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') navigate(href(null), { preventScrollReset: true })
+      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) navigate(href(null), { preventScrollReset: true })
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

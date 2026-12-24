@@ -3,7 +3,7 @@
    gives both numbers per quest, which is enough to name every variable.
    It also gives the level of quests for which the source says nothing: without
    it they would be missing from those counts. */
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { API, GAME_MODE, LOYALTY_FILE } from './config.ts'
 
 const WIKI = 'https://escapefromtarkov.fandom.com/api.php'
@@ -59,8 +59,20 @@ for (const { variable, count, trader, title } of wanted) {
   if (level && field(pages.get(title)!, 'LL quests') === count) set.add(`${trader}:${level}`)
 }
 
-const variables: Record<string, { trader: string; level: number }> = {}
+interface Loyalty {
+  variables: Record<string, { trader: string; level: number }>
+  quests: Record<string, number>
+}
+// What an emptied or missing wiki page no longer says is still known from last time.
+const before: Loyalty = await readFile(LOYALTY_FILE, 'utf8').then(JSON.parse, () => ({ variables: {}, quests: {} }))
+
+const variables: Loyalty['variables'] = {}
 for (const [variable, matches] of [...found].sort(([a], [b]) => a.localeCompare(b))) {
+  const known = before.variables[variable]
+  if (matches.size !== 1 && known) {
+    variables[variable] = known
+    continue
+  }
   if (matches.size !== 1) {
     console.warn(`${variable} : ${matches.size ? `ambigu (${[...matches].join(', ')})` : 'absent du wiki'}, laissée inexpliquée`)
     continue
@@ -69,12 +81,13 @@ for (const [variable, matches] of [...found].sort(([a], [b]) => a.localeCompare(
   variables[variable] = { trader: trader!, level: Number(level) }
 }
 
-const quests: Record<string, number> = {}
+const quests: Loyalty['quests'] = {}
 for (const task of Object.values<any>(tasks)) {
   const title = pageTitle(task)
   const inSource = task.traderRequirements.some((r: any) => r.requirementType === 'level' && r.trader === task.trader)
     || (task.otherRequirements ?? []).some((r: any) => variables[r.variableId])
-  const level = title && !inSource ? field(pages.get(title)!, 'LL requirement') : NaN
+  if (inSource) continue
+  const level = (title && field(pages.get(title)!, 'LL requirement')) || before.quests[task.id]
   if (level) quests[task.id] = level
 }
 

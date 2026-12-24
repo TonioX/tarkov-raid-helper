@@ -32,6 +32,10 @@ La génération échoue, sans toucher aux fichiers existants, si : une requête 
 - Certaines quêtes existent en double, une par faction (BEAR, USEC).
 - Variantes de carte (Point zéro 21+, Usine de nuit) : masquées quand la carte de base est aussi concernée, affichées sinon.
 
+### Mise à jour automatique
+
+Chaque nuit à 03:17 UTC : niveaux du wiki, données, tests, puis commit et publication si les quêtes ont changé. Si le wiki est indisponible, les niveaux déjà connus sont gardés. Si l'API ou un test échoue, rien n'est publié et GitHub prévient par e-mail. La date affichée sur le site est celle du dernier changement.
+
 ## 3. Vues
 
 | Route | Contenu |
@@ -103,4 +107,4 @@ Points d'extension :
 
 ## 7. Pistes suivantes
 
-Mise à jour planifiée des données, planque et troc.
+Planque et troc.

@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
+import type { Dataset } from '../src/domain/types.ts'
 import { findCycle } from '../src/domain/graph.ts'
 import { API, GAME_MODE, LANGS, LOYALTY_FILE, MIN_QUESTS, outputFor } from './config.ts'
 import { transform } from './transform.ts'
@@ -56,8 +57,23 @@ for (const { quests } of datasets) {
   if (cycle) throw new Error(`Cycle de prérequis : ${cycle.join(' > ')}`)
 }
 
+/** The dates change on every run: only the rest tells whether the game did. */
+const contentOf = ({ meta: _, ...content }: Dataset) => JSON.stringify(content)
+
+async function isUnchanged(output: string, dataset: Dataset): Promise<boolean> {
+  try {
+    return contentOf(JSON.parse(await readFile(output, 'utf8'))) === contentOf(dataset)
+  } catch {
+    return false // Missing or damaged file: write it.
+  }
+}
+
 for (const dataset of datasets) {
   const output = outputFor(dataset.meta.lang)
+  if (await isUnchanged(output, dataset)) {
+    console.log(`${output} : aucun changement`)
+    continue
+  }
   const json = JSON.stringify(dataset)
   await mkdir(dirname(output), { recursive: true })
   await writeFile(output, json)

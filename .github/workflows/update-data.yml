@@ -1,0 +1,50 @@
+name: Update quest data
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # Every night, 03:17 UTC.
+  workflow_dispatch:
+
+permissions:
+  contents: write # Commit the new data.
+  actions: write # Start the deployment.
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The wiki only completes the data: when it is down, the known levels are kept.
+      - run: npm run loyalty
+        continue-on-error: true
+      - run: npm run data
+      - run: npm test
+      - name: Publish if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add public/data scripts/loyalty.json
+          if git diff --cached --quiet; then
+            echo "No change in the quests." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: update PvE quests"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made with this token starts no workflow, so ask for the deployment.
+          gh workflow run deploy.yml --ref main

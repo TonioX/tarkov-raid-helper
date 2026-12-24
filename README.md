@@ -18,6 +18,7 @@ npm run dev
 | `npm run dev` | serveur de développement |
 | `npm run data` | récupère les dernières quêtes PvE et régénère `public/data/quests.fr.json` et `quests.en.json` |
 | `npm run loyalty` | retrouve via le wiki les conditions de niveau de marchand ; à lancer si `npm run data` le demande |
+| `npm run layouts` | met à jour la disposition des compartiments des gilets et sacs |
 | `npm run maps` | met à jour les fonds de carte et leur géométrie |
 | `npm test` | tests des calculs et du fichier de données |
 | `npm run build` | vérification des types et site statique dans `dist/` |
@@ -41,5 +42,7 @@ Périmètre, règles de calcul, architecture et points d'extension : [docs/SPEC.
 Fonds de carte : [tarkov-dev-svg-maps](https://github.com/the-hideout/tarkov-dev-svg-maps), licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), **usage commercial interdit**.
 
 Niveaux de marchand et nombres de quêtes requis : [wiki Escape from Tarkov](https://escapefromtarkov.fandom.com).
+
+Disposition des compartiments : [tarkov-dev](https://github.com/the-hideout/tarkov-dev), licence MIT.
 
 Données et images : [tarkov.dev](https://tarkov.dev). Projet non affilié à Battlestate Games.

@@ -1,3 +1,5 @@
+import type { Size } from './pack.ts'
+
 export type Slot =
   | 'primary' | 'sidearm' | 'melee' | 'grenade' | 'launcher'
   | 'body' | 'carrier' | 'rig' | 'head' | 'headset' | 'face' | 'eyes' | 'backpack'
@@ -22,6 +24,7 @@ export interface GearItem {
   short: string
   icon: string
   slot: Slot
+  /** Empty for knives, which are not sold. */
   offers: Offer[]
   /** Armor class, storage cells, penetration or healing points, depending on the slot. */
   power: number
@@ -29,7 +32,26 @@ export interface GearItem {
   /** Automatic weapon fit as a default choice. */
   allround?: true
   cures?: string[]
+  /** Weapon category of the source, such as "shotgun". */
+  kind?: string
+  /** Background color of the item in the game. */
+  tint?: string
+  /** Cells taken in the inventory. */
+  size: Size
+  /** Compartments of a rig or backpack. */
+  grids?: Size[]
+  /** Column and row of each compartment, in cells. */
+  layout?: Array<[col: number, row: number]>
+  /** Magazine delivered with a weapon. `fixed` ones stay on it. */
+  magazine?: { short: string; icon: string; size: Size; capacity: number; tint?: string; fixed?: true }
+  /** Headset that only clips onto a helmet. */
+  mounted?: true
+  /** `base` of the clothing that cannot be worn together with this. */
+  conflicts?: string[]
 }
+
+export const clash = (a: GearItem, b: GearItem): boolean =>
+  !!a.conflicts?.includes(b.base) || !!b.conflicts?.includes(a.base)
 
 export interface GearData {
   items: GearItem[]

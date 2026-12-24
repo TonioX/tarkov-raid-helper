@@ -1,5 +1,5 @@
 import { hasMet, type Situation } from './availability.ts'
-import type { GearData, GearItem, Offer, Slot } from './gear.ts'
+import { clash as conflict, type GearData, type GearItem, type Offer, type Slot } from './gear.ts'
 import { descendants } from './graph.ts'
 import type { Objective, Quest } from './types.ts'
 
@@ -193,7 +193,9 @@ export function planRaid(entries: Entry[], data: GearData, s: Situation, budget:
       barred.push(slot)
       return
     }
-    const found = choose(items.filter((i) => !forbidden.has(i.base)), s, budget)
+    const others = [...worn.values()].flatMap((g) => sellers.get(g.id) ?? [])
+    const found = choose(items.filter((i) =>
+      !forbidden.has(i.base) && !i.mounted && !others.some((o) => conflict(o, i))), s, budget)
     if (!found) return
     const pick: GearPick = { slot: found.item.slot, id: found.item.base, buy: found, uses: [] }
     for (const place of places(found.item.slot)) worn.set(place, pick)

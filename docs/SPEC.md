@@ -44,6 +44,7 @@ Chaque nuit à 03:17 UTC : niveaux du wiki, données, tests, puis commit et publ
 | `/arbre` | Graphe des prérequis d'un marchand, de tous, ou de la chaîne d'une seule quête |
 | `/cartes/:carte` | Carte interactive, puis quêtes d'une carte, limitées aux objectifs qui s'y déroulent, avec clés et matériel à emporter |
 | `/raid/:carte` | Préparation d'un raid : quêtes proposées, équipement, objets à emporter et à rapporter |
+| `/equipement` | Roulette : tirage au sort d'un équipement complet |
 | `/objets` | Objets nécessaires, quantités cumulées, part « trouvé en raid », quêtes concernées |
 
 **Fiche de quête** : panneau ouvert par `?quete=<slug>` dans toutes les vues, donc partageable. Elle montre marchand, niveau, faction, cartes, objectifs et leurs conditions, objets et quantités, clés, prérequis, quêtes débloquées, causes d'échec, récompenses, lien wiki.
@@ -88,10 +89,21 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 - **Tenue** : ce que les quêtes imposent ou interdisent. Une interdiction générale (« sans armure ») laisse la place vide.
 - **Complément** : ce que les marchands vendent au niveau du joueur, déblocages par quête compris. « Le meilleur » : classe, pénétration ou capacité la plus haute. « Économique » : le moins cher au-dessus d'un minimum (classe 3, pénétration 20).
 - **Conflits** : arme sans place, tenue ou horaire incompatible, signalés quête par quête.
-- Non pris en compte : marché aux puces, trocs, objets déjà dans la planque, compatibilité casque et audio. Les armes sont les modèles complets des marchands ; une plaque ou un module supplémentaire n'est pas chiffré.
+- Non pris en compte : marché aux puces, trocs, objets déjà dans la planque. Les armes sont les modèles complets des marchands ; une plaque ou un module supplémentaire n'est pas chiffré.
 - Données : `public/data/gear.<langue>.json`, chargé seulement par cette vue.
 
-## 7. Architecture
+## 7. Roulette d'équipement
+
+- Tirage d'un équipement complet parmi ce que les marchands vendent : au niveau du joueur, ou tout le stock.
+- **Cohérence** : munitions du calibre de l'arme, incompatibilités casque, audio, masque et lunettes de la source, pas d'armure sous un porte-plaques. Le style (fauché, solide, blindé) fixe la tranche de prix commune à tout l'équipement ; « Hasard » en choisit un.
+- **Cadenas** : garde un objet, le reste s'y adapte.
+- **Écran** : repris de l'écran d'équipement du jeu. Les grilles du gilet et du sac sont les vraies, à leur place (relevé de tarkov.dev, `scripts/grid-layouts.json` ; un objet absent du relevé est disposé automatiquement) ; chargeurs, grenade et soins y sont rangés. Un porte-plaques occupe l'emplacement du gilet tactique.
+- **Couteau** : choisi par le joueur et mémorisé dans le navigateur, car il dépend de l'édition du jeu. Ni tiré, ni dans le lien. Brassard et plaque sont absents.
+- **Rareté** : rang de prix parmi les objets du même emplacement.
+- Nom d'opération, commentaire et défi dépendent seulement du tirage, donc identiques pour qui ouvre le lien (`?kit=`).
+- **Animation** : rouleaux arrêtés l'un après l'autre, arme en dernier ; un second appui arrête tout. Sans animation si le système demande moins de mouvement.
+
+## 8. Architecture
 
 ```
 scripts/build-data.ts   téléchargement, écriture
@@ -116,6 +128,6 @@ Points d'extension :
 - **Autre mode** : `scripts/config.ts`.
 - **Changement de l'API** : seul `scripts/transform.ts` est touché.
 
-## 8. Pistes suivantes
+## 9. Pistes suivantes
 
 Planque et troc.

@@ -10,7 +10,7 @@ const MEDICAL: Slot[] = ['medkit', 'heavyBleed', 'fracture', 'painkiller', 'surg
 
 /** Pictures are keyed by address, so a previous item never lingers while the next one loads.
     Icons are 64 px wide: tiles need the large picture of the same item. */
-const large = (icon: string) => icon.replace(/-icon\.webp$/, '-512.webp')
+export const large = (icon: string) => icon.replace(/-icon\.webp$/, '-512.webp')
 
 function useShown(pick: { id: string; buy?: Purchase }) {
   const known = useData().items[pick.id]

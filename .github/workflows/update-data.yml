@@ -26,8 +26,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # The wiki only completes the data: when it is down, the known levels are kept.
+      # These two only complete the data: when a source is down, the last known file is kept.
       - run: npm run loyalty
+        continue-on-error: true
+      - run: npm run layouts
         continue-on-error: true
       - run: npm run data
       - run: npm test
@@ -35,7 +37,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add public/data scripts/loyalty.json
+          git add public/data scripts/loyalty.json scripts/grid-layouts.json
           if git diff --cached --quiet; then
             echo "No change in the quests." >> "$GITHUB_STEP_SUMMARY"
             exit 0

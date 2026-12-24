@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { findCycle } from '../src/domain/graph.ts'
-import { API, GAME_MODE, gearOutputFor, LANGS, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, outputFor } from './config.ts'
+import { API, GAME_MODE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, outputFor } from './config.ts'
 import { gearData } from './gear.ts'
 import { transform } from './transform.ts'
 
@@ -32,6 +32,7 @@ const [raw, strings] = await Promise.all([
 const [tasks, traders, maps, items] = raw
 const byLang = new Map(strings)
 const loyalty = JSON.parse(await readFile(LOYALTY_FILE, 'utf8'))
+const layouts = JSON.parse(await readFile(LAYOUTS_FILE, 'utf8'))
 const generatedAt = new Date().toISOString()
 
 const datasets = LANGS.map(({ lang, alt }) => {
@@ -72,7 +73,7 @@ async function save(output: string, content: object, summary: string) {
   console.log(`${output} : ${summary}, ${Math.round(json.length / 1024)} Ko`)
 }
 
-const stocks = LANGS.map(({ lang }) => ({ lang, gear: gearData(items, tasks, traders, byLang.get(lang)![3]) }))
+const stocks = LANGS.map(({ lang }) => ({ lang, gear: gearData(items, tasks, traders, byLang.get(lang)![3], layouts) }))
 if (stocks[0]!.gear.items.length < MIN_GEAR) {
   throw new Error(`Seulement ${stocks[0]!.gear.items.length} équipements en vente, fichiers non modifiés.`)
 }

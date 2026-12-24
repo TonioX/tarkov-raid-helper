@@ -19,5 +19,6 @@ export const views: View[] = [
   { to: '/arbre', path: '/arbre', label: 'tree', component: lazy(() => import('./TreeView.tsx')) },
   { to: '/cartes', path: '/cartes/:carte?', label: 'maps', component: MapsView },
   { to: '/raid', path: '/raid/:carte?', label: 'raid', component: lazy(() => import('./RaidView.tsx')) },
+  { to: '/equipement', path: '/equipement', label: 'gear', component: lazy(() => import('./GearView.tsx')) },
   { to: '/objets', path: '/objets', label: 'items', component: ItemsView },
 ]

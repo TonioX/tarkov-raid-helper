@@ -8,6 +8,9 @@ export const gearOutputFor = (lang: string) => `public/data/gear.${lang}.json`
 /** Meaning of the source's opaque variables, written by build-loyalty.ts. */
 export const LOYALTY_FILE = 'scripts/loyalty.json'
 
+/** Position of the compartments of rigs and backpacks, written by build-layouts.ts. */
+export const LAYOUTS_FILE = 'scripts/grid-layouts.json'
+
 /** Fewer quests than this means a broken source, not a game change. */
 export const MIN_QUESTS = 300
 export const MIN_GEAR = 150

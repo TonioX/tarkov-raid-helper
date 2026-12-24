@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { arrange } from '../scripts/gear.ts'
 import { hideVariants } from '../scripts/transform.ts'
 import { hasQuest, isAvailable, isLocked, situation, type Profile } from '../src/domain/availability.ts'
 import { filterQuests, forFaction, type Progress } from '../src/domain/filter.ts'
@@ -8,8 +9,11 @@ import { keyNeeds, questNeeds, sumNeeds } from '../src/domain/needs.ts'
 import geometries from '../src/data/map-geometry.json'
 import { contains, floorOf, rotate, type MapGeometry } from '../src/domain/geometry.ts'
 import { fromFile, sanitize, toFile, type Saved } from '../src/domain/save.ts'
-import type { GearData, GearItem, Slot } from '../src/domain/gear.ts'
+import { clash, type GearData, type GearItem, type Slot } from '../src/domain/gear.ts'
 import { planRaid, suggestQuests, wearOptions } from '../src/domain/raid.ts'
+import { cheapest, decodeKit, encodeKit, rollKit, seedOf, stow, type Loadout, type Style } from '../src/domain/roll.ts'
+import { bestOffer } from '../src/domain/raid.ts'
+import { pack, type Size } from '../src/domain/pack.ts'
 import { objectivesOn } from '../src/domain/spots.ts'
 import type { Dataset, Objective, PrereqStatus, Quest } from '../src/domain/types.ts'
 
@@ -293,7 +297,7 @@ describe('backup', () => {
 
 describe('raid plan', () => {
   const item = (id: string, slot: Slot, power: number, price: number, more: Partial<GearItem> = {}): GearItem =>
-    ({ id, base: id, name: id, short: id, icon: '', slot, power, offers: [{ trader: 'prapor', level: 1, price }], ...more })
+    ({ id, base: id, name: id, short: id, icon: '', slot, power, size: [1, 1], offers: [{ trader: 'prapor', level: 1, price }], ...more })
   const gear: GearData = {
     items: [
       item('ak', 'primary', 0, 500, { caliber: 'c1', allround: true }),
@@ -365,5 +369,104 @@ describe('raid plan', () => {
       expect(p.total).toBeGreaterThan(0)
       for (const g of p.gear) expect(g.buy || data.items[g.id]).toBeTruthy()
     }
+  })
+})
+
+describe('gear roulette', () => {
+  const stock: GearData = JSON.parse(readFileSync('public/data/gear.fr.json', 'utf8'))
+  const quests = load('fr').quests
+  const byId = new Map(stock.items.map((i) => [i.id, i]))
+  const graph = buildGraph(quests)
+  const player = (level: number) => situation(
+    { level: 79, loyalty: Object.fromEntries(load('fr').traders.map((t) => [t.slug, level])), reputation: {} }, {}, 'all', graph)
+  /** Repeatable luck, so that a failure can be reproduced. */
+  const luck = (seed: number) => () => {
+    seed = Math.imul(seed ^ (seed >>> 15), 2246822519) + 0x6d2b79f5 | 0
+    return ((seed ^ (seed >>> 14)) >>> 0) / 4294967296
+  }
+  const check = (kit: Loadout) => {
+    const at = (r: keyof Loadout) => byId.get(kit[r] ?? '')
+    expect(at('primaryAmmo')!.caliber).toBe(at('primary')!.caliber)
+    expect(at('sidearmAmmo')!.caliber).toBe(at('sidearm')!.caliber)
+    expect(at('primary')!.kind).not.toMatch(/launcher/)
+    for (const r of ['primary', 'sidearm', 'back'] as const) {
+      const weapon = at(r)
+      if (weapon && !/shotgun|sniper|marksman/.test(weapon.kind!)) expect(weapon.magazine, weapon.name).toBeDefined()
+    }
+    if (kit.back) expect(at('backAmmo')!.caliber).toBe(at('back')!.caliber)
+    expect(at('rig')).toBeDefined()
+    expect(!!at('body')).toBe(at('rig')!.slot !== 'carrier')
+    const worn = (['head', 'headset', 'face', 'eyes', 'body', 'rig'] as const).flatMap((r) => at(r) ?? [])
+    for (const a of worn) for (const b of worn) if (a !== b) expect(clash(a, b)).toBe(false)
+    for (const r of ['head', 'backpack', 'medkit', 'painkiller'] as const) expect(at(r)).toBeDefined()
+  }
+
+  it.each([1, 2, 3, 4])('always draws a complete and coherent kit (LL%i)', (level) => {
+    const s = player(level)
+    for (let i = 0; i < 200; i++) {
+      const style = (['any', 'poor', 'solid', 'chad'] as Style[])[i % 4]!
+      const kit = rollKit({ gear: stock, offer: (x) => bestOffer(s, x), style, kept: {}, random: luck(i + 1) })
+      check(kit)
+      expect(kit.headset).toBeDefined()
+      for (const id of Object.values(kit)) expect(bestOffer(s, byId.get(id)!)).toBeDefined()
+      const load = stow(kit, stock)
+      expect([...load.rig, ...load.backpack].flat().length).toBeGreaterThan(2)
+    }
+  })
+  it('also works with the whole stock', () => {
+    for (let i = 1; i < 100; i++) check(rollKit({ gear: stock, offer: cheapest, style: 'any', kept: {}, random: luck(i) }))
+  })
+  it('keeps locked items and adapts the rest', () => {
+    const s = player(4)
+    const roll = (kept: Loadout, i: number) =>
+      rollKit({ gear: stock, offer: (x) => bestOffer(s, x), style: 'any', kept, random: luck(i) })
+    for (let i = 1; i < 150; i++) {
+      const first = roll({}, i)
+      const kept: Loadout = i % 2
+        ? { rig: first.rig, headset: first.headset }
+        : { primary: first.primary, primaryAmmo: first.primaryAmmo, eyes: first.eyes }
+      const second = roll(kept, i + 1000)
+      for (const [reel, id] of Object.entries(kept)) if (id) expect(second[reel as keyof Loadout]).toBe(id)
+      check(second)
+    }
+  })
+  it('survives a trip through the link', () => {
+    const s = player(4)
+    const kit = rollKit({ gear: stock, offer: (x) => bestOffer(s, x), style: 'any', kept: {}, random: luck(7) })
+    expect(decodeKit(encodeKit(kit), stock)).toEqual(kit)
+    expect(seedOf(decodeKit(encodeKit(kit), stock)!)).toBe(seedOf(kit))
+    for (const bad of ['', 'x', '.'.repeat(18), encodeKit({ ...kit, primary: kit.head })]) expect(decodeKit(bad, stock)).toBeNull()
+  })
+})
+
+describe('compartments', () => {
+  it('uses surveyed positions, and stacks an unknown item sensibly', () => {
+    const sizes: Size[] = [[2, 2], [4, 4], [2, 2]]
+    expect(arrange(sizes, [[2, 2, 0, 0], [2, 2, 2, 0], [4, 4, 0, 2]], 0).layout).toEqual([[0, 0], [2, 0], [0, 2]])
+    // Positions of an item that changed since the survey are not trusted.
+    expect(arrange(sizes, [[9, 9, 0, 0]], 0)).toEqual({ grids: [[4, 4], [2, 2], [2, 2]], layout: [[0, 0], [0, 4], [2, 4]] })
+  })
+  it('never overlaps on real items', () => {
+    const stock: GearData = JSON.parse(readFileSync('public/data/gear.fr.json', 'utf8'))
+    for (const item of stock.items) {
+      const boxes = (item.grids ?? []).map(([w, h], i) => ({ w, h, x: item.layout![i]![0], y: item.layout![i]![1] }))
+      for (const a of boxes) {
+        for (const b of boxes) {
+          if (a !== b) expect(a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h, item.name).toBe(false)
+        }
+      }
+    }
+  })
+})
+
+it('packs items without overlap, turning them when needed', () => {
+  const sizes: Size[] = [[1, 2], [1, 2], [2, 2], [1, 1], [3, 1]]
+  const { grids, left } = pack([[2, 2], [2, 1], [3, 2]], sizes.map((size, i) => ({ size, i })))
+  expect(left.map((l) => l.i)).toEqual([4])
+  expect(grids[1]).toMatchObject([{ item: { i: 0 }, size: [2, 1] }])
+  grids.forEach((placed, g) => {
+    const cells = placed.flatMap(({ x, y, size: [w, h] }) =>
+      Array.from({ length: w * h }, (_, n) => `${x + (n % w)},${y + Math.floor(n / w)}`))
+    expect(new Set(cells).size, `grid ${g}`).toBe(cells.length)
   })
 })

@@ -181,6 +181,16 @@ export default function RaidView() {
             {!plan && !failed && <p role="status" className="muted">{t.loading}</p>}
             {plan && (
               <>
+                <Link
+                  className="button raid-roll"
+                  to={{
+                    pathname: '/equipement',
+                    search: new URLSearchParams({ raid: current, quetes: chosen.map((e) => e.quest.slug).join(',') }).toString(),
+                  }}
+                  state={{ roll: true }}
+                >
+                  {t.raid.roll}
+                </Link>
                 <Kit plan={plan} />
                 <p className="raid-total">{t.raid.total} <b>{t.raid.price(plan.total)}</b></p>
               </>

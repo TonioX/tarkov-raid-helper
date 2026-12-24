@@ -1,6 +1,8 @@
 import '@fontsource/electrolize/latin-400.css'
 import '../styles/roll.css'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useLocation } from 'react-router'
+import { RaidBrief } from '../components/RaidBrief.tsx'
 import { ejectCasings } from '../components/casings.ts'
 import { KnifeSlot } from '../components/KnifeSlot.tsx'
 import { large } from '../components/Kit.tsx'
@@ -8,9 +10,11 @@ import { Reel, reducedMotion } from '../components/Reel.tsx'
 import { Segmented } from '../components/Segmented.tsx'
 import type { GearData, GearItem } from '../domain/gear.ts'
 import type { Placed, Size } from '../domain/pack.ts'
-import { bestOffer } from '../domain/raid.ts'
+import { ANY_MAP } from '../domain/filter.ts'
+import { bestOffer, planRaid } from '../domain/raid.ts'
+import { objectivesOn } from '../domain/spots.ts'
 import {
-  AMMO_OF, cheapest, decodeKit, encodeKit, rarityOf, reelItems, rollKit, seedOf, standing, stow, supplyOf,
+  AMMO_OF, cheapest, decodeKit, encodeKit, rarityOf, reelItems, requirementsOf, rollKit, rulesOf, seedOf, standing, stow, supplyOf,
   type Loadout, type Reel as ReelName, type Stowed, type Style,
 } from '../domain/roll.ts'
 import { useI18n } from '../i18n/index.tsx'
@@ -92,7 +96,7 @@ function Grids({ grids, layout, content, spin }: GridsProps) {
 
 function Machine({ gear }: { gear: GearData }) {
   const { t } = useI18n()
-  const { traderBySlug } = useData()
+  const { traderBySlug, mapBySlug, graph } = useData()
   const now = useSituation()
   const { get, set } = useParam()
   const [kit, setKit] = useState<Loadout | null>(() => decodeKit(get('kit'), gear))
@@ -108,6 +112,16 @@ function Machine({ gear }: { gear: GearData }) {
   const everything = get('stock') === 'tout'
   const style = (['poor', 'solid', 'chad'] as const).find((s) => s === get('style')) ?? 'any'
   const offer = (item: GearItem) => (everything ? cheapest(item) : bestOffer(now, item))
+  const map = mapBySlug.get(get('raid'))
+  const selection = get('quetes')
+  const plan = useMemo(() => {
+    if (!map) return null
+    const quests = selection.split(',').flatMap((slug) => graph.bySlug.get(slug) ?? [])
+    return planRaid(quests.map((quest) => ({
+      quest, objectives: [...objectivesOn(quest, map.slug), ...objectivesOn(quest, ANY_MAP)],
+    })), gear, now, 'best')
+  }, [map, selection, graph, gear, now])
+  const requirements = useMemo(() => (plan ? requirementsOf(plan) : []), [plan])
   const byId = useMemo(() => new Map(gear.items.map((i) => [i.id, i])), [gear])
   const item = (reel: ReelName) => byId.get(kit?.[reel] ?? '')
 
@@ -131,7 +145,7 @@ function Machine({ gear }: { gear: GearData }) {
       kept[reel] = kit?.[reel]
       if (reel === 'primary' || reel === 'sidearm' || reel === 'back') kept[AMMO_OF[reel]] = kit?.[AMMO_OF[reel]]
     }
-    const next = rollKit({ gear, offer, style, kept })
+    const next = rollKit({ gear, offer, style, kept, rules: plan ? rulesOf(plan) : undefined })
     for (const id of [next.primary, next.back, next.body, next.rig, next.head, next.backpack]) {
       if (id) new Image().src = large(byId.get(id)!.icon)
     }
@@ -144,6 +158,15 @@ function Machine({ gear }: { gear: GearData }) {
     setRolling(moving.length > 0)
     setSpin((n) => n + 1)
   }
+
+  // Coming from the raid page, the button already asked for a roll.
+  const { state } = useLocation()
+  const asked = useRef(!!state?.roll && !kit)
+  useEffect(() => {
+    if (!asked.current) return
+    asked.current = false
+    roll()
+  }) // Reads the first complete render, then never runs again.
 
   const onLand = (reel: ReelName, element: HTMLElement) => {
     if (!turning.has(reel)) return
@@ -290,6 +313,17 @@ function Machine({ gear }: { gear: GearData }) {
           </div>
         </div>
       </div>
+
+      {map && plan && (
+        <RaidBrief
+          map={map}
+          selection={selection}
+          plan={plan}
+          requirements={requirements}
+          met={done ? (r) => Object.values(kit).some((id) => r.ids.includes(byId.get(id)?.base ?? '')) : null}
+          onLeave={() => set({ raid: null, quetes: null })}
+        />
+      )}
 
       <div className="gear-panels">
         <div className="doll-panel">

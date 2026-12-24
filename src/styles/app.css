@@ -250,6 +250,8 @@ h3 { font-size: 1rem; font-weight: 700; }
 .tile-small .tile-name { font-size: 1.1rem; }
 .tile-pack .tile-picture { height: 92px; padding-top: 20px; }
 .tile-pack .tile-name { font: 600 .94rem/1.25 var(--body-font); }
+.raid-roll { margin-top: 10px; width: 100%; text-align: center; border-color: var(--amber); color: var(--amber); font-weight: 600; }
+.raid-roll:hover { background: var(--amber); color: var(--ground); }
 .raid-total { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 28px; padding: 0 2px; }
 .raid-total b { font: 650 1.9rem/1 var(--tight-font); }
 

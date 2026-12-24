@@ -21,6 +21,18 @@
 .trigger.is-rolling { background: var(--legendary); color: #fff; box-shadow: 0 6px 0 oklch(0.42 0.14 28); }
 .roll-options { display: grid; gap: 7px; }
 
+/* Orders of the planned raid */
+.raid-brief { justify-self: center; width: min(100%, calc(var(--doll) + 804px)); padding: 9px 12px 10px; border: 1px solid var(--edge-slot); background: rgb(20 23 24 / .85); font-family: var(--body-font); font-size: .94rem; }
+.brief-title { display: flex; flex-wrap: wrap; gap: 2px 20px; align-items: baseline; }
+.brief-title b { font: 400 1.05rem var(--screen); color: var(--amber); }
+.brief-title .text-button { padding: 0; }
+.raid-brief ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 3px 28px; margin-top: 6px; }
+.raid-brief ul:empty { display: none; }
+.raid-brief li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; }
+.raid-brief li > :first-child { color: var(--muted); }
+.raid-brief .is-met > :first-child { color: var(--sage); }
+.raid-brief .is-missing > :first-child { color: var(--legendary); }
+
 .gear-panels { display: grid; grid-template-columns: var(--doll) minmax(0, 760px); justify-content: center; gap: 20px 44px; align-items: start; }
 .doll-panel { position: relative; isolation: isolate; }
 .doll { position: absolute; z-index: -1; left: 50%; top: 4%; height: 96%; translate: -50%; opacity: .13; }

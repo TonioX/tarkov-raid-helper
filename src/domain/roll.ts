@@ -1,4 +1,5 @@
 import { clash, type GearData, type GearItem, type Offer, type Slot } from './gear.ts'
+import type { RaidPlan, Use } from './raid.ts'
 import { pack, type Placed, type Size } from './pack.ts'
 
 /** Places of the character screen. `rig` may hold a plate carrier, `body` is then empty. */
@@ -53,7 +54,35 @@ export const reelItems = (gear: GearData, reel: Reel): GearItem[] =>
     ? gear.items.filter((i) => i.slot === 'ammo')
     : gear.items.filter((i) => SLOTS[reel].includes(i.slot) && !i.mounted && !isIncomplete(i) && !/launcher/.test(i.kind ?? ''))
 
+/** Something the quests of a raid ask for: one of `ids` must be carried. */
+export interface Requirement { slot: Slot; ids: string[]; uses: Use[]; mods: string[][] }
+
+export interface Rules {
+  /** Reel -> items (`base`) it may stop on. */
+  only: Partial<Record<Reel, string[]>>
+  barred: Slot[]
+  forbidden: string[]
+}
+
+export const requirementsOf = (plan: RaidPlan): Requirement[] => [
+  ...plan.weapons.filter((w) => w.uses.length)
+    .map((w) => ({ slot: w.slot, ids: [w.id, ...w.others], uses: w.uses, mods: w.mods })),
+  ...plan.gear.filter((g) => g.uses.length).map((g) => ({ slot: g.slot, ids: [g.id], uses: g.uses, mods: [] })),
+]
+
+export function rulesOf(plan: RaidPlan): Rules {
+  const only: Rules['only'] = {}
+  for (const { slot, ids } of requirementsOf(plan)) {
+    const reel = slot === 'primary' ? (only.primary ? 'back' : 'primary') : slot === 'carrier' ? 'rig' : slot
+    // Knives are chosen by the player, launchers go under a weapon: neither has a reel.
+    if ((REELS as readonly string[]).includes(reel)) only[reel as Reel] = ids
+  }
+  return { only, barred: plan.barred, forbidden: plan.forbidden }
+}
+
 interface RollOptions {
+  /** What the quests of a planned raid impose. */
+  rules?: Rules
   gear: GearData
   /** What can be bought now, or undefined. */
   offer: (item: GearItem) => Offer | undefined
@@ -63,7 +92,7 @@ interface RollOptions {
   random?: () => number
 }
 
-export function rollKit({ gear, offer, style, kept, random = Math.random }: RollOptions): Loadout {
+export function rollKit({ gear, offer, style, kept, rules, random = Math.random }: RollOptions): Loadout {
   const theme = style === 'any' ? (['poor', 'solid', 'chad'] as const)[Math.floor(random() * 3)]! : style
   const byId = new Map(gear.items.map((i) => [i.id, i]))
   const kit: Loadout = {}
@@ -80,14 +109,20 @@ export function rollKit({ gear, offer, style, kept, random = Math.random }: Roll
     const from = Math.min(Math.floor(list.length * low), list.length - size)
     return list[from + Math.floor(random() * size)]
   }
+  // Falls back on a free draw when nothing accepted is sold: the kit stays complete.
+  const draw = (reel: Reel, items: GearItem[], worth: (i: GearItem) => number) => {
+    const ids = rules?.only[reel]
+    return (ids && pick(items.filter((i) => ids.includes(i.base)), worth))
+      ?? pick(items.filter((i) => !rules?.forbidden.includes(i.base)), worth)
+  }
   const price = (i: GearItem) => offer(i)?.price ?? 0
   const roundsOf = (weapon: GearItem) => gear.items.filter((i) => i.slot === 'ammo' && i.caliber === weapon.caliber)
 
   for (const reel of ['primary', 'sidearm', 'back'] as const) {
     const ammoReel = AMMO_OF[reel]
-    if (reel === 'back' && !kit.back && random() >= BACK_CHANCE) continue
+    if (reel === 'back' && !kit.back && !rules?.only.back && random() >= BACK_CHANCE) continue
     if (!kit[reel]) {
-      kit[reel] = pick(reelItems(gear, reel).filter((w) => roundsOf(w).some(offer)), price)?.id
+      kit[reel] = draw(reel, reelItems(gear, reel).filter((w) => roundsOf(w).some(offer)), price)?.id
       delete kit[ammoReel]
     }
     const weapon = byId.get(kit[reel] ?? '')
@@ -96,19 +131,26 @@ export function rollKit({ gear, offer, style, kept, random = Math.random }: Roll
 
   const at = (reel: Reel) => byId.get(kit[reel] ?? '')
   const slotted = (...slots: Slot[]) => gear.items.filter((i) => slots.includes(i.slot))
-  if (!kit.body && at('rig')?.slot !== 'carrier') {
+  const barred = (slot: Slot) => !!rules?.barred.includes(slot)
+  const fits = (i: GearItem) => !(['head', 'headset', 'face', 'eyes', 'body', 'rig'] as const)
+    .some((r) => at(r) && clash(at(r)!, i))
+
+  // Clothing imposed by a quest goes first, everything else adapts to it.
+  for (const reel of ['rig', 'body', 'head', 'headset', 'face', 'eyes'] as const) {
+    const ids = rules?.only[reel]
+    if (ids && !kit[reel]) kit[reel] = pick(reelItems(gear, reel).filter((i) => ids.includes(i.base) && fits(i)), price)?.id
+  }
+  if (!kit.body && at('rig')?.slot !== 'carrier' && !barred('body')) {
     // Armor and plate carriers compete for the same protection; a carrier goes in the rig place.
-    const armor = pick(kit.rig ? slotted('body') : slotted('body', 'carrier'), price)
+    const armor = draw('body', kit.rig ? slotted('body') : slotted('body', 'carrier'), price)
     if (armor) kit[armor.slot === 'carrier' ? 'rig' : 'body'] = armor.id
   }
-  if (!kit.rig) kit.rig = pick(slotted('rig'), price)?.id
+  if (!kit.rig && !barred('rig')) kit.rig = draw('rig', slotted('rig'), price)?.id
 
   // Few headsets are sold and many helmets block them: the headset goes first.
   for (const reel of ['headset', 'head', 'face', 'eyes', 'backpack', 'grenade',
     'medkit', 'heavyBleed', 'painkiller', 'fracture', 'surgery'] as const) {
-    if (kit[reel]) continue
-    const worn = (['head', 'headset', 'face', 'eyes', 'body', 'rig'] as const).flatMap((r) => at(r) ?? [])
-    kit[reel] = pick(reelItems(gear, reel).filter((i) => !worn.some((w) => clash(w, i))), price)?.id
+    if (!kit[reel] && !barred(reel)) kit[reel] = draw(reel, reelItems(gear, reel).filter(fits), price)?.id
   }
   return Object.fromEntries(Object.entries(kit).filter(([, id]) => id)) as Loadout
 }

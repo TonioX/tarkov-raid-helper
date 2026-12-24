@@ -11,7 +11,7 @@ import { contains, floorOf, rotate, type MapGeometry } from '../src/domain/geome
 import { fromFile, sanitize, toFile, type Saved } from '../src/domain/save.ts'
 import { clash, type GearData, type GearItem, type Slot } from '../src/domain/gear.ts'
 import { planRaid, suggestQuests, wearOptions } from '../src/domain/raid.ts'
-import { cheapest, decodeKit, encodeKit, rollKit, seedOf, stow, type Loadout, type Style } from '../src/domain/roll.ts'
+import { cheapest, decodeKit, encodeKit, requirementsOf, rollKit, rulesOf, seedOf, stow, type Loadout, type Style } from '../src/domain/roll.ts'
 import { bestOffer } from '../src/domain/raid.ts'
 import { pack, type Size } from '../src/domain/pack.ts'
 import { objectivesOn } from '../src/domain/spots.ts'
@@ -429,6 +429,37 @@ describe('gear roulette', () => {
       for (const [reel, id] of Object.entries(kept)) if (id) expect(second[reel as keyof Loadout]).toBe(id)
       check(second)
     }
+  })
+  it.each([1, 2, 3, 4])('follows the quests of a planned raid on every map (LL%i)', (level) => {
+    const s = player(level)
+    let imposed = 0
+    for (const map of load('fr').maps) {
+      const entries = forFaction(quests, 'USEC').filter((q) => isAvailable(s, q)).map((q) => (
+        { quest: q, objectives: [...objectivesOn(q, map.slug), ...objectivesOn(q, 'toutes')] })).filter((e) => e.objectives.length)
+      // The suggestion, then every single quest: rare rules such as "no armor" must be met too.
+      const chosen = suggestQuests(entries, map.slug, stock, s)
+      for (const group of [entries.filter((e) => chosen.includes(e.quest)), ...entries.map((e) => [e])]) {
+        const plan = planRaid(group, stock, s, 'best')
+        const kit = rollKit({
+          gear: stock, offer: (x) => bestOffer(s, x), style: 'any', kept: {}, rules: rulesOf(plan), random: luck(level * 31 + map.name.length),
+        })
+        const bases = Object.values(kit).map((id) => byId.get(id)!.base)
+        for (const id of plan.forbidden) expect(bases).not.toContain(id)
+        if (plan.barred.includes('body')) expect(kit.body ?? (byId.get(kit.rig!)!.slot === 'carrier' ? kit.rig : undefined)).toBeUndefined()
+        if (plan.barred.includes('head')) expect(kit.head).toBeUndefined()
+        for (const r of requirementsOf(plan)) {
+          if (r.slot === 'melee' || r.slot === 'launcher') continue
+          const sold = stock.items.some((i) => r.ids.includes(i.base) && bestOffer(s, i)
+            && (!i.caliber || stock.items.some((a) => a.slot === 'ammo' && a.caliber === i.caliber && bestOffer(s, a)))
+            && (i.slot !== 'primary' || !/launcher/.test(i.kind!)) && (i.magazine || !/rifle|carbine|smg|s-a-w|l-m-g/.test(i.kind ?? '') || /sniper|marksman/.test(i.kind!)))
+          if (sold) {
+            imposed += 1
+            expect(r.ids.some((id) => bases.includes(id)), `${map.slug} ${r.uses[0]!.quest.slug}`).toBe(true)
+          }
+        }
+      }
+    }
+    if (level > 1) expect(imposed).toBeGreaterThan(5)
   })
   it('survives a trip through the link', () => {
     const s = player(4)

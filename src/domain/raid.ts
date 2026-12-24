@@ -37,6 +37,8 @@ export interface RaidPlan {
   conflicts: Conflict[]
   /** Places left empty because a quest forbids what goes there. */
   barred: Slot[]
+  /** Items a quest forbids to wear. */
+  forbidden: string[]
   /** In-game start and end hours that suit every timed objective. */
   hours: [number, number] | null
   /** Roubles for everything that can be bought. */
@@ -238,7 +240,7 @@ export function planRaid(entries: Entry[], data: GearData, s: Situation, budget:
   const gear = [...new Set(worn.values())]
   const total = [...weapons, ...gear].reduce((sum, p) => sum + (p.buy?.offer.price ?? 0), 0)
     + weapons.reduce((sum, w) => sum + (w.ammo && w.slot !== 'launcher' ? w.ammo.offer.price * ROUNDS : 0), 0)
-  return { weapons, gear, conflicts, barred, hours: hours && rangeOf(hours), total }
+  return { weapons, gear, conflicts, barred, forbidden: [...forbidden], hours: hours && rangeOf(hours), total }
 }
 
 export const SUGGESTED = 5

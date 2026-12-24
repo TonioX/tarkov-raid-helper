@@ -26,7 +26,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const abort = new AbortController()
     setFailed(false)
-    fetch(`/data/quests.${lang}.json`, { signal: abort.signal })
+    fetch(`${import.meta.env.BASE_URL}data/quests.${lang}.json`, { signal: abort.signal })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json() as Promise<Dataset>

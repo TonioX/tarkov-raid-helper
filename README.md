@@ -26,7 +26,11 @@ Lance `npm run data` après chaque mise à jour du jeu. En cas de données incoh
 
 ## Publier
 
-`dist/` se dépose sur n'importe quel hébergeur statique, à la racine du domaine. L'hébergeur doit renvoyer `index.html` pour les routes inconnues, sinon recharger `/arbre` donne une erreur 404.
+Site : <https://toniox.github.io/tarkov-raid-helper/>
+
+Chaque envoi sur `main` lance les tests puis met le site à jour (`.github/workflows/deploy.yml`).
+
+Sur un autre hébergeur statique : `BASE_PATH` donne le sous-dossier (`/` par défaut), et les routes inconnues doivent renvoyer `index.html`.
 
 ## Aller plus loin
 

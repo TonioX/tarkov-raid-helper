@@ -15,6 +15,7 @@ export interface Floor {
 }
 
 export interface MapGeometry {
+  /** Relative to the site root. */
   svg?: string
   /** scaleX, marginX, scaleY, marginY */
   transform: [number, number, number, number]

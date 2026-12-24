@@ -34,7 +34,7 @@ for (const group of groups) {
   const svg = m.svgPath ? String(m.svgPath).split('/').pop()! : undefined
   if (svg) svgs.set(svg, m.svgPath)
   geometry[m.key] = {
-    svg: svg && `/maps/${svg}`,
+    svg: svg && `maps/${svg}`,
     transform: m.transform,
     rotation: m.coordinateRotation ?? 0,
     bounds: (svg && m.svgBounds) || m.bounds,

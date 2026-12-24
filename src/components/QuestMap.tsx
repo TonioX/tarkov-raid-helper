@@ -104,7 +104,7 @@ export default function QuestMap({ map: slug, name, spots, quest, objective, foc
 
     const abort = new AbortController()
     if (geometry.svg) {
-      loadSvg(geometry.svg, abort.signal)
+      loadSvg(import.meta.env.BASE_URL + geometry.svg, abort.signal)
         .then((el) => {
           if (abort.signal.aborted) return
           L.svgOverlay(el, bounds, { className: 'map-drawing' }).addTo(m)

@@ -336,6 +336,7 @@ h3 { font-size: 1rem; font-weight: 700; }
   .header .segmented span { padding: 5px 9px; }
 }
 @media (max-width: 480px) {
+  .header nav a { padding: 10px 1px; font-size: .87rem; }
   .header .brand span { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {

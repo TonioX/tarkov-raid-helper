@@ -39,6 +39,8 @@ Sur un autre hébergeur statique : `BASE_PATH` donne le sous-dossier (`/` par d�
 
 Périmètre, règles de calcul, architecture et points d'extension : [docs/SPEC.md](docs/SPEC.md).
 
+Balistique : modèle de vol documenté par [Tarkov Gunsmith](https://github.com/Xerxes-17/TarkovGunsmith), réécrit ici.
+
 Fonds de carte : [tarkov-dev-svg-maps](https://github.com/the-hideout/tarkov-dev-svg-maps), licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), **usage commercial interdit**.
 
 Niveaux de marchand et nombres de quêtes requis : [wiki Escape from Tarkov](https://escapefromtarkov.fandom.com).

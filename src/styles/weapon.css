@@ -1,0 +1,129 @@
+/* Weapon workbench */
+.workbench { --screen: Electrolize, var(--body-font); --edge-slot: #4a5054; --better: oklch(0.76 0.13 155); --worse: oklch(0.72 0.15 32); gap: 16px; background: radial-gradient(ellipse at 30% 20%, #14181a, #08090a 75%); }
+.workbench h2 { font: 400 1.05rem/1.3 var(--screen); }
+.workbench h2 span { color: var(--muted); }
+.bench-bar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: end; }
+.bench-bar .button { height: 40px; }
+.bench-bar .select select { min-width: 190px; max-width: 280px; }
+.bench-bar form { display: flex; margin-left: auto; }
+.bench-bar form input { width: 170px; height: 40px; padding: 0 10px; background: var(--raised); border: 1px solid var(--line); border-right: 0; }
+.saved-builds { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.saved-builds li { display: flex; align-items: center; border: 1px solid var(--line); }
+.saved-builds .text-button { padding: 4px 4px 4px 10px; text-decoration: none; }
+.saved-builds .text-button:hover { text-decoration: underline; }
+.saved-remove { width: 28px; height: 30px; border: 0; background: none; color: var(--muted); font-size: 1.1rem; }
+.saved-remove:hover { color: var(--worse); }
+
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 22px 34px; align-items: start; }
+.bench-main { display: grid; gap: 14px; min-width: 0; }
+.weapon-figure { position: relative; margin: 0; height: 250px; border: 1px solid var(--edge-slot); background: #0b0d0e; }
+.weapon-figure img { width: 100%; height: 100%; object-fit: contain; padding: 18px 20px 26px; }
+.weapon-figure figcaption { position: absolute; left: 12px; right: 12px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 0 14px; font-size: .9rem; text-shadow: 0 1px 3px #000; }
+.weapon-figure b { font: 400 1rem var(--screen); }
+
+/* Small groups share a line; the title never makes its group wider than its slots. */
+.slot-groups { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-start; }
+.slot-group { max-width: 100%; }
+.slot-group ul { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 5px; }
+.slot-group li { width: 118px; }
+.slot-group h2 { width: 0; min-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c9d1d4; }
+.bench-slot { position: relative; display: grid; grid-template-rows: 20px 66px 20px; width: 100%; padding: 3px 6px 4px; border: 1px solid var(--edge-slot); background: rgb(21 38 47 / .8); font-family: var(--screen); font-size: .76rem; text-align: center; }
+.bench-slot:hover { border-color: #fff; }
+.bench-slot > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 20px; }
+.bench-slot-name { color: #8e979a; }
+.bench-slot img { width: 100%; height: 66px; object-fit: contain; }
+.bench-slot.is-empty { border-style: dashed; border-color: #363c3f; background: none; color: #8e979a; }
+.bench-slot.is-required.is-empty { border-color: var(--worse); }
+.bench-plus { display: grid; place-items: center; font-size: 1.6rem; color: #6b7478; }
+
+/* Choice of a part */
+.picker header { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; }
+.picker header h2 { margin-right: auto; align-self: center; }
+.picker header .button { padding: 6px 12px; }
+.picker .search { flex: 0 1 210px; }
+.picker-mine { display: flex; align-items: center; gap: 7px; height: 40px; }
+.picker-mine input { width: 17px; height: 17px; accent-color: var(--amber); }
+.picker > ul { display: grid; gap: 4px; max-height: max(420px, 72dvh); margin-top: 10px; overflow-y: auto; }
+.picker > ul > li { content-visibility: auto; contain-intrinsic-size: auto 62px; }
+.part { display: grid; grid-template-columns: 52px minmax(0, 1fr) repeat(4, 74px) 112px; gap: 0 10px; align-items: center; width: 100%; min-height: 60px; padding: 3px 10px 3px 4px; border: 1px solid #2b3033; background: #101314; text-align: left; font-variant-numeric: tabular-nums; }
+.part:hover:not(:disabled), .part:focus-visible { border-color: #fff; background: #191e20; }
+.part:disabled { opacity: .45; cursor: not-allowed; }
+.part.is-current { border-color: var(--amber); }
+.part.is-remove { display: block; min-height: 42px; padding: 0 14px; }
+.part > span { display: grid; line-height: 1.25; font-size: .92rem; }
+.part small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .78rem; color: var(--muted); }
+.part-name b { font: 400 1rem var(--screen); }
+.part-price { text-align: right; }
+.is-better { color: var(--better); }
+.is-worse { color: var(--worse); }
+.is-none { color: var(--muted); }
+
+/* Live figures */
+.bench-side { position: sticky; top: calc(var(--header) + 14px); }
+.weapon-stats { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.weapon-stats caption { padding-bottom: 4px; text-align: left; font: 400 1.05rem var(--screen); }
+.weapon-stats.is-preview caption { color: var(--amber); }
+.weapon-stats th { width: 100%; padding: 6px 0; font-weight: 400; text-align: left; font-size: .93rem; }
+.weapon-stats td { padding: 6px 0 6px 12px; text-align: right; white-space: nowrap; font: 400 1.12rem var(--screen); vertical-align: top; }
+.weapon-stats small { font-size: .74rem; color: var(--muted); }
+.weapon-stats .stat-gap { min-width: 66px; font-size: .92rem; line-height: 1.6; }
+.stat-bar { position: relative; display: block; height: 5px; margin-top: 4px; background: #24292b; }
+.stat-bar i { display: block; height: 100%; background: #c9d1d4; transform-origin: left; }
+.stat-bar b { position: absolute; top: -2px; width: 2px; height: 9px; background: var(--amber); }
+.bench-bill { margin: 8px 0 6px; border-top: 1px solid var(--line); }
+.bench-bill div { display: flex; justify-content: space-between; gap: 14px; padding-top: 7px; font-size: .93rem; }
+.bench-bill dd { margin: 0; text-align: right; }
+.bench-bill b { font: 400 1.35rem/1 var(--screen); }
+.bench-side .hint { margin-top: 6px; }
+
+/* Rounds and distance chart */
+.ammo-lab { display: grid; gap: 10px; margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--line); min-width: 0; }
+.lab-head { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.lab-head h2 { margin-right: auto; }
+.chart { position: relative; min-width: 0; }
+.chart svg { display: block; touch-action: pan-y; }
+.chart text { fill: #9aa3a6; font: 12.5px var(--body-font); font-variant-numeric: tabular-nums; }
+.chart-grid { stroke: #1d2123; }
+.chart-reference { stroke: #7f888b; stroke-width: 1.5; stroke-dasharray: 6 4; opacity: .6; }
+.chart .chart-label { fill: var(--bone); font-size: 13.5px; }
+.chart .chart-reference-label { stroke: #0b0d0e; stroke-width: 4px; paint-order: stroke; }
+.chart-dot { stroke: #0b0d0e; stroke-width: 2; }
+.chart-cross { stroke: #c9d1d4; }
+.chart-tip { position: absolute; top: 18px; padding: 7px 11px; background: #0b0d0ef2; border: 1px solid var(--edge-slot); font-size: .9rem; line-height: 1.5; pointer-events: none; white-space: nowrap; }
+.chart-tip p:first-child { color: var(--muted); }
+.chart-tip i, .chart-legend i { display: inline-block; width: 14px; height: 3px; margin-right: 7px; vertical-align: middle; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: .92rem; }
+.table-scroll { overflow-x: auto; }
+.data-table { border-collapse: collapse; font-size: .93rem; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 5px 12px; border-bottom: 1px solid #23282a; text-align: right; white-space: nowrap; }
+.data-table thead th { color: var(--muted); font-weight: 400; font-size: .84rem; }
+.data-table tbody th { font-weight: 600; text-align: left; }
+.ammo-table { width: 100%; }
+.ammo-table th:nth-child(3) { text-align: left; }
+.ammo-table tbody th img { display: inline-block; margin-right: 9px; vertical-align: middle; object-fit: contain; }
+.ammo-table small { color: var(--muted); }
+.ammo-table .is-loaded { background: #1b2022; }
+.ammo-table input { width: 17px; height: 17px; margin: 0; accent-color: var(--amber); vertical-align: middle; }
+.ammo-table td:nth-child(-n+2), .ammo-table thead th:nth-child(-n+2) { text-align: center; }
+.plot-box { display: inline-grid; place-items: center; width: 25px; height: 25px; }
+
+@container main (max-width: 1060px) {
+  .bench { grid-template-columns: minmax(0, 1fr); }
+  .bench-side { position: static; order: -1; }
+  .weapon-stats tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0 28px; }
+  .weapon-stats tr { display: flex; }
+}
+@container main (max-width: 680px) {
+  .bench-bar .select, .bench-bar form { flex: 1 1 150px; margin: 0; }
+  .bench-bar .select select { min-width: 0; width: 100%; }
+  .bench-bar form input { flex: 1; min-width: 0; }
+  .weapon-figure { height: 180px; }
+  .slot-group li { width: 105px; }
+  .weapon-stats td { min-width: 96px; }
+  .part { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px 8px; padding: 6px 8px; }
+  .part-name { grid-column: 2 / -1; }
+  .part-price { grid-column: 1 / -1; grid-template-columns: 1fr auto; text-align: left; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stat-bar i { transition: transform .18s ease-out; }
+}

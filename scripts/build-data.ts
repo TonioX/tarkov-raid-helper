@@ -1,7 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { findCycle } from '../src/domain/graph.ts'
-import { API, GAME_MODE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, outputFor } from './config.ts'
+import { API, ARSENAL_OUTPUT, arsenalNamesFor, GAME_MODE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_WEAPONS, outputFor } from './config.ts'
+import { arsenalData } from './arsenal.ts'
 import { gearData } from './gear.ts'
 import { transform } from './transform.ts'
 
@@ -78,6 +79,11 @@ if (stocks[0]!.gear.items.length < MIN_GEAR) {
   throw new Error(`Seulement ${stocks[0]!.gear.items.length} équipements en vente, fichiers non modifiés.`)
 }
 
+const { arsenal, names } = arsenalData(items, tasks, traders)
+if (arsenal.weapons.length < MIN_WEAPONS) {
+  throw new Error(`Seulement ${arsenal.weapons.length} armes reçues, fichiers non modifiés.`)
+}
+
 for (const dataset of datasets) {
   await save(outputFor(dataset.meta.lang), dataset,
     `${dataset.quests.length} quêtes, ${dataset.maps.length} cartes, ${Object.keys(dataset.items).length} objets`)
@@ -85,6 +91,9 @@ for (const dataset of datasets) {
 for (const { lang, gear } of stocks) {
   await save(gearOutputFor(lang), gear, `${gear.items.length} équipements en vente`)
 }
+
+await save(ARSENAL_OUTPUT, arsenal, `${arsenal.weapons.length} armes, ${arsenal.parts.length} pièces, ${arsenal.ammo.length} munitions`)
+for (const lang of codes) await save(arsenalNamesFor(lang), names(byLang.get(lang)![3]), 'noms des armes et pièces')
 
 const unexplained = datasets[0]!.quests.filter((q) => q.hiddenCondition).length
 if (unexplained) console.warn(`${unexplained} quêtes ont une condition inexpliquée : lance "npm run loyalty", puis "npm run data".`)

@@ -45,6 +45,7 @@ Chaque nuit à 03:17 UTC : niveaux du wiki, données, tests, puis commit et publ
 | `/cartes/:carte` | Carte interactive, puis quêtes d'une carte, limitées aux objectifs qui s'y déroulent, avec clés et matériel à emporter |
 | `/raid/:carte` | Préparation d'un raid : quêtes proposées, équipement, objets à emporter et à rapporter |
 | `/equipement` | Roulette : tirage au sort d'un équipement complet |
+| `/arme` | Atelier : pièces, munitions, statistiques en direct, balistique |
 | `/objets` | Objets nécessaires, quantités cumulées, part « trouvé en raid », quêtes concernées |
 
 **Fiche de quête** : panneau ouvert par `?quete=<slug>` dans toutes les vues, donc partageable. Elle montre marchand, niveau, faction, cartes, objectifs et leurs conditions, objets et quantités, clés, prérequis, quêtes débloquées, causes d'échec, récompenses, lien wiki.
@@ -104,7 +105,16 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 - Nom d'opération, commentaire et défi dépendent seulement du tirage, donc identiques pour qui ouvre le lien (`?kit=`).
 - **Animation** : rouleaux arrêtés l'un après l'autre, arme en dernier ; un second appui arrête tout. Sans animation si le système demande moins de mouvement.
 
-## 8. Architecture
+## 8. Atelier d'armes
+
+- **Pièces** : arbre des emplacements de l'arme et de chaque pièce montée, avec compatibilités et incompatibilités de la source. Remplacer une pièce garde ce qui reste montable dessus. Départ depuis un modèle du jeu.
+- **Statistiques** : ergonomie = base + somme ; recul = base × (1 + somme) ; dispersion = somme des canons × usure ÷ 2,9089 × 100, puis correction des pièces et de la munition ; vitesse = munition × (1 + somme %). Ergonomie, recul et dispersion sans correction sont comparés par un test aux valeurs de tarkov.dev, sur tous les modèles sans pièce en double (tarkov.dev ne compte ces doublons qu'une fois). Corrections de dispersion et vitesse : formules communautaires, non vérifiées en jeu.
+- **Distance** : traînée G1 par pas de 0,01 s, puis pénétration et dégâts × (0,5 + 0,5 × vitesse ÷ vitesse initiale). Contrôle : 5,45 PP gs à 36 de pénétration donne 34,78 à 50 m et 33,59 à 100 m, contre 34,75 et 33,56 dans une table publiée.
+- **Chance de percer** : résistance = (121 − 5000 ÷ (45 + 2 × durabilité %)) × classe ÷ 10, formule communautaire. Fragmentation et ricochet ne sont pas pris en compte.
+- Construction, munition chargée et courbes dans l'URL ; armes nommées dans le navigateur.
+- Données : `arsenal.json` et un fichier de noms par langue, chargés seulement par cette vue.
+
+## 9. Architecture
 
 ```
 scripts/build-data.ts   téléchargement, écriture
@@ -129,6 +139,6 @@ Points d'extension :
 - **Autre mode** : `scripts/config.ts`.
 - **Changement de l'API** : seul `scripts/transform.ts` est touché.
 
-## 9. Pistes suivantes
+## 10. Pistes suivantes
 
 Planque et troc.

@@ -16,6 +16,10 @@ import { bestOffer } from '../src/domain/raid.ts'
 import { luggageOf, parcelsOf } from '../src/domain/luggage.ts'
 import { pack, type Size } from '../src/domain/pack.ts'
 import { objectivesOn } from '../src/domain/spots.ts'
+import { penetrationChance, powerLeft, speedsAt } from '../src/domain/ballistics.ts'
+import {
+  blockers, closestPreset, decodeBuild, encodeBuild, missing, mount, mounted, partAt, statsOf, type Arsenal, type ArsenalNames,
+} from '../src/domain/weapon.ts'
 import type { Dataset, Objective, PrereqStatus, Quest } from '../src/domain/types.ts'
 
 const objective = (o: Partial<Objective>): Objective =>
@@ -534,4 +538,99 @@ it('packs what quests need once per piece, choosing the smallest alternative', (
   expect(parcels.map((p) => p.key.replace(/\d*-/, '-').replace(/-\d+$/, ''))).toEqual(
     ['bring-pistol', 'bring-pistol', 'bring-marker', 'bring-marker', 'bring-marker', 'access-pass', 'key-key'])
   expect(new Set(parcels.map((p) => p.key)).size).toBe(parcels.length)
+})
+
+describe('weapon workbench', () => {
+  const arsenal: Arsenal = JSON.parse(readFileSync('public/data/arsenal.json', 'utf8'))
+  const m4 = arsenal.weapons.find((w) => w.id === '5447a9cd4bdc2dbd208b4567')!
+
+  it('agrees with tarkov.dev on every complete weapon', () => {
+    let checked = 0
+    for (const weapon of arsenal.weapons) {
+      for (const { id, tree, reference: [ergonomics, vertical, horizontal, moa] } of weapon.presets) {
+        // It counts a part mounted twice only once: those models cannot be compared.
+        const parts = mounted(tree).map((m) => m.part)
+        if (new Set(parts).size !== parts.length) continue
+        const s = statsOf(arsenal, weapon, tree)
+        // Accuracy modifiers are left out of this figure.
+        const modifiers = mounted(tree).reduce((sum, m) => sum + (arsenal.parts[m.part]!.accuracy ?? 0), 0)
+        expect(Math.abs(s.ergonomics - Math.min(100, Math.max(0, ergonomics))), id).toBeLessThan(0.01)
+        expect(Math.abs(s.recoilVertical - vertical), id).toBeLessThan(0.51)
+        expect(Math.abs(s.recoilHorizontal - horizontal), id).toBeLessThan(0.51)
+        if (moa !== null) expect(Math.abs(s.spread / (1 - modifiers) - moa), id).toBeLessThan(0.02)
+        checked += 1
+      }
+    }
+    expect(checked).toBeGreaterThan(300)
+  })
+  it('starts from models that are complete and free of conflicts', () => {
+    const wrong = arsenal.weapons.flatMap((w) => w.presets.filter((p) => missing(arsenal, w, p.tree).length
+      || mounted(p.tree).some((m) => blockers(arsenal, w, p.tree, m.path, m.part).length)).map((p) => p.id))
+    // The source itself has a few odd models.
+    expect(wrong.length).toBeLessThan(12)
+  })
+  it('keeps every build through its link, and drops what does not fit', () => {
+    for (const weapon of arsenal.weapons) {
+      for (const { tree } of weapon.presets) {
+        const code = encodeBuild(arsenal, weapon, tree)
+        const back = decodeBuild(arsenal, code)!
+        expect(encodeBuild(arsenal, arsenal.weapons[back.weapon]!, back.tree)).toBe(code)
+      }
+    }
+    expect(decodeBuild(arsenal, 'nonsense')).toBeNull()
+    expect(mounted(decodeBuild(arsenal, `${m4.id}00${'x'.repeat(24)}zz`)!.tree)).toEqual([])
+  })
+  it('replaces a part, carries over what still fits, and never edits the original', () => {
+    const { tree } = m4.presets[0]!
+    const before = JSON.stringify(tree)
+    const stock = m4.slots!.findIndex((s) => s.name === 'MOD_RECIEVER')
+    const others = arsenal.lists[m4.slots![stock]!.list]!.filter((p) => p !== partAt(tree, [stock]))
+    const swapped = mount(arsenal, tree, [stock], others[0]!)
+    expect(partAt(swapped, [stock])).toBe(others[0])
+    expect(mounted(swapped).length).toBeGreaterThan(1)
+    for (const { path, part } of mounted(swapped)) {
+      const owner = path.length > 1 ? arsenal.parts[partAt(swapped, path.slice(0, -1))!]! : m4
+      expect(arsenal.lists[owner.slots![path.at(-1)!]!.list]).toContain(part)
+    }
+    expect(missing(arsenal, m4, mount(arsenal, tree, [stock], null))).toContain('MOD_RECIEVER')
+    expect(JSON.stringify(tree)).toBe(before)
+    expect(closestPreset(m4, tree)).toEqual({ id: m4.presets[0]!.id, exact: true })
+    expect(closestPreset(m4, swapped)!.exact).toBe(false)
+  })
+  it('has one name per part in each language', () => {
+    for (const lang of ['fr', 'en']) {
+      const names: ArsenalNames = JSON.parse(readFileSync(`public/data/arsenal.${lang}.json`, 'utf8'))
+      expect([names.parts.length, names.weapons.length, names.ammo.length]).toEqual([arsenal.parts.length, arsenal.weapons.length, arsenal.ammo.length])
+      for (const w of arsenal.weapons) for (const p of w.presets) expect(names.presets[p.id]).toBeTruthy()
+    }
+  })
+})
+
+describe('ballistics', () => {
+  it('slows every round down without ever stopping the power loss at more than half', () => {
+    const arsenal: Arsenal = JSON.parse(readFileSync('public/data/arsenal.json', 'utf8'))
+    const distances = [0, 50, 100, 300, 600, 1000]
+    for (const a of arsenal.ammo) {
+      const speeds = speedsAt(a.speed, a.coefficient, distances)
+      expect(speeds[0]).toBeCloseTo(a.speed, 5)
+      speeds.forEach((v, i) => {
+        expect(v).toBeGreaterThanOrEqual(0)
+        if (i) expect(v).toBeLessThanOrEqual(speeds[i - 1]!)
+        expect(powerLeft(v, a.speed)).toBeGreaterThanOrEqual(0.5)
+      })
+    }
+  })
+  it('finds the published falloff of 5.45 PP gs', () => {
+    // Muzzle 886 m/s, coefficient 0.254, penetration 36 when the table was made: 34.75 at 50 m, 33.56 at 100 m.
+    const [near, far] = speedsAt(886, 0.254, [50, 100]).map((v) => 36 * powerLeft(v, 886))
+    expect(Math.abs(near! - 34.75)).toBeLessThan(0.05)
+    expect(Math.abs(far! - 33.56)).toBeLessThan(0.05)
+  })
+  it('gives sensible chances against armor', () => {
+    expect(penetrationChance(60, 1)).toBeGreaterThan(0.95)
+    expect(penetrationChance(10, 6)).toBe(0)
+    expect(penetrationChance(40, 4)).toBeGreaterThan(0.7)
+    for (let p = 1; p < 80; p++) expect(penetrationChance(p + 1, 4)).toBeGreaterThanOrEqual(penetrationChance(p, 4) - 1e-9)
+    expect(penetrationChance(40, 5, 40)).toBeGreaterThan(penetrationChance(40, 5, 100))
+  })
 })

@@ -55,7 +55,7 @@ const FLOOR: Partial<Record<Slot, number>> = { body: 3, carrier: 3, head: 3, bac
 /** Places taken on the character: a plate carrier is also a rig. */
 const places = (slot: Slot): Slot[] => (slot === 'carrier' ? ['body', 'rig'] : [slot])
 
-export function bestOffer(s: Situation, item: GearItem): Offer | undefined {
+export function bestOffer(s: Situation, item: Pick<GearItem, 'offers'>): Offer | undefined {
   return item.offers
     .filter((o) => hasMet(s, o.trader)
       && (s.profile.loyalty[o.trader] ?? 1) >= o.level

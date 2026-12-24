@@ -3,6 +3,8 @@ export const GAME_MODE = 'pve'
 /** Site languages. `alt` is a second name, also used by the search. */
 export const LANGS = [{ lang: 'fr', alt: 'en' }, { lang: 'en', alt: 'fr' }]
 export const outputFor = (lang: string) => `public/data/quests.${lang}.json`
+export const ARSENAL_OUTPUT = 'public/data/arsenal.json'
+export const arsenalNamesFor = (lang: string) => `public/data/arsenal.${lang}.json`
 export const gearOutputFor = (lang: string) => `public/data/gear.${lang}.json`
 
 /** Meaning of the source's opaque variables, written by build-loyalty.ts. */
@@ -13,6 +15,7 @@ export const LAYOUTS_FILE = 'scripts/grid-layouts.json'
 
 /** Fewer quests than this means a broken source, not a game change. */
 export const MIN_QUESTS = 300
+export const MIN_WEAPONS = 100
 export const MIN_GEAR = 150
 
 /** Longer lists ("sell any item") are flagged as "any item" instead of listed. */

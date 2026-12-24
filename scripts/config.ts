@@ -1,0 +1,28 @@
+export const API = 'https://json.tarkov.dev'
+export const GAME_MODE = 'pve'
+/** Site languages. `alt` is a second name, also used by the search. */
+export const LANGS = [{ lang: 'fr', alt: 'en' }, { lang: 'en', alt: 'fr' }]
+export const outputFor = (lang: string) => `public/data/quests.${lang}.json`
+
+/** Meaning of the source's opaque variables, written by build-loyalty.ts. */
+export const LOYALTY_FILE = 'scripts/loyalty.json'
+
+/** Fewer quests than this means a broken source, not a game change. */
+export const MIN_QUESTS = 300
+
+/** Longer lists ("sell any item") are flagged as "any item" instead of listed. */
+export const MAX_LISTED_ITEMS = 200
+
+/** variant -> base: the variant is hidden when its base map is also concerned. */
+export const MAP_VARIANTS: Record<string, string> = {
+  'ground-zero-21': 'ground-zero',
+  'ground-zero-tutorial': 'ground-zero',
+  'night-factory': 'factory',
+  'the-lab-dark': 'the-lab',
+}
+
+/** In-game order. Unknown traders are appended. */
+export const TRADER_ORDER = [
+  'prapor', 'therapist', 'fence', 'skier', 'peacekeeper', 'mechanic',
+  'ragman', 'jaeger', 'ref', 'lightkeeper', 'btr-driver',
+]

@@ -1,0 +1,94 @@
+export type Faction = 'Any' | 'BEAR' | 'USEC'
+export type PrereqStatus = 'complete' | 'active' | 'failed'
+
+export interface Trader { slug: string; name: string; image: string }
+export interface GameMap { slug: string; name: string }
+export interface Item { name: string; short: string; icon: string; wiki?: string; quest?: true }
+
+export interface Compare { value: number; op: string }
+
+/** Where an objective happens, in game coordinates (y is the height). */
+export interface Spot {
+  map: string
+  x: number
+  y: number
+  z: number
+  outline?: Array<[x: number, z: number]>
+}
+
+export interface Objective {
+  id: string
+  type: string
+  text: string
+  optional?: true
+  count?: number
+  /** Empty when the objective is not tied to a map. */
+  maps: string[]
+  spots?: Spot[]
+  /** Several items means "any of these". */
+  items?: string[]
+  /** The source accepts nearly every item in the game. */
+  anyItem?: true
+  foundInRaid?: true
+  minDurability?: number
+  maxDurability?: number
+  dogTagLevel?: number
+  /** Each entry is needed; inside an entry, any key works. */
+  keys?: string[][]
+  weapons?: string[]
+  mods?: string[]
+  wearing?: string[]
+  notWearing?: string[]
+  buildParts?: string[]
+  buildCategories?: string[]
+  buildStats?: Array<Compare & { stat: string }>
+  bodyParts?: string[]
+  distance?: Compare
+  hours?: [number, number]
+}
+
+export interface Rewards {
+  xp: number
+  standing: Array<{ trader: string; value: number }>
+  items: Array<{ item: string; count: number }>
+  offers: Array<{ trader: string; level: number; item: string }>
+  crafts: string[]
+  skills: Array<{ skill: string; level: number }>
+  traders: string[]
+}
+
+export interface Quest {
+  id: string
+  slug: string
+  name: string
+  /** Name in the other language, for the search. */
+  altName: string
+  trader: string
+  image?: string
+  wiki?: string
+  level: number
+  faction: Faction
+  kappa?: true
+  restartable?: true
+  maps: string[]
+  requires: Array<{ quest: string; status: PrereqStatus[] }>
+  traderReqs: Array<{ trader: string; kind: string; op: string; value: number }>
+  /** Quests to complete first among those a trader gives at one loyalty level. */
+  questCounts?: Array<{ trader: string; level: number; count: number }>
+  /** The game checks an internal variable that could not be identified. */
+  hiddenCondition?: true
+  objectives: Objective[]
+  /** Quests whose completion makes this one fail. */
+  failedBy?: string[]
+  fails: string[]
+  rewards: Rewards
+}
+
+export interface Dataset {
+  meta: { gameMode: string; lang: string; sourceUpdatedAt: string | null; generatedAt: string }
+  traders: Trader[]
+  maps: GameMap[]
+  items: Record<string, Item>
+  /** `requires[].quest` holds slugs, sorted by trader then level then name. */
+  quests: Quest[]
+}

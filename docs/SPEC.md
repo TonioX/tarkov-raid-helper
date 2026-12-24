@@ -1,0 +1,104 @@
+# Tarkov Raid Helper : spécifications
+
+## 1. But
+
+Site web en français et en anglais qui répertorie les quêtes d'Escape from Tarkov **en PvE uniquement** et les montre sous plusieurs angles : par marchand, par carte, par dépendances, par objets à réunir.
+
+Hors périmètre v1 : PvP, comptes utilisateurs, prix du marché, planque.
+
+## 2. Source de données
+
+API JSON publique de [tarkov.dev](https://tarkov.dev/api), chemin `/pve/…`. L'ancienne API GraphQL est arrêtée (HTTP 410).
+
+| Fichier source | Usage | Taille brute |
+|---|---|---|
+| `/pve/tasks`, `_fr`, `_en` | quêtes, objectifs, objets de quête | 2,1 Mo |
+| `/pve/traders`, `_fr` | marchands | 60 Ko |
+| `/pve/maps`, `_fr` | noms des cartes | 8,8 Mo |
+| `/pve/items`, `_fr` | noms et icônes d'objets | 19 Mo |
+
+Ces volumes interdisent un appel direct depuis le navigateur. `npm run data` télécharge, réduit et valide les données, puis écrit `public/data/quests.fr.json` et `quests.en.json`. Le site ne lit que celui de la langue choisie. Les images restent servies par `assets.tarkov.dev`.
+
+La génération échoue, sans toucher aux fichiers existants, si : une requête échoue, moins de 300 quêtes sont reçues, un prérequis, un marchand ou un objet référencé n'existe pas, ou un cycle apparaît dans les prérequis.
+
+### Particularités constatées (24/12/2026)
+
+- 502 quêtes, 11 marchands, aucun prérequis cassé, aucun cycle.
+- **168 quêtes dépendent d'une variable interne du jeu** que la source n'explique pas. Chacune des 27 variables compte les quêtes terminées à un niveau d'un marchand (LL). Le wiki donne ces deux nombres par quête : 167 des 168 valeurs concordent, la dernière page n'est pas remplie mais partage une variable identifiée. `npm run loyalty` écrit la correspondance dans `scripts/loyalty.json`. Une variable non identifiée reste signalée comme condition inconnue.
+- 38 quêtes n'ont leur niveau de marchand que sur le wiki. Sans elles, les nombres de quêtes requis seraient impossibles à atteindre.
+- 99 autres quêtes ont un niveau de marchand directement dans la source.
+- 243 quêtes n'ont aucun lien de prérequis : l'arbre les affiche sous les chaînes, par niveau de marchand.
+- Certains textes n'existent qu'en anglais dans la source. Chaque quête garde son nom dans l'autre langue pour la recherche ; en français, le nom anglais est aussi affiché.
+- Certaines quêtes existent en double, une par faction (BEAR, USEC).
+- Variantes de carte (Point zéro 21+, Usine de nuit) : masquées quand la carte de base est aussi concernée, affichées sinon.
+
+## 3. Vues
+
+| Route | Contenu |
+|---|---|
+| `/` | Liste des quêtes, groupée par marchand, par carte ou par niveau |
+| `/arbre` | Graphe des prérequis d'un marchand, de tous, ou de la chaîne d'une seule quête |
+| `/cartes/:carte` | Carte interactive, puis quêtes d'une carte, limitées aux objectifs qui s'y déroulent, avec clés et matériel à emporter |
+| `/objets` | Objets nécessaires, quantités cumulées, part « trouvé en raid », quêtes concernées |
+
+**Fiche de quête** : panneau ouvert par `?quete=<slug>` dans toutes les vues, donc partageable. Elle montre marchand, niveau, faction, cartes, objectifs et leurs conditions, objets et quantités, clés, prérequis, quêtes débloquées, causes d'échec, récompenses, lien wiki.
+
+**Filtres** (dans l'URL) : recherche FR/EN sans accents, marchand, carte, avancement.
+
+**Langue** : français ou anglais, au choix dans l'en-tête, mémorisée dans le navigateur. Au premier passage, français si le navigateur est en français, anglais sinon. Les liens et la progression sont communs aux deux langues.
+
+**Profil** (barre du haut, mémorisé dans le navigateur) : niveau du joueur, niveau de chaque marchand, réputation chez Fence. Départ : niveau 1 partout, réputation 0. « Disponibles seulement » retire les quêtes verrouillées des listes, cartes et objets ; l'arbre les estompe pour garder les chaînes lisibles.
+
+Une quête est disponible si le marchand est débloqué, si le niveau du joueur, les niveaux de marchand, la réputation, le nombre de quêtes terminées et les quêtes préalables conviennent, et si aucune quête incompatible n'est terminée. Une quête en cours n'est jamais verrouillée. Jaeger et Ref se débloquent par une quête ; un niveau 2 ou plus, ou une quête déjà commencée chez eux, vaut aussi déblocage. Non pris en compte : accès à Lightkeeper et au conducteur du BTR (absent de la source), délais d'attente, dialogues, quêtes à échouer (l'échec n'est pas suivi). Un test simule une partie complète et vérifie que chaque quête devient accessible.
+
+**Progression** (dans le navigateur, `localStorage`) : chaque quête est à faire, en cours ou terminée. La faction est un réglage global.
+
+## 4. Règles de calcul des objets
+
+1. Une quête demande souvent de *trouver* puis de *remettre* le même objet : compté une seule fois.
+2. Les objectifs facultatifs ne sont pas comptés.
+3. Un objectif acceptant plusieurs objets forme une ligne « au choix », jamais répartie entre les objets.
+4. Les quêtes terminées sont retirées du total.
+5. Sans faction choisie, les quêtes BEAR et USEC s'additionnent : la vue l'indique.
+6. Limite connue : des quêtes mutuellement exclusives sont toutes comptées.
+
+## 5. Carte interactive
+
+- Chaque objectif localisé a un point et, si la source la donne, le contour de sa zone. Un objectif peut avoir plusieurs emplacements possibles.
+- Une sortie imposée est placée grâce aux sorties de la carte.
+- 552 objectifs sur les 762 liés à une carte ont une position (24/12/2026). Les autres, surtout des éliminations, se font en général partout : la vue en donne le nombre.
+- L'étage se déduit de la hauteur et du bâtiment. Point plein : étage affiché. Point creux : autre étage.
+- Cliquer un point ouvre la fiche. Si plusieurs quêtes se superposent, une liste s'affiche.
+- Quête ouverte : ses points prennent le numéro de l'objectif, les autres s'estompent.
+- `?objectif=<id>` cadre la carte sur un objectif. Le lien « Voir sur la carte » existe dans la fiche et dans la liste.
+- Fonds : SVG de The Hideout, copiés dans `public/maps` (CC BY-NC-SA 4.0, crédit affiché, pas d'usage commercial). Le labo, Le labyrinthe et Brise-glace n'ont pas de SVG positionné : tuiles servies par tarkov.dev.
+- `npm run maps` refuse tout SVG contenant autre chose que du dessin (script, image, lien externe).
+
+## 6. Architecture
+
+```
+scripts/build-data.ts   téléchargement, écriture
+scripts/transform.ts    source brute -> modèle du site (pur, testé)
+scripts/build-loyalty.ts  conditions de niveau de marchand, d'après le wiki
+scripts/build-maps.ts   fonds de carte et géométrie
+scripts/config.ts       mode de jeu, langues, variantes de carte
+src/domain/             modèle et calculs purs (testés), sans React
+src/i18n/               textes de l'interface, un fichier par langue, même structure imposée par le typage
+src/state/              progression, filtres d'URL, chargement
+src/components/         fiche de quête et éléments partagés
+src/views/              une vue par fichier, déclarées dans views/index.ts
+```
+
+Pile : Vite, React, TypeScript, React Router, React Flow + dagre (chargés seulement avec l'arbre), Leaflet (seulement avec les cartes), Vitest. Site statique, sans serveur.
+
+Points d'extension :
+
+- **Nouvelle vue** : un composant, une ligne dans `src/views/index.ts`.
+- **Nouveau type d'objectif** : une ligne par langue dans `src/i18n`. Un type inconnu reste affiché avec son texte.
+- **Autre langue** : un fichier dans `src/i18n`, une ligne dans `src/i18n/index.tsx`, un code dans `scripts/config.ts`, les noms d'étages dans `scripts/build-maps.ts`.
+- **Autre mode** : `scripts/config.ts`.
+- **Changement de l'API** : seul `scripts/transform.ts` est touché.
+
+## 7. Pistes suivantes
+
+Export de la progression, mise à jour planifiée des données, planque et troc.

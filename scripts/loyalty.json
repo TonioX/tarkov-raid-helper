@@ -1,0 +1,152 @@
+{
+  "variables": {
+    "6a20540cf1b67a977cc5a088": {
+      "trader": "prapor",
+      "level": 1
+    },
+    "6a2688488bba18e0b0187a04": {
+      "trader": "prapor",
+      "level": 2
+    },
+    "6a3171c927ca9591bf4db1c4": {
+      "trader": "mechanic",
+      "level": 1
+    },
+    "6a32651a811905ed0cac0973": {
+      "trader": "prapor",
+      "level": 3
+    },
+    "6a326525789ae12ecb0b2807": {
+      "trader": "prapor",
+      "level": 4
+    },
+    "6a3c0fefbea2d2ad581c090b": {
+      "trader": "mechanic",
+      "level": 2
+    },
+    "6a3cf95c6b35530c4a4f532e": {
+      "trader": "mechanic",
+      "level": 3
+    },
+    "6a3d1c0990e9ffe15463e961": {
+      "trader": "mechanic",
+      "level": 4
+    },
+    "6a43a01ccc83aceedd35f09c": {
+      "trader": "jaeger",
+      "level": 1
+    },
+    "6a43a095bfef0cd74c298963": {
+      "trader": "jaeger",
+      "level": 2
+    },
+    "6a43a13633c97d216dfc85de": {
+      "trader": "jaeger",
+      "level": 3
+    },
+    "6a43a16dde81644a7951f31b": {
+      "trader": "jaeger",
+      "level": 4
+    },
+    "6a4b339f18db62e03b4f7ded": {
+      "trader": "ragman",
+      "level": 1
+    },
+    "6a4b4e6a30dac4b01af220aa": {
+      "trader": "ragman",
+      "level": 2
+    },
+    "6a4b9c9a60b56d421cceea18": {
+      "trader": "ragman",
+      "level": 3
+    },
+    "6a4e4ab3ecd1145894d00990": {
+      "trader": "therapist",
+      "level": 1
+    },
+    "6a4e4aed3ded7a18126603f6": {
+      "trader": "therapist",
+      "level": 2
+    },
+    "6a4e4b28629dc64c4001967c": {
+      "trader": "therapist",
+      "level": 3
+    },
+    "6a56925b1c30ba5a77c7c518": {
+      "trader": "therapist",
+      "level": 4
+    },
+    "6a59f3ba06c8949abad30871": {
+      "trader": "skier",
+      "level": 1
+    },
+    "6a5a111de1f417ac80a163e5": {
+      "trader": "skier",
+      "level": 2
+    },
+    "6a5a115181116e807b55f258": {
+      "trader": "skier",
+      "level": 3
+    },
+    "6a5a1192efde11cc7105b18f": {
+      "trader": "skier",
+      "level": 4
+    },
+    "6a5ba40fe5c4eaef5610f232": {
+      "trader": "peacekeeper",
+      "level": 1
+    },
+    "6a5ba450a7851e16ce0bde44": {
+      "trader": "peacekeeper",
+      "level": 2
+    },
+    "6a5ba48b8cfd0bddb3d4d2e1": {
+      "trader": "peacekeeper",
+      "level": 3
+    },
+    "6a5ba4c57cbb93b629051591": {
+      "trader": "peacekeeper",
+      "level": 4
+    }
+  },
+  "quests": {
+    "657315ddab5a49b71f098853": 1,
+    "657315df034d76585f032e01": 1,
+    "657315e270bb0b8dba00cc48": 1,
+    "657315e4a6af4ab4b50f3459": 1,
+    "5936d90786f7742b1420ba5b": 1,
+    "59689fbd86f7740d137ebfc4": 1,
+    "596a0e1686f7741ddf17dbee": 1,
+    "596b36c586f77450d6045ad2": 1,
+    "59c512ad86f7741f0d09de9b": 2,
+    "5a0327ba86f77456b9154236": 1,
+    "5a27bafb86f7741c73584017": 1,
+    "5a68661a86f774500f48afb0": 1,
+    "5ac23c6186f7741247042bad": 1,
+    "5ae448bf86f7744d733e55ee": 1,
+    "5ae448f286f77448d73c0131": 1,
+    "5ae449c386f7744bde357697": 1,
+    "5d2495a886f77425cd51e403": 1,
+    "5d24b81486f77439c92d6ba8": 1,
+    "5d25e2e286f77444001e2e48": 2,
+    "5fd9fad9c1ce6b1a3b486d00": 1,
+    "600302d73b897b11364cd161": 1,
+    "60c0c018f7afb4354815096a": 2,
+    "60e71b9bbd90872cb85440f3": 2,
+    "61e6e5e0f5b9633f6719ed95": 1,
+    "61e6e60223374d168a4576a6": 1,
+    "61e6e615eea2935bc018a2c5": 1,
+    "61e6e621bfeab00251576265": 1,
+    "6391359b9444fb141f4e6ee6": 2,
+    "639136d68ba6894d155e77cf": 2,
+    "64e7b971f9d6fa49d6769b44": 2,
+    "64e7b9bffd30422ed03dad38": 2,
+    "6578eb36e5020875d64645cd": 2,
+    "669fa399033a3ce9870338a8": 2,
+    "66b38c7bf85b8bf7250f9cb6": 1,
+    "6752f6d83038f7df520c83e8": 2,
+    "675c1570526ff496850895d9": 1,
+    "675c1d6d59b0575973008fc7": 1,
+    "61e6e60c5ca3b3783662be27": 1
+  }
+}

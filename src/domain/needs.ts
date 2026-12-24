@@ -1,0 +1,85 @@
+import type { Objective, Quest } from './types.ts'
+
+export type NeedKind = 'hand' | 'find' | 'place' | 'use' | 'build'
+
+const KIND_BY_TYPE: Record<string, NeedKind> = {
+  giveItem: 'hand',
+  findItem: 'find',
+  plantItem: 'place',
+  mark: 'place',
+  useItem: 'use',
+  buildWeapon: 'build',
+}
+
+export interface NeedUse {
+  quest: Quest
+  objective: Objective
+  kind: NeedKind
+  count: number
+  foundInRaid: boolean
+}
+
+export interface Need {
+  key: string
+  /** Several items means "any of these". */
+  items: string[]
+  total: number
+  foundInRaid: number
+  uses: NeedUse[]
+}
+
+const itemsKey = (o: Objective) => [...(o.items ?? [])].sort().join('+')
+
+/** Items one quest asks for. "Find X" then "hand over X" counts once. */
+export function questNeeds(quest: Quest): NeedUse[] {
+  const handed = new Set(
+    quest.objectives.filter((o) => o.type === 'giveItem' && !o.optional).map(itemsKey),
+  )
+  return quest.objectives.flatMap((objective): NeedUse[] => {
+    const kind = KIND_BY_TYPE[objective.type]
+    if (!kind || objective.optional || !objective.items?.length) return []
+    if (kind === 'find' && handed.has(itemsKey(objective))) return []
+    return [{
+      quest,
+      objective,
+      kind,
+      count: objective.count ?? 1,
+      foundInRaid: objective.foundInRaid ?? false,
+    }]
+  })
+}
+
+/** Totals per item. A quest asking for the same item several times gets one line. */
+export function sumNeeds(uses: NeedUse[]): Need[] {
+  const needs = new Map<string, Need>()
+  for (const use of uses) {
+    const key = itemsKey(use.objective)
+    let need = needs.get(key)
+    if (!need) {
+      need = { key, items: use.objective.items!, total: 0, foundInRaid: 0, uses: [] }
+      needs.set(key, need)
+    }
+    need.total += use.count
+    if (use.foundInRaid) need.foundInRaid += use.count
+    const same = need.uses.find((u) =>
+      u.quest === use.quest && u.kind === use.kind && u.foundInRaid === use.foundInRaid)
+    if (same) same.count += use.count
+    else need.uses.push({ ...use })
+  }
+  return [...needs.values()]
+}
+
+export interface KeyNeed { key: string; items: string[]; quests: Quest[] }
+
+export function keyNeeds(entries: Array<{ quest: Quest; objectives: Objective[] }>): KeyNeed[] {
+  const out = new Map<string, KeyNeed>()
+  for (const { quest, objectives } of entries) {
+    for (const items of objectives.flatMap((o) => o.keys ?? [])) {
+      const key = [...items].sort().join('+')
+      const need = out.get(key) ?? { key, items, quests: [] }
+      if (!need.quests.includes(quest)) need.quests.push(quest)
+      out.set(key, need)
+    }
+  }
+  return [...out.values()]
+}

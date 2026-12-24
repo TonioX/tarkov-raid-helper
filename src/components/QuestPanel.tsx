@@ -31,6 +31,8 @@ function Detail({ label, ids }: { label: string; ids?: string[] }) {
   )
 }
 
+const flat = (sets?: string[][]) => sets && [...new Set(sets.flat())]
+
 function conditions(o: Objective, t: Messages): string[] {
   const c = t.condition
   const out: string[] = []
@@ -75,8 +77,8 @@ function ObjectiveItem({ quest, objective: o }: { quest: Quest; objective: Objec
       {o.items && <ItemChoice ids={o.items} />}
       {o.anyItem && <p className="hint">{t.sheet.anyItem}</p>}
       <Detail label={t.sheet.weapons} ids={o.weapons} />
-      <Detail label={t.sheet.mods} ids={o.mods} />
-      <Detail label={t.sheet.wearing} ids={o.wearing} />
+      <Detail label={t.sheet.mods} ids={flat(o.mods)} />
+      <Detail label={t.sheet.wearing} ids={flat(o.wearing)} />
       <Detail label={t.sheet.notWearing} ids={o.notWearing} />
       <Detail label={t.sheet.buildParts} ids={o.buildParts} />
     </li>

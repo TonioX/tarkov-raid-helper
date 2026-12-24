@@ -2,7 +2,16 @@ export type Faction = 'Any' | 'BEAR' | 'USEC'
 export type PrereqStatus = 'complete' | 'active' | 'failed'
 
 export interface Trader { slug: string; name: string; image: string }
-export interface GameMap { slug: string; name: string }
+export interface GameMap {
+  slug: string
+  name: string
+  /** Minutes. */
+  duration: number
+  /** Bosses and guards worth knowing about, most likely first. */
+  bosses: Array<{ name: string; chance: number; image: string }>
+  /** Items needed to enter. */
+  accessKeys: string[]
+}
 export interface Item { name: string; short: string; icon: string; wiki?: string; quest?: true }
 
 export interface Compare { value: number; op: string }
@@ -36,8 +45,9 @@ export interface Objective {
   /** Each entry is needed; inside an entry, any key works. */
   keys?: string[][]
   weapons?: string[]
-  mods?: string[]
-  wearing?: string[]
+  /** Alternatives; inside one, every part is needed. */
+  mods?: string[][]
+  wearing?: string[][]
   notWearing?: string[]
   buildParts?: string[]
   buildCategories?: string[]

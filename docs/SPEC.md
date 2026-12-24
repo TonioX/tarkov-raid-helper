@@ -43,6 +43,7 @@ Chaque nuit à 03:17 UTC : niveaux du wiki, données, tests, puis commit et publ
 | `/` | Liste des quêtes, groupée par marchand, par carte ou par niveau |
 | `/arbre` | Graphe des prérequis d'un marchand, de tous, ou de la chaîne d'une seule quête |
 | `/cartes/:carte` | Carte interactive, puis quêtes d'une carte, limitées aux objectifs qui s'y déroulent, avec clés et matériel à emporter |
+| `/raid/:carte` | Préparation d'un raid : quêtes proposées, équipement, objets à emporter et à rapporter |
 | `/objets` | Objets nécessaires, quantités cumulées, part « trouvé en raid », quêtes concernées |
 
 **Fiche de quête** : panneau ouvert par `?quete=<slug>` dans toutes les vues, donc partageable. Elle montre marchand, niveau, faction, cartes, objectifs et leurs conditions, objets et quantités, clés, prérequis, quêtes débloquées, causes d'échec, récompenses, lien wiki.
@@ -80,7 +81,17 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 - Fonds : SVG de The Hideout, copiés dans `public/maps` (CC BY-NC-SA 4.0, crédit affiché, pas d'usage commercial). Le labo, Le labyrinthe et Brise-glace n'ont pas de SVG positionné : tuiles servies par tarkov.dev.
 - `npm run maps` refuse tout SVG contenant autre chose que du dessin (script, image, lien externe).
 
-## 6. Architecture
+## 6. Préparation d'un raid
+
+- **Quêtes** : seules les quêtes disponibles pour le profil. Proposition de 5 au plus, sans conflit entre elles : d'abord celles en cours, puis celles de la carte, celles qui s'y terminent entièrement, celles qui en débloquent le plus. Le choix est dans l'URL (`quetes`).
+- **Armes** : l'arme qui sert le plus d'objectifs, vendue à ton niveau si possible, et capable de porter les modules exigés. Deux armes principales, un pistolet, une arme de mêlée au plus.
+- **Tenue** : ce que les quêtes imposent ou interdisent. Une interdiction générale (« sans armure ») laisse la place vide.
+- **Complément** : ce que les marchands vendent au niveau du joueur, déblocages par quête compris. « Le meilleur » : classe, pénétration ou capacité la plus haute. « Économique » : le moins cher au-dessus d'un minimum (classe 3, pénétration 20).
+- **Conflits** : arme sans place, tenue ou horaire incompatible, signalés quête par quête.
+- Non pris en compte : marché aux puces, trocs, objets déjà dans la planque, compatibilité casque et audio. Les armes sont les modèles complets des marchands ; une plaque ou un module supplémentaire n'est pas chiffré.
+- Données : `public/data/gear.<langue>.json`, chargé seulement par cette vue.
+
+## 7. Architecture
 
 ```
 scripts/build-data.ts   téléchargement, écriture
@@ -105,6 +116,6 @@ Points d'extension :
 - **Autre mode** : `scripts/config.ts`.
 - **Changement de l'API** : seul `scripts/transform.ts` est touché.
 
-## 7. Pistes suivantes
+## 8. Pistes suivantes
 
 Planque et troc.

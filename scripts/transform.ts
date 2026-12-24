@@ -1,5 +1,5 @@
 import type { Dataset, Item, Objective, PrereqStatus, Quest, Spot } from '../src/domain/types.ts'
-import { MAP_VARIANTS, MAX_LISTED_ITEMS, TRADER_ORDER } from './config.ts'
+import { MAP_VARIANTS, ORDINARY_MOBS, MAX_LISTED_ITEMS, TRADER_ORDER } from './config.ts'
 
 /* The source is external and loosely shaped: it is read as `any` here, and only here. */
 type Raw = any
@@ -47,6 +47,11 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
   const useItems = (list: Raw): string[] | undefined => {
     const ids = (list ?? []).flat().map((x: Raw) => (typeof x === 'string' ? x : x.id))
     return ids.length ? [...new Set<string>(ids)].map(useItem) : undefined
+  }
+  /** Alternatives, each being a set of items needed together. */
+  const useSets = (list: Raw): string[][] | undefined => {
+    const sets = (list ?? []).map((set: Raw) => useItems([set]) ?? []).filter((set: string[]) => set.length)
+    return sets.length ? sets : undefined
   }
   const traderSlug = (id: string): string => {
     const trader = src.traders[id]
@@ -117,8 +122,8 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
         ? o.requiredKeys.map((any: string[]) => any.map(useItem))
         : undefined,
       weapons: useItems(o.usingWeapon),
-      mods: useItems(o.usingWeaponMods),
-      wearing: useItems(o.wearing),
+      mods: useSets(o.usingWeaponMods),
+      wearing: useSets(o.wearing),
       notWearing: useItems(o.notWearing),
       buildParts: useItems(o.containsAll),
       buildCategories: o.containsCategory?.length
@@ -231,10 +236,28 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
     }))
     .sort((a, b) => rank(a.slug) - rank(b.slug))
 
+  const bossesOf = (map: Raw) => {
+    const bosses = new Map<string, { name: string; chance: number; image: string }>()
+    for (const { mob, spawnChance } of map.bosses ?? []) {
+      const raw = src.maps.mobs[mob]
+      if (!raw || ORDINARY_MOBS.has(raw.normalizedName)) continue
+      const name = tr.maps[raw.name] ?? raw.name
+      const chance = Math.max(bosses.get(name)?.chance ?? 0, spawnChance)
+      bosses.set(name, { name, chance, image: raw.imagePortraitLink })
+    }
+    return [...bosses.values()].sort((a, b) => b.chance - a.chance)
+  }
+
   const usedMaps = new Set(quests.flatMap((q) => [...q.maps, ...q.objectives.flatMap((o) => o.maps)]))
   const maps = Object.values<Raw>(src.maps.maps)
     .filter((m) => usedMaps.has(m.normalizedName))
-    .map((m) => ({ slug: m.normalizedName as string, name: tr.maps[m.name] ?? m.name }))
+    .map((m) => ({
+      slug: m.normalizedName as string,
+      name: tr.maps[m.name] ?? m.name,
+      duration: m.raidDuration as number,
+      bosses: bossesOf(m),
+      accessKeys: (m.accessKeys ?? []).map(useItem),
+    }))
     .sort((a, b) => a.name.localeCompare(b.name, meta.lang))
 
   const order = new Map(traders.map((t, i) => [t.slug, i]))

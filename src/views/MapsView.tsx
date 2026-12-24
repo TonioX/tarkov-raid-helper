@@ -1,13 +1,12 @@
 import { lazy, Suspense, useMemo } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
-import type { PlacedSpot } from '../components/QuestMap.tsx'
 import { ItemChoice } from '../components/ItemRef.tsx'
 import { DoneToggle, ObjectiveCount, QuestLink, QuestTags } from '../components/QuestBits.tsx'
 import { ParamSelect, SearchBox, StatusSelect, useStatusFilter } from '../components/Toolbar.tsx'
-import { ANY_MAP, filterQuests, statusOf } from '../domain/filter.ts'
+import { ANY_MAP, filterQuests } from '../domain/filter.ts'
 import { objectiveLabel } from '../domain/labels.ts'
 import { keyNeeds, questNeeds, sumNeeds } from '../domain/needs.ts'
-import type { Objective, Quest } from '../domain/types.ts'
+import { objectivesOn, spotsOn, type PlacedSpot } from '../domain/spots.ts'
 import { useI18n } from '../i18n/index.tsx'
 import { useMyQuests } from '../state/available.ts'
 import { useData } from '../state/data.tsx'
@@ -15,13 +14,6 @@ import { useMapHref, useParam, useQuestHref } from '../state/params.ts'
 import { useProgress } from '../state/progress.tsx'
 
 const QuestMap = lazy(() => import('../components/QuestMap.tsx'))
-
-/** Raid objectives with no map: they progress wherever you play. */
-const ANYWHERE = new Set(['shoot', 'extract', 'experience', 'useItem'])
-
-const objectivesOn = (quest: Quest, map: string): Objective[] =>
-  quest.objectives.filter((o) =>
-    map === ANY_MAP ? !o.maps.length && ANYWHERE.has(o.type) : o.maps.includes(map))
 
 const withoutObjective = (search: string) => {
   const params = new URLSearchParams(search)
@@ -64,9 +56,7 @@ export function MapsView() {
   const spots = useMemo<PlacedSpot[]>(() => {
     const shown = entries.map((e) => e.quest)
     if (focused && !shown.includes(focused)) shown.push(focused)
-    return shown.flatMap((quest) => quest.objectives.flatMap((objective, i) =>
-      (objective.spots ?? []).filter((s) => s.map === current).map((spot) => (
-        { quest, objective, spot, rank: i + 1, status: statusOf(progress, quest) }))))
+    return spotsOn(shown, current, progress)
   }, [entries, focused, current, progress])
   const unplaced = entries.flatMap((e) => e.objectives)
     .filter((o) => !o.spots?.some((s) => s.map === current)).length

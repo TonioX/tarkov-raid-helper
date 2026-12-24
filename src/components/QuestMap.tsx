@@ -2,20 +2,10 @@ import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import geometries from '../data/map-geometry.json'
-import type { Status } from '../domain/filter.ts'
 import { floorOf, rotate, type Bounds, type MapGeometry } from '../domain/geometry.ts'
 import { objectiveLabel } from '../domain/labels.ts'
-import type { Objective, Quest, Spot } from '../domain/types.ts'
+import type { PlacedSpot } from '../domain/spots.ts'
 import { useI18n, type Messages } from '../i18n/index.tsx'
-
-export interface PlacedSpot {
-  quest: Quest
-  objective: Objective
-  spot: Spot
-  /** Rank of the objective in the quest sheet. */
-  rank: number
-  status: Status
-}
 
 interface Props {
   map: string

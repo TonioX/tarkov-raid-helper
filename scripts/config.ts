@@ -3,12 +3,14 @@ export const GAME_MODE = 'pve'
 /** Site languages. `alt` is a second name, also used by the search. */
 export const LANGS = [{ lang: 'fr', alt: 'en' }, { lang: 'en', alt: 'fr' }]
 export const outputFor = (lang: string) => `public/data/quests.${lang}.json`
+export const gearOutputFor = (lang: string) => `public/data/gear.${lang}.json`
 
 /** Meaning of the source's opaque variables, written by build-loyalty.ts. */
 export const LOYALTY_FILE = 'scripts/loyalty.json'
 
 /** Fewer quests than this means a broken source, not a game change. */
 export const MIN_QUESTS = 300
+export const MIN_GEAR = 150
 
 /** Longer lists ("sell any item") are flagged as "any item" instead of listed. */
 export const MAX_LISTED_ITEMS = 200
@@ -20,6 +22,9 @@ export const MAP_VARIANTS: Record<string, string> = {
   'night-factory': 'factory',
   'the-lab-dark': 'the-lab',
 }
+
+/** Present in the source's boss list, but met in every raid. */
+export const ORDINARY_MOBS = new Set(['bear', 'usec', 'af'])
 
 /** In-game order. Unknown traders are appended. */
 export const TRADER_ORDER = [

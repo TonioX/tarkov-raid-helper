@@ -1,8 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
-import type { Dataset } from '../src/domain/types.ts'
 import { findCycle } from '../src/domain/graph.ts'
-import { API, GAME_MODE, LANGS, LOYALTY_FILE, MIN_QUESTS, outputFor } from './config.ts'
+import { API, GAME_MODE, gearOutputFor, LANGS, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, outputFor } from './config.ts'
+import { gearData } from './gear.ts'
 import { transform } from './transform.ts'
 
 let sourceUpdatedAt: string | null = null
@@ -58,30 +58,31 @@ for (const { quests } of datasets) {
 }
 
 /** The dates change on every run: only the rest tells whether the game did. */
-const contentOf = ({ meta: _, ...content }: Dataset) => JSON.stringify(content)
+const contentOf = ({ meta: _, ...content }: any) => JSON.stringify(content)
 
-async function isUnchanged(output: string, dataset: Dataset): Promise<boolean> {
-  try {
-    return contentOf(JSON.parse(await readFile(output, 'utf8'))) === contentOf(dataset)
-  } catch {
-    return false // Missing or damaged file: write it.
+async function save(output: string, content: object, summary: string) {
+  const before = await readFile(output, 'utf8').then(JSON.parse, () => null) // Missing or damaged: write it.
+  if (before && contentOf(before) === contentOf(content)) {
+    console.log(`${output} : aucun changement`)
+    return
   }
+  const json = JSON.stringify(content)
+  await mkdir(dirname(output), { recursive: true })
+  await writeFile(output, json)
+  console.log(`${output} : ${summary}, ${Math.round(json.length / 1024)} Ko`)
+}
+
+const stocks = LANGS.map(({ lang }) => ({ lang, gear: gearData(items, tasks, traders, byLang.get(lang)![3]) }))
+if (stocks[0]!.gear.items.length < MIN_GEAR) {
+  throw new Error(`Seulement ${stocks[0]!.gear.items.length} équipements en vente, fichiers non modifiés.`)
 }
 
 for (const dataset of datasets) {
-  const output = outputFor(dataset.meta.lang)
-  if (await isUnchanged(output, dataset)) {
-    console.log(`${output} : aucun changement`)
-    continue
-  }
-  const json = JSON.stringify(dataset)
-  await mkdir(dirname(output), { recursive: true })
-  await writeFile(output, json)
-  console.log(
-    `${output} : ${dataset.quests.length} quêtes, ${dataset.traders.length} marchands, `
-    + `${dataset.maps.length} cartes, ${Object.keys(dataset.items).length} objets, `
-    + `${Math.round(json.length / 1024)} Ko`,
-  )
+  await save(outputFor(dataset.meta.lang), dataset,
+    `${dataset.quests.length} quêtes, ${dataset.maps.length} cartes, ${Object.keys(dataset.items).length} objets`)
+}
+for (const { lang, gear } of stocks) {
+  await save(gearOutputFor(lang), gear, `${gear.items.length} équipements en vente`)
 }
 
 const unexplained = datasets[0]!.quests.filter((q) => q.hiddenCondition).length

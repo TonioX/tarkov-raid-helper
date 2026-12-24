@@ -8,6 +8,9 @@ import { keyNeeds, questNeeds, sumNeeds } from '../src/domain/needs.ts'
 import geometries from '../src/data/map-geometry.json'
 import { contains, floorOf, rotate, type MapGeometry } from '../src/domain/geometry.ts'
 import { fromFile, sanitize, toFile, type Saved } from '../src/domain/save.ts'
+import type { GearData, GearItem, Slot } from '../src/domain/gear.ts'
+import { planRaid, suggestQuests, wearOptions } from '../src/domain/raid.ts'
+import { objectivesOn } from '../src/domain/spots.ts'
 import type { Dataset, Objective, PrereqStatus, Quest } from '../src/domain/types.ts'
 
 const objective = (o: Partial<Objective>): Objective =>
@@ -285,5 +288,82 @@ describe('backup', () => {
       .toEqual({
         progress: { a: 'done' }, faction: 'all', profile: { level: 1, loyalty: { q: 2 }, reputation: {} }, availableOnly: false,
       })
+  })
+})
+
+describe('raid plan', () => {
+  const item = (id: string, slot: Slot, power: number, price: number, more: Partial<GearItem> = {}): GearItem =>
+    ({ id, base: id, name: id, short: id, icon: '', slot, power, offers: [{ trader: 'prapor', level: 1, price }], ...more })
+  const gear: GearData = {
+    items: [
+      item('ak', 'primary', 0, 500, { caliber: 'c1', allround: true }),
+      item('elite', 'primary', 0, 900, { caliber: 'c2', allround: true, offers: [{ trader: 'prapor', level: 4, price: 900 }] }),
+      item('c1-good', 'ammo', 40, 10, { caliber: 'c1' }), item('c1-cheap', 'ammo', 22, 1, { caliber: 'c1' }),
+      item('c2-ammo', 'ammo', 60, 10, { caliber: 'c2' }),
+      item('vest3', 'body', 3, 100), item('vest5', 'body', 5, 900), item('helmet', 'head', 3, 50),
+    ],
+    slots: { ak: 'primary', bolt: 'primary', shotgun: 'primary', lmg: 'primary', vest3: 'body', vest5: 'body', helmet: 'head', mask: 'face' },
+    calibers: { ak: 'c1' },
+    fits: { ak: ['silencer'] },
+  }
+  const shoot = (slug: string, o: Partial<Objective>) => quest(slug, { objectives: [objective({ type: 'shoot', ...o })] })
+  const plan = (quests: Quest[], loyalty = {}, budget: 'best' | 'cheap' = 'best') => planRaid(
+    quests.map((q) => ({ quest: q, objectives: q.objectives })), gear,
+    situation({ level: 1, loyalty, reputation: {} }, {}, 'all', buildGraph(quests)), budget)
+  const ids = (p: { gear: Array<{ id: string }> }) => p.gear.map((g) => g.id)
+
+  it('proposes the best kit sold at the trader level, or a cheap one', () => {
+    expect(plan([]).weapons.map((w) => [w.id, w.ammo?.item.id])).toEqual([['ak', 'c1-good']])
+    expect(plan([], { prapor: 4 }).weapons[0]!.id).toBe('elite')
+    expect(ids(plan([]))).toEqual(['vest5', 'helmet'])
+    const cheap = plan([], {}, 'cheap')
+    expect([cheap.weapons[0]!.ammo!.item.id, ...ids(cheap)]).toEqual(['c1-cheap', 'vest3', 'helmet'])
+    expect(cheap.total).toBe(500 + 120 + 100 + 50)
+  })
+  it('takes the weapon that serves the most quests', () => {
+    const p = plan([shoot('a', { weapons: ['bolt', 'ak'] }), shoot('b', { weapons: ['ak'] })])
+    expect(p.weapons.map((w) => [w.id, w.uses.length])).toEqual([['ak', 2]])
+  })
+  it('only takes a weapon that can carry the required parts', () => {
+    const p = plan([shoot('a', { weapons: ['bolt', 'ak'], mods: [['silencer']] })])
+    expect(p.weapons.map((w) => [w.id, w.mods, w.others])).toEqual([['ak', [['silencer']], []]])
+    expect(plan([shoot('b', { weapons: ['bolt'], mods: [['silencer']] })]).conflicts).toHaveLength(1)
+  })
+  it('reports a third main weapon as a conflict', () => {
+    const p = plan([shoot('a', { weapons: ['bolt'] }), shoot('b', { weapons: ['shotgun'] }), shoot('c', { weapons: ['lmg'] })])
+    expect(p.weapons).toHaveLength(2)
+    expect(p.conflicts.map((c) => [c.quest.slug, c.kind])).toEqual([['c', 'weapon']])
+  })
+  it('suggests no armor when a quest forbids it, and reports the clash', () => {
+    const bare = shoot('bare', { notWearing: ['vest3', 'vest5'] })
+    expect(ids(plan([bare]))).toEqual(['helmet'])
+    expect(plan([bare]).barred).toEqual(['body'])
+    expect(plan([bare, shoot('armored', { wearing: [['vest3']] })]).conflicts.map((c) => c.kind)).toEqual(['gear'])
+  })
+  it('reads clothing on different places as all required', () => {
+    const slotOf = (id: string) => gear.slots[id]!
+    expect(wearOptions([['vest3'], ['helmet']], slotOf)).toEqual([['vest3', 'helmet']])
+    expect(wearOptions([['vest3'], ['vest5']], slotOf)).toEqual([['vest3'], ['vest5']])
+  })
+  it('intersects hours across midnight', () => {
+    expect(plan([shoot('a', { hours: [21, 6] }), shoot('b', { hours: [22, 7] })]).hours).toEqual([22, 6])
+    expect(plan([shoot('a', { hours: [21, 6] }), shoot('b', { hours: [10, 12] })]).conflicts.map((c) => c.kind)).toEqual(['hours'])
+  })
+
+  it.each([1, 2, 3, 4])('builds a complete kit and compatible quests on every real map (LL%i)', (level) => {
+    const data = load('fr')
+    const stock: GearData = JSON.parse(readFileSync('public/data/gear.fr.json', 'utf8'))
+    const loyalty = Object.fromEntries(data.traders.map((t) => [t.slug, level]))
+    const s = situation({ level: level * 15, loyalty, reputation: {} }, {}, 'USEC', buildGraph(data.quests))
+    for (const map of data.maps) {
+      const entries = forFaction(data.quests, 'USEC').filter((q) => isAvailable(s, q))
+        .map((q) => ({ quest: q, objectives: objectivesOn(q, map.slug) })).filter((e) => e.objectives.length)
+      const chosen = suggestQuests(entries, map.slug, stock, s)
+      const p = planRaid(entries.filter((e) => chosen.includes(e.quest)), stock, s, 'best')
+      expect(p.conflicts).toEqual([])
+      expect(p.weapons.length).toBeGreaterThan(0)
+      expect(p.total).toBeGreaterThan(0)
+      for (const g of p.gear) expect(g.buy || data.items[g.id]).toBeTruthy()
+    }
   })
 })

@@ -1,3 +1,4 @@
+import type { Slot } from '../domain/gear.ts'
 import type { NeedKind } from '../domain/needs.ts'
 import type { PrereqStatus } from '../domain/types.ts'
 
@@ -16,7 +17,7 @@ export const fr = {
   faction: 'Faction',
   allFactions: 'Toutes',
   viewsLabel: 'Vues',
-  views: { quests: 'Quêtes', tree: 'Arbre', maps: 'Cartes', items: 'Objets' },
+  views: { quests: 'Quêtes', tree: 'Arbre', maps: 'Cartes', raid: 'Raid', items: 'Objets' },
   footer: (quests: number) => `${count(quests, 'quête')} PvE, données `,
   footerDate: (date: string) => ` du ${date}. Site non affilié à Battlestate Games.`,
   loading: 'Chargement…',
@@ -229,6 +230,54 @@ export const fr = {
     zoomIn: 'Zoomer',
     zoomOut: 'Dézoomer',
     detail: (type: string, text: string) => `${type} : ${text}`,
+  },
+
+  raid: {
+    title: 'Préparer un raid',
+    heading: (map: string) => `Raid : ${map}`,
+    duration: (minutes: number) => `${minutes} min`,
+    basis: (level: number) => `Calculé pour ton profil (niveau ${level}, niveaux de marchand et quêtes terminées en haut de page).`,
+    quests: 'Quêtes',
+    onMap: 'Sur cette carte',
+    anywhere: 'À faire n’importe où',
+    noQuest: 'Aucune quête disponible sur cette carte avec ton profil.',
+    take: (quest: string) => `Prendre ${quest} pour ce raid`,
+    suggest: 'Proposer',
+    clear: 'Tout décocher',
+    conflicts: 'Impossible dans ce raid, à garder pour un autre :',
+    conflict: {
+      weapon: 'plus de place pour son arme',
+      gear: 'tenue incompatible',
+      hours: 'horaire incompatible',
+    },
+    kit: 'Équipement',
+    budget: 'Budget',
+    best: 'Le meilleur',
+    cheap: 'Économique',
+    gearFailed: 'Équipement non chargé.',
+    notSold: 'à trouver ou au marché',
+    requiredBy: 'exigé par',
+    with: 'avec',
+    others: (v: number) => `${count(v, 'autre arme acceptée', 'autres armes acceptées')}`,
+    rounds: (v: number) => `${v} ×`,
+    penetration: (v: number) => `pénétration ${v}`,
+    cells: (v: number) => `${v} cases`,
+    barred: 'Interdit par une quête',
+    nothing: 'Rien en vente à ton niveau',
+    orOthers: (v: number) => `ou ${count(v, 'autre')}`,
+    armorClass: (v: number) => `classe ${v}`,
+    price: (v: number) => `${n(Math.round(v))} ₽`,
+    total: 'Total chez les marchands',
+    bring: 'À emporter',
+    collect: 'À rapporter',
+    access: 'pour entrer',
+    questItem: 'objet de quête',
+    slots: {
+      primary: 'Arme', sidearm: 'Pistolet', melee: 'Mêlée', grenade: 'Grenades', launcher: 'Lance-grenades',
+      body: 'Armure', carrier: 'Porte-plaques', rig: 'Gilet', head: 'Casque', headset: 'Audio', face: 'Visage',
+      eyes: 'Lunettes', backpack: 'Sac', ammo: 'Munitions', medkit: 'Soins', heavyBleed: 'Hémorragie',
+      fracture: 'Fracture', painkiller: 'Antidouleur', surgery: 'Chirurgie', other: 'Autre',
+    } as Record<Slot, string>,
   },
 
   tree: {

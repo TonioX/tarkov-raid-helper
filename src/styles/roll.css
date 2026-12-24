@@ -106,8 +106,9 @@
 .stowed[data-tint='orange'] { background: #361e12; }
 .stowed[data-tint='blue'] { background: #15262f; }
 .stowed[data-tint='violet'] { background: #291c34; }
+.stowed.is-quest { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
 .stowed img { width: 100%; height: 100%; padding: 12px 3px 10px; object-fit: contain; min-height: 0; }
-.stowed img.is-turned { rotate: 90deg; }
+.stowed img.is-turned { position: absolute; left: 50%; top: 50%; width: calc(var(--down) * var(--cell)); height: calc(var(--across) * var(--cell)); padding: 6px 14px; translate: -50% -50%; rotate: 90deg; max-width: none; }
 .stowed-name { top: 2px; right: 3px; max-width: calc(100% - 5px); font-size: .68rem; overflow: hidden; white-space: nowrap; }
 .stowed-note { right: 3px; bottom: 2px; font-size: .68rem; color: #d9dcc0; }
 .stash-row { display: flex; flex-wrap: wrap; gap: 14px 26px; }

@@ -13,6 +13,7 @@ import { clash, type GearData, type GearItem, type Slot } from '../src/domain/ge
 import { planRaid, suggestQuests, wearOptions } from '../src/domain/raid.ts'
 import { cheapest, decodeKit, encodeKit, requirementsOf, rollKit, rulesOf, seedOf, stow, type Loadout, type Style } from '../src/domain/roll.ts'
 import { bestOffer } from '../src/domain/raid.ts'
+import { luggageOf, parcelsOf } from '../src/domain/luggage.ts'
 import { pack, type Size } from '../src/domain/pack.ts'
 import { objectivesOn } from '../src/domain/spots.ts'
 import type { Dataset, Objective, PrereqStatus, Quest } from '../src/domain/types.ts'
@@ -368,11 +369,19 @@ describe('raid plan', () => {
       expect(p.weapons.length).toBeGreaterThan(0)
       expect(p.total).toBeGreaterThan(0)
       for (const g of p.gear) expect(g.buy || data.items[g.id]).toBeTruthy()
+      // A free choice of helmet must not take the place of the headset. An imposed one may.
+      const imposed = p.gear.filter((g) => g.uses.length).map((g) => g.id)
+      for (const slot of ['head', 'headset'] as const) {
+        if (p.barred.includes(slot) || p.gear.some((g) => g.slot === slot)) continue
+        const blocker = stock.items.some((i) => imposed.includes(i.base) && stock.items.some((o) => o.slot === slot && clash(i, o)))
+        expect(blocker, `${map.slug} ${slot}`).toBe(true)
+      }
     }
   })
 })
 
 describe('gear roulette', () => {
+  const frItems = load('fr').items
   const stock: GearData = JSON.parse(readFileSync('public/data/gear.fr.json', 'utf8'))
   const quests = load('fr').quests
   const byId = new Map(stock.items.map((i) => [i.id, i]))
@@ -444,6 +453,15 @@ describe('gear roulette', () => {
           gear: stock, offer: (x) => bestOffer(s, x), style: 'any', kept: {}, rules: rulesOf(plan), random: luck(level * 31 + map.name.length),
         })
         const bases = Object.values(kit).map((id) => byId.get(id)!.base)
+        const parcels = parcelsOf(luggageOf(group, map), frItems)
+        const bagged = rollKit({
+          gear: stock, offer: (x) => bestOffer(s, x), style: 'any', kept: {}, rules: rulesOf(plan, parcels), random: luck(level),
+        })
+        const load = stow(bagged, stock, parcels)
+        const placed = [...load.rig, ...load.backpack].flat().filter((p) => p.item.quest)
+        expect(placed.length + load.left.length).toBe(parcels.length)
+        const holds = stock.items.some((i) => i.slot === 'backpack' && bestOffer(s, i) && !pack(i.grids!, parcels).left.length)
+        if (holds) expect(load.left, `${map.slug} ${group[0]?.quest.slug}`).toEqual([])
         for (const id of plan.forbidden) expect(bases).not.toContain(id)
         if (plan.barred.includes('body')) expect(kit.body ?? (byId.get(kit.rig!)!.slot === 'carrier' ? kit.rig : undefined)).toBeUndefined()
         if (plan.barred.includes('head')) expect(kit.head).toBeUndefined()
@@ -500,4 +518,20 @@ it('packs items without overlap, turning them when needed', () => {
       Array.from({ length: w * h }, (_, n) => `${x + (n % w)},${y + Math.floor(n / w)}`))
     expect(new Set(cells).size, `grid ${g}`).toBe(cells.length)
   })
+})
+
+it('packs what quests need once per piece, choosing the smallest alternative', () => {
+  const item = (size: Size) => ({ name: 'n', short: 's', icon: '', size })
+  const items = { marker: item([1, 1]), rifle: item([6, 2]), pistol: item([2, 1]), key: item([1, 1]), pass: item([1, 1]) }
+  const q = quest('q', { objectives: [
+    objective({ type: 'mark', items: ['marker'], count: 3, maps: ['m'] }),
+    objective({ type: 'plantItem', items: ['rifle', 'pistol'], maps: ['m'], keys: [['key']] }),
+    objective({ type: 'plantItem', items: ['pistol'], maps: ['m'] }),
+    objective({ type: 'plantItem', items: ['rifle'], maps: ['elsewhere'] }),
+  ] })
+  const map = { slug: 'm', name: 'm', duration: 0, bosses: [], accessKeys: ['pass'] }
+  const parcels = parcelsOf(luggageOf([{ quest: q, objectives: objectivesOn(q, 'm') }], map), items)
+  expect(parcels.map((p) => p.key.replace(/\d*-/, '-').replace(/-\d+$/, ''))).toEqual(
+    ['bring-pistol', 'bring-pistol', 'bring-marker', 'bring-marker', 'bring-marker', 'access-pass', 'key-key'])
+  expect(new Set(parcels.map((p) => p.key)).size).toBe(parcels.length)
 })

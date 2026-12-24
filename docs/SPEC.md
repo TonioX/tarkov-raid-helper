@@ -99,7 +99,7 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 - **Cadenas** : garde un objet, le reste s'y adapte.
 - **Écran** : repris de l'écran d'équipement du jeu. Les grilles du gilet et du sac sont les vraies, à leur place (relevé de tarkov.dev, `scripts/grid-layouts.json` ; un objet absent du relevé est disposé automatiquement) ; chargeurs, grenade et soins y sont rangés. Un porte-plaques occupe l'emplacement du gilet tactique.
 - **Couteau** : choisi par le joueur et mémorisé dans le navigateur, car il dépend de l'édition du jeu. Ni tiré, ni dans le lien. Brassard et plaque sont absents.
-- **Mode raid** (`?raid=<carte>&quetes=…`, bouton de l'onglet Raid) : chaque rouleau ne s'arrête que sur ce que les quêtes acceptent, les emplacements interdits restent vides. Une exigence introuvable chez les marchands est signalée et l'emplacement tiré librement.
+- **Mode raid** (`?raid=<carte>&quetes=…`, bouton de l'onglet Raid) : chaque rouleau ne s'arrête que sur ce que les quêtes acceptent, les emplacements interdits restent vides. Clés, carte d'accès et objets à déposer ou utiliser sont rangés dans le sac, tiré parmi ceux où tout rentre si possible ; entre plusieurs objets acceptés, le moins encombrant est pris. Une exigence introuvable chez les marchands est signalée et l'emplacement tiré librement.
 - **Rareté** : rang de prix parmi les objets du même emplacement.
 - Nom d'opération, commentaire et défi dépendent seulement du tirage, donc identiques pour qui ouvre le lien (`?kit=`).
 - **Animation** : rouleaux arrêtés l'un après l'autre, arme en dernier ; un second appui arrête tout. Sans animation si le système demande moins de mouvement.

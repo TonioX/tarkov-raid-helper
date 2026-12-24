@@ -12,6 +12,7 @@ import type { GearData, GearItem } from '../domain/gear.ts'
 import type { Placed, Size } from '../domain/pack.ts'
 import { ANY_MAP } from '../domain/filter.ts'
 import { bestOffer, planRaid } from '../domain/raid.ts'
+import { luggageOf, parcelsOf } from '../domain/luggage.ts'
 import { objectivesOn } from '../domain/spots.ts'
 import {
   AMMO_OF, cheapest, decodeKit, encodeKit, rarityOf, reelItems, requirementsOf, rollKit, rulesOf, seedOf, standing, stow, supplyOf,
@@ -75,12 +76,15 @@ function Grids({ grids, layout, content, spin }: GridsProps) {
           {content[i]?.map(({ item, x, y, size }) => (
             <li
               key={item.key}
-              className={spin ? 'stowed is-dropped' : 'stowed'}
+              className={['stowed', spin && 'is-dropped', item.quest && 'is-quest'].filter(Boolean).join(' ')}
+              title={item.name}
               data-tint={item.tint}
               style={{
+                '--across': size[0],
+                '--down': size[1],
                 gridArea: `${y + 1} / ${x + 1} / span ${size[1]} / span ${size[0]}`,
                 animationDelay: `${order++ * 70}ms`,
-              }}
+              } as CSSProperties}
             >
               <img src={large(item.icon)} alt="" className={size[0] === item.size[0] ? undefined : 'is-turned'} />
               <span className="stowed-name">{item.short}</span>
@@ -96,7 +100,7 @@ function Grids({ grids, layout, content, spin }: GridsProps) {
 
 function Machine({ gear }: { gear: GearData }) {
   const { t } = useI18n()
-  const { traderBySlug, mapBySlug, graph } = useData()
+  const { traderBySlug, mapBySlug, graph, items } = useData()
   const now = useSituation()
   const { get, set } = useParam()
   const [kit, setKit] = useState<Loadout | null>(() => decodeKit(get('kit'), gear))
@@ -114,13 +118,11 @@ function Machine({ gear }: { gear: GearData }) {
   const offer = (item: GearItem) => (everything ? cheapest(item) : bestOffer(now, item))
   const map = mapBySlug.get(get('raid'))
   const selection = get('quetes')
-  const plan = useMemo(() => {
-    if (!map) return null
-    const quests = selection.split(',').flatMap((slug) => graph.bySlug.get(slug) ?? [])
-    return planRaid(quests.map((quest) => ({
-      quest, objectives: [...objectivesOn(quest, map.slug), ...objectivesOn(quest, ANY_MAP)],
-    })), gear, now, 'best')
-  }, [map, selection, graph, gear, now])
+  const entries = useMemo(() => (map ? selection.split(',').flatMap((slug) => graph.bySlug.get(slug) ?? [])
+    .map((quest) => ({ quest, objectives: [...objectivesOn(quest, map.slug), ...objectivesOn(quest, ANY_MAP)] })) : []),
+  [map, selection, graph])
+  const plan = useMemo(() => (map ? planRaid(entries, gear, now, 'best') : null), [map, entries, gear, now])
+  const parcels = useMemo(() => (map ? parcelsOf(luggageOf(entries, map), items) : []), [map, entries, items])
   const requirements = useMemo(() => (plan ? requirementsOf(plan) : []), [plan])
   const byId = useMemo(() => new Map(gear.items.map((i) => [i.id, i])), [gear])
   const item = (reel: ReelName) => byId.get(kit?.[reel] ?? '')
@@ -145,7 +147,7 @@ function Machine({ gear }: { gear: GearData }) {
       kept[reel] = kit?.[reel]
       if (reel === 'primary' || reel === 'sidearm' || reel === 'back') kept[AMMO_OF[reel]] = kit?.[AMMO_OF[reel]]
     }
-    const next = rollKit({ gear, offer, style, kept, rules: plan ? rulesOf(plan) : undefined })
+    const next = rollKit({ gear, offer, style, kept, rules: plan ? rulesOf(plan, parcels) : undefined })
     for (const id of [next.primary, next.back, next.body, next.rig, next.head, next.backpack]) {
       if (id) new Image().src = large(byId.get(id)!.icon)
     }
@@ -197,7 +199,7 @@ function Machine({ gear }: { gear: GearData }) {
     }, 0)
   const seed = kit ? seedOf(kit) : 0
   const rank = kit ? standing(kit, gear) : 0
-  const load = useMemo(() => (kit ? stow(kit, gear) : null), [kit, gear])
+  const load = useMemo(() => (kit ? stow(kit, gear, parcels) : null), [kit, gear, parcels])
   const armor = item('body') ?? item('rig')
   const gauges = [
     { label: t.roll.protection, value: armor?.power && armor.slot !== 'rig' ? armor.power : 0, max: 6 },
@@ -320,6 +322,8 @@ function Machine({ gear }: { gear: GearData }) {
           selection={selection}
           plan={plan}
           requirements={requirements}
+          parcels={parcels}
+          left={done && load ? load.left : null}
           met={done ? (r) => Object.values(kit).some((id) => r.ids.includes(byId.get(id)?.base ?? '')) : null}
           onLeave={() => set({ raid: null, quetes: null })}
         />

@@ -8,14 +8,13 @@ type Changes = Record<string, string | null | undefined>
 export function useParam() {
   const [params, setParams] = useSearchParams()
   const set = useCallback((changes: Changes, replace = true) => {
-    setParams((current) => {
-      const next = new URLSearchParams(current)
-      for (const [key, value] of Object.entries(changes)) {
-        if (value) next.set(key, value)
-        else next.delete(key)
-      }
-      return next
-    }, { replace, preventScrollReset: true })
+    // Read from the address bar, not from the last render: two quick changes must both count.
+    const next = new URLSearchParams(window.location.search)
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value)
+      else next.delete(key)
+    }
+    setParams(next, { replace, preventScrollReset: true })
   }, [setParams])
   return { get: (key: string) => params.get(key) ?? '', set }
 }

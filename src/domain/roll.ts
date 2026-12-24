@@ -1,4 +1,5 @@
 import { clash, type GearData, type GearItem, type Offer, type Slot } from './gear.ts'
+import type { Parcel } from './luggage.ts'
 import type { RaidPlan, Use } from './raid.ts'
 import { pack, type Placed, type Size } from './pack.ts'
 
@@ -62,6 +63,8 @@ export interface Rules {
   only: Partial<Record<Reel, string[]>>
   barred: Slot[]
   forbidden: string[]
+  /** Quest items the backpack must hold. */
+  parcels: Parcel[]
 }
 
 export const requirementsOf = (plan: RaidPlan): Requirement[] => [
@@ -70,14 +73,14 @@ export const requirementsOf = (plan: RaidPlan): Requirement[] => [
   ...plan.gear.filter((g) => g.uses.length).map((g) => ({ slot: g.slot, ids: [g.id], uses: g.uses, mods: [] })),
 ]
 
-export function rulesOf(plan: RaidPlan): Rules {
+export function rulesOf(plan: RaidPlan, parcels: Parcel[] = []): Rules {
   const only: Rules['only'] = {}
   for (const { slot, ids } of requirementsOf(plan)) {
     const reel = slot === 'primary' ? (only.primary ? 'back' : 'primary') : slot === 'carrier' ? 'rig' : slot
     // Knives are chosen by the player, launchers go under a weapon: neither has a reel.
     if ((REELS as readonly string[]).includes(reel)) only[reel as Reel] = ids
   }
-  return { only, barred: plan.barred, forbidden: plan.forbidden }
+  return { only, barred: plan.barred, forbidden: plan.forbidden, parcels }
 }
 
 interface RollOptions {
@@ -150,7 +153,15 @@ export function rollKit({ gear, offer, style, kept, rules, random = Math.random 
   // Few headsets are sold and many helmets block them: the headset goes first.
   for (const reel of ['headset', 'head', 'face', 'eyes', 'backpack', 'grenade',
     'medkit', 'heavyBleed', 'painkiller', 'fracture', 'surgery'] as const) {
-    if (!kit[reel] && !barred(reel)) kit[reel] = draw(reel, reelItems(gear, reel).filter(fits), price)?.id
+    if (kit[reel] || barred(reel)) continue
+    let items = reelItems(gear, reel).filter(fits)
+    if (reel === 'backpack' && rules?.parcels.length) {
+      const roomy = items.filter((i) => offer(i) && !pack(i.grids ?? [], rules.parcels).left.length)
+      // Nothing holds everything: the largest bags lose the least.
+      const cells = (i: GearItem) => (i.grids ?? []).reduce((sum, [w, h]) => sum + w * h, 0)
+      items = roomy.length ? roomy : items.filter(offer).sort((a, b) => cells(b) - cells(a)).slice(0, 3)
+    }
+    kit[reel] = draw(reel, items, price)?.id
   }
   return Object.fromEntries(Object.entries(kit).filter(([, id]) => id)) as Loadout
 }
@@ -202,10 +213,17 @@ export function seedOf(kit: Loadout): number {
   return hash >>> 0
 }
 
-export interface Stowed { key: string; short: string; icon: string; size: Size; note: string; tint?: string }
+export interface Stowed { key: string; short: string; icon: string; size: Size; note: string; tint?: string; name?: string; quest?: true }
 
-/** Fills the rig, then the backpack, the way a player would before a raid. */
-export function stow(kit: Loadout, gear: GearData): { rig: Array<Placed<Stowed>[]>; backpack: Array<Placed<Stowed>[]> } {
+export interface Stow {
+  rig: Array<Placed<Stowed>[]>
+  backpack: Array<Placed<Stowed>[]>
+  /** Quest items that fit nowhere. */
+  left: Parcel[]
+}
+
+/** Quest items go in the backpack first, magazines and care in the rig, and each takes what room is left. */
+export function stow(kit: Loadout, gear: GearData, parcels: Parcel[] = []): Stow {
   const byId = new Map(gear.items.map((i) => [i.id, i]))
   const at = (reel: Reel) => byId.get(kit[reel] ?? '')
   const items: Stowed[] = []
@@ -227,6 +245,13 @@ export function stow(kit: Loadout, gear: GearData): { rig: Array<Placed<Stowed>[
   if (grenade) items.push({ ...grenade, key: 'grenade-2', note: '' })
   const medkit = at('medkit')
   if (medkit) items.push({ ...medkit, key: 'medkit', note: String(medkit.power) })
-  const rig = pack(at('rig')?.grids ?? [], items)
-  return { rig: rig.grids, backpack: pack(at('backpack')?.grids ?? [], rig.left).grids }
+  const quest = parcels.map((p): Stowed => (
+    { key: p.key, name: p.name, short: p.short, icon: p.icon, size: p.size, tint: p.tint, note: '', quest: true }))
+  const [rigGrids, bagGrids] = [at('rig')?.grids ?? [], at('backpack')?.grids ?? []]
+  const homeless = new Set(pack(bagGrids, quest).left)
+  const rig = pack(rigGrids, [...items, ...homeless])
+  const lost = new Set(rig.left.filter((i) => i.quest).map((i) => i.key))
+  // Placed in the same order, quest items land where the first try put them.
+  const backpack = pack(bagGrids, [...quest.filter((q) => !homeless.has(q)), ...rig.left.filter((i) => !i.quest)])
+  return { rig: rig.grids, backpack: backpack.grids, left: parcels.filter((p) => lost.has(p.key)) }
 }

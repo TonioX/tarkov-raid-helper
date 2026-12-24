@@ -35,10 +35,14 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
     const raw = real ?? src.tasks.questItems[id]
     if (!raw) throw new Error(`Objet inconnu : ${id}`)
     const strings = real ? tr.items : tr.tasks
+    // A weapon alone is a bare receiver: what players carry is the complete build.
+    const built = src.items.items[raw.properties?.defaultPreset] ?? raw
     items[id] = {
       name: strings[raw.name] ?? raw.name,
       short: strings[raw.shortName] ?? raw.shortName,
-      icon: raw.iconLink,
+      icon: built.iconLink,
+      size: [built.width, built.height],
+      ...(raw.backgroundColor && { tint: raw.backgroundColor }),
       ...(raw.wikiLink && { wiki: raw.wikiLink }),
       ...(!real && { quest: true as const }),
     }

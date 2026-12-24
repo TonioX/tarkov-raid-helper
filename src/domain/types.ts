@@ -1,3 +1,5 @@
+import type { Size } from './pack.ts'
+
 export type Faction = 'Any' | 'BEAR' | 'USEC'
 export type PrereqStatus = 'complete' | 'active' | 'failed'
 
@@ -12,7 +14,17 @@ export interface GameMap {
   /** Items needed to enter. */
   accessKeys: string[]
 }
-export interface Item { name: string; short: string; icon: string; wiki?: string; quest?: true }
+export interface Item {
+  name: string
+  short: string
+  icon: string
+  wiki?: string
+  quest?: true
+  /** Cells taken in the inventory, fully built for a weapon. */
+  size: Size
+  /** Background color of the item in the game. */
+  tint?: string
+}
 
 export interface Compare { value: number; op: string }
 

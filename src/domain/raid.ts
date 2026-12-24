@@ -219,8 +219,9 @@ export function planRaid(entries: Entry[], data: GearData, s: Situation, budget:
   }
   fill('body', worn.has('rig') ? stock('body') : stock('body', 'carrier'))
   fill('rig', stock('rig'))
-  fill('head', stock('head'))
+  // Few headsets are sold and many helmets block them: the headset goes first.
   fill('headset', stock('headset'))
+  fill('head', stock('head'))
   fill('backpack', stock('backpack'))
   fill('medkit', stock('medkit'))
   if (!worn.get('medkit')?.buy?.item.cures?.includes('HeavyBleeding')) fill('heavyBleed', stock('heavyBleed'))

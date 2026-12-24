@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import type { RaidPlan } from '../domain/raid.ts'
+import type { Parcel } from '../domain/luggage.ts'
 import type { Requirement } from '../domain/roll.ts'
 import type { GameMap } from '../domain/types.ts'
 import { useI18n } from '../i18n/index.tsx'
@@ -12,13 +13,17 @@ interface Props {
   selection: string
   plan: RaidPlan
   requirements: Requirement[]
+  /** Quest items to carry. */
+  parcels: Parcel[]
+  /** Those that found no room in the drawn kit; null before the first roll. */
+  left: Parcel[] | null
   /** Whether the drawn kit covers a requirement; null before the first roll. */
   met: ((r: Requirement) => boolean) | null
   onLeave: () => void
 }
 
 /** What the quests of the planned raid ask from the roulette. */
-export function RaidBrief({ map, selection, plan, requirements, met, onLeave }: Props) {
+export function RaidBrief({ map, selection, plan, requirements, parcels, left, met, onLeave }: Props) {
   const { t } = useI18n()
   const { items } = useData()
   const raid = new URLSearchParams(selection ? { quetes: selection } : {})
@@ -30,7 +35,7 @@ export function RaidBrief({ map, selection, plan, requirements, met, onLeave }: 
         <Link to={{ pathname: `/raid/${map.slug}`, search: raid.toString() }}>{t.roll.backToRaid}</Link>
         <button className="text-button" onClick={onLeave}>{t.roll.leaveRaid}</button>
       </p>
-      {requirements.length === 0 && plan.barred.length === 0 && <p className="muted">{t.roll.noRule}</p>}
+      {requirements.length === 0 && plan.barred.length === 0 && parcels.length === 0 && <p className="muted">{t.roll.noRule}</p>}
       <ul>
         {requirements.map((r) => {
           const covered = met?.(r)
@@ -53,6 +58,16 @@ export function RaidBrief({ map, selection, plan, requirements, met, onLeave }: 
         {plan.barred.map((slot) => (
           <li key={slot} className="is-met"><span aria-hidden="true">–</span><span>{t.raid.slots[slot]} : {t.raid.barred.toLowerCase()}</span></li>
         ))}
+        {parcels.length > 0 && (
+          <li className={left?.length ? 'is-missing' : left ? 'is-met' : undefined}>
+            <span aria-hidden="true">{left?.length ? '✗' : left ? '✓' : '·'}</span>
+            <span>
+              {t.roll.luggage(parcels.length)}
+              {!!left?.length && ` ${t.roll.noRoom([...new Set(left.map((p) => p.short))].join(', '))}`}
+              {parcels.some((p) => p.others > 0) && <span className="muted"> {t.roll.alternatives}</span>}
+            </span>
+          </li>
+        )}
         {plan.conflicts.map((c) => (
           <li key={c.objective.id + c.kind} className="is-missing">
             <span aria-hidden="true">✗</span><span><QuestLink quest={c.quest} /> : {t.raid.conflict[c.kind]}</span>

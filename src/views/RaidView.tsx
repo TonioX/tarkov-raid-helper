@@ -5,7 +5,8 @@ import { ObjectiveCount, QuestLink, QuestTags } from '../components/QuestBits.ts
 import { Segmented } from '../components/Segmented.tsx'
 import { isLocked } from '../domain/availability.ts'
 import { ANY_MAP, forFaction, statusOf } from '../domain/filter.ts'
-import { keyNeeds, questNeeds, sumNeeds } from '../domain/needs.ts'
+import { luggageOf } from '../domain/luggage.ts'
+import { questNeeds, sumNeeds } from '../domain/needs.ts'
 import { planRaid, suggestQuests, type Budget, type Entry } from '../domain/raid.ts'
 import { isAnywhere, objectivesOn, spotsOn } from '../domain/spots.ts'
 import type { Quest } from '../domain/types.ts'
@@ -66,14 +67,11 @@ export default function RaidView() {
   // Only this map's share of each quest matters here.
   const needs = chosen.flatMap(({ quest, objectives }) => questNeeds(quest).filter((n) =>
     objectives.includes(n.objective) || (!n.objective.maps.length && (n.kind === 'find' || n.foundInRaid))))
-  const bring = sumNeeds(needs.filter((n) => n.kind === 'place' || n.kind === 'use'))
+  const { access, keys, bring, carried } = map ? luggageOf(chosen, map) : { access: [], keys: [], bring: [], carried: [] }
   const collect = sumNeeds(needs.filter((n) => n.kind === 'find' || (n.kind === 'hand' && n.foundInRaid)))
   const questItems = (type: string) => chosen.flatMap(({ objectives }) =>
     objectives.filter((o) => o.type === type && !o.optional).flatMap((o) => o.items ?? []))
-  const carried = questItems('plantQuestItem')
   const retrieved = questItems('findQuestItem')
-  const keys = keyNeeds(chosen)
-  const access = map?.accessKeys ?? []
 
   const list = (title: string, rows: Entry[]) => rows.length > 0 && (
     <>

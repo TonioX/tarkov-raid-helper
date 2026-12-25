@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { arrange } from '../scripts/gear.ts'
+import { withoutRetired } from '../scripts/retired.ts'
 import { hideVariants } from '../scripts/transform.ts'
 import { hasQuest, isAvailable, isLocked, situation, type Profile } from '../src/domain/availability.ts'
 import { filterQuests, forFaction, type Progress } from '../src/domain/filter.ts'
@@ -325,6 +326,40 @@ describe('hideout', () => {
       const { built, total } = countLevels(data.hideout, levels)
       expect(built).toBe(total)
     }
+  })
+})
+
+describe('retired quests', () => {
+  const task = (id: string, t: object = {}) =>
+    ({ id, taskRequirements: [], failConditions: [], finishRewards: { offerUnlock: [] }, ...t })
+  it('disappear, along with every mention of them', () => {
+    const { tasks } = withoutRetired({ tasks: {
+      old: task('old'),
+      next: task('next', { taskRequirements: [{ task: 'old' }], failConditions: [{ type: 'taskStatus', task: 'old' }] }),
+    } }, { items: {} }, ['old'])
+    expect(tasks.tasks).toEqual({ next: task('next') })
+  })
+  it('hand their trader offers to the quests that now give them', () => {
+    const gives = { finishRewards: { offerUnlock: [{ item: 'gun', trader: 'skier' }] } }
+    const offer = { trader: 'skier', taskUnlock: 'old' }
+    const { items } = withoutRetired(
+      { tasks: { old: task('old', gives), a: task('a', gives), b: task('b', gives), c: task('c') } },
+      { items: { gun: { id: 'gun', buyFromTrader: [offer, { trader: 'fence' }] }, lost: { id: 'lost', buyFromTrader: [offer] } } }, ['old'])
+    expect(items.items.gun.buyFromTrader).toEqual([
+      { trader: 'skier', taskUnlock: 'a' }, { trader: 'skier', taskUnlock: 'b' }, { trader: 'fence' },
+    ])
+    expect(items.items.lost.buyFromTrader).toEqual([])
+  })
+  it('are absent from the site data, offers included', () => {
+    const { retired } = JSON.parse(readFileSync('scripts/loyalty.json', 'utf8'))
+    const { quests } = load('en')
+    expect(quests.filter((q) => retired.includes(q.id))).toEqual([])
+    expect(quests.some((q) => q.slug === 'rite-of-passage')).toBe(false)
+    const slugs = new Set(quests.map((q) => q.slug))
+    const gear: GearData = JSON.parse(readFileSync('public/data/gear.fr.json', 'utf8'))
+    const arsenal: Arsenal = JSON.parse(readFileSync('public/data/arsenal.json', 'utf8'))
+    const offers = [...gear.items, ...arsenal.weapons, ...arsenal.parts, ...arsenal.ammo].flatMap((i) => i.offers ?? [])
+    expect(offers.filter((o) => o.quest && !slugs.has(o.quest))).toEqual([])
   })
 })
 

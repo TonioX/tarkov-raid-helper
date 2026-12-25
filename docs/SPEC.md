@@ -24,7 +24,8 @@ La génération échoue, sans toucher aux fichiers existants, si : une requête 
 
 ### Particularités constatées (24/12/2026)
 
-- 502 quêtes, 11 marchands, aucun prérequis cassé, aucun cycle.
+- **Quêtes retirées du jeu** : la source les garde sans le signaler (33 sur 502 le 25/12/2026, dont Rite of Passage). Le wiki les marque « Historical content » et les ôte de sa liste. Les deux indices sont exigés, puis `npm run loyalty` note leurs identifiants et `npm run data` les écarte. Une offre de marchand qu'elles débloquaient est rattachée à la quête actuelle qui la donne en récompense.
+- 502 quêtes dans la source, 469 en jeu, 11 marchands, aucun prérequis cassé, aucun cycle.
 - **168 quêtes dépendent d'une variable interne du jeu** que la source n'explique pas. Chacune des 27 variables compte les quêtes terminées à un niveau d'un marchand (LL). Le wiki donne ces deux nombres par quête : 167 des 168 valeurs concordent, la dernière page n'est pas remplie mais partage une variable identifiée. `npm run loyalty` écrit la correspondance dans `scripts/loyalty.json`. Une variable non identifiée reste signalée comme condition inconnue.
 - 38 quêtes n'ont leur niveau de marchand que sur le wiki. Sans elles, les nombres de quêtes requis seraient impossibles à atteindre.
 - 99 autres quêtes ont un niveau de marchand directement dans la source.
@@ -35,7 +36,7 @@ La génération échoue, sans toucher aux fichiers existants, si : une requête 
 
 ### Mise à jour automatique
 
-Chaque nuit à 03:17 UTC : niveaux du wiki, données, tests, puis commit et publication si les quêtes ont changé. Si le wiki est indisponible, les niveaux déjà connus sont gardés. Si l'API ou un test échoue, rien n'est publié et GitHub prévient par e-mail. La date affichée sur le site est celle du dernier changement.
+Chaque nuit à 03:17 UTC : niveaux et quêtes retirées d'après le wiki, données, tests, puis commit et publication si les quêtes ont changé. Si le wiki est indisponible, les niveaux déjà connus sont gardés. Si l'API ou un test échoue, rien n'est publié et GitHub prévient par e-mail. La date affichée sur le site est celle du dernier changement.
 
 ## 3. Vues
 
@@ -138,7 +139,8 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 ```
 scripts/build-data.ts   téléchargement, écriture
 scripts/transform.ts    source brute -> modèle du site (pur, testé)
-scripts/build-loyalty.ts  conditions de niveau de marchand, d'après le wiki
+scripts/build-loyalty.ts  conditions de niveau de marchand et quêtes retirées, d'après le wiki
+scripts/retired.ts      écarte les quêtes retirées du jeu (pur, testé)
 scripts/build-maps.ts   fonds de carte et géométrie
 scripts/config.ts       mode de jeu, langues, variantes de carte
 src/domain/             modèle et calculs purs (testés), sans React

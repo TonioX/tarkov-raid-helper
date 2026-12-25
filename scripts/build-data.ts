@@ -4,6 +4,7 @@ import { findCycle } from '../src/domain/graph.ts'
 import { API, ARSENAL_OUTPUT, arsenalNamesFor, GAME_MODE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_STATIONS, MIN_WEAPONS, outputFor } from './config.ts'
 import { arsenalData } from './arsenal.ts'
 import { gearData } from './gear.ts'
+import { withoutRetired } from './retired.ts'
 import { transform } from './transform.ts'
 
 let sourceUpdatedAt: string | null = null
@@ -30,9 +31,10 @@ const [raw, strings] = await Promise.all([
   Promise.all(codes.map(async (lang) =>
     [lang, await Promise.all(FILES.map((file) => get(`${file}_${lang}`)))] as const)),
 ])
-const [tasks, traders, maps, items, hideout] = raw
+const [allTasks, traders, maps, allItems, hideout] = raw
 const byLang = new Map(strings)
 const loyalty = JSON.parse(await readFile(LOYALTY_FILE, 'utf8'))
+const { tasks, items } = withoutRetired(allTasks, allItems, loyalty.retired)
 const layouts = JSON.parse(await readFile(LAYOUTS_FILE, 'utf8'))
 const generatedAt = new Date().toISOString()
 

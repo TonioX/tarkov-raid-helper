@@ -15,6 +15,8 @@ export const LAYOUTS_FILE = 'scripts/grid-layouts.json'
 
 /** Fewer quests than this means a broken source, not a game change. */
 export const MIN_QUESTS = 300
+/** The wiki reporting more removed quests than this means a broken page. */
+export const MAX_RETIRED = 100
 export const MIN_STATIONS = 20
 export const MIN_WEAPONS = 100
 export const MIN_GEAR = 150

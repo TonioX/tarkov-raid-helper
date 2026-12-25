@@ -363,17 +363,30 @@ h3 { font-size: 1rem; font-weight: 700; }
   .content { padding: 16px 16px 32px; }
   .map-objectives li { grid-template-columns: 1fr; gap: 0; }
 }
+/* The header stays on one line: it tightens, then wraps at 800px. */
+@media (max-width: 1120px) {
+  .header { gap: 16px; }
+  .header nav a { padding: 0 10px; }
+  .header .segmented legend { display: none; }
+}
+@media (max-width: 940px) {
+  .header { gap: 12px; padding: 0 14px; }
+  .header .brand span { display: none; }
+  .header nav a { padding: 0 8px; }
+  .header .segmented span { padding: 5px 8px; }
+}
 @media (max-width: 1000px) {
   .body.has-panel { display: block; }
   .panel { position: fixed; inset: 0; top: 0; z-index: 30; height: 100dvh; border: 0; }
 }
-@media (max-width: 760px) {
+@media (max-width: 800px) {
   .profile { position: static; gap: 18px; padding: 0 16px; }
   .header { position: static; height: auto; flex-wrap: wrap; gap: 8px 16px; padding: 10px 16px 0; justify-content: space-between; }
   .header nav { order: 3; width: calc(100% + 32px); margin: 0 -16px; }
   .header nav a { flex: 1; padding: 10px 4px; }
   .segmented legend { display: none; }
   .header .brand { margin-right: auto; }
+  .header .brand span { display: inline; }
   .header .segmented span { padding: 5px 9px; }
 }
 @media (max-width: 480px) {

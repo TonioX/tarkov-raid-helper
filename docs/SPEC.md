@@ -25,6 +25,14 @@ La génération échoue, sans toucher aux fichiers existants, si : une requête 
 ### Particularités constatées (24/12/2026)
 
 - **Quêtes retirées du jeu** : la source les garde sans le signaler (33 sur 502 le 25/12/2026, dont Rite of Passage). Le wiki les marque « Historical content » et les ôte de sa liste. Les deux indices sont exigés, puis `npm run loyalty` note leurs identifiants et `npm run data` les écarte. Une offre de marchand qu'elles débloquaient est rattachée à la quête actuelle qui la donne en récompense.
+- **Corrections maison** : tarkov.dev a des quêtes en moins et quelques valeurs périmées. `npm run corrections` compare trois sources et écrit `scripts/corrections.json`, que `npm run data` applique.
+  - tarkov.dev reste la base : textes français, identifiants, zones.
+  - Le wiki apporte les quêtes absentes (28 le 25/12/2026, soit 30 fiches : « Make Amends » a trois variantes), leurs prérequis et récompenses, et les cartes fausses ou absentes. Une carte n'est pas corrigée si le jeu y a placé une zone.
+  - TarkovTracker (son dépôt, sinon la dernière copie publique) apporte identifiants du jeu et zones quand il les a. S'il ne répond pas, les valeurs précédentes sont gardées.
+  - Une ancienne version d'une quête en double est écartée si le wiki contredit ses nombres et confirme ceux de l'autre.
+  - Un nombre différent n'est jamais corrigé tout seul : il est listé dans `review`, à vérifier en jeu.
+  - Dès que la source contient une quête ajoutée, sa version l'emporte. L'identifiant du site ne change pas, la progression est donc gardée.
+  - Textes des quêtes ajoutées et des objectifs corrigés : en anglais.
 - 502 quêtes dans la source, 469 en jeu, 11 marchands, aucun prérequis cassé, aucun cycle.
 - **168 quêtes dépendent d'une variable interne du jeu** que la source n'explique pas. Chacune des 27 variables compte les quêtes terminées à un niveau d'un marchand (LL). Le wiki donne ces deux nombres par quête : 167 des 168 valeurs concordent, la dernière page n'est pas remplie mais partage une variable identifiée. `npm run loyalty` écrit la correspondance dans `scripts/loyalty.json`. Une variable non identifiée reste signalée comme condition inconnue.
 - 38 quêtes n'ont leur niveau de marchand que sur le wiki. Sans elles, les nombres de quêtes requis seraient impossibles à atteindre.
@@ -36,7 +44,7 @@ La génération échoue, sans toucher aux fichiers existants, si : une requête 
 
 ### Mise à jour automatique
 
-Chaque nuit à 03:17 UTC : niveaux et quêtes retirées d'après le wiki, données, tests, puis commit et publication si les quêtes ont changé. Si le wiki est indisponible, les niveaux déjà connus sont gardés. Si l'API ou un test échoue, rien n'est publié et GitHub prévient par e-mail. La date affichée sur le site est celle du dernier changement.
+Chaque nuit à 03:17 UTC : niveaux et quêtes retirées d'après le wiki, corrections, données, tests, puis commit et publication si les quêtes ont changé. Si le wiki est indisponible, les niveaux et corrections déjà connus sont gardés. Si l'API ou un test échoue, rien n'est publié et GitHub prévient par e-mail. La date affichée sur le site est celle du dernier changement.
 
 ## 3. Vues
 
@@ -140,6 +148,9 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 scripts/build-data.ts   téléchargement, écriture
 scripts/transform.ts    source brute -> modèle du site (pur, testé)
 scripts/build-loyalty.ts  conditions de niveau de marchand et quêtes retirées, d'après le wiki
+scripts/wiki.ts         lecture du wiki
+scripts/build-corrections.ts  compare les sources, écrit corrections.json
+scripts/corrections.ts  règles de comparaison et application (pur, testé)
 scripts/retired.ts      écarte les quêtes retirées du jeu (pur, testé)
 scripts/build-maps.ts   fonds de carte et géométrie
 scripts/config.ts       mode de jeu, langues, variantes de carte

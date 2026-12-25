@@ -125,6 +125,7 @@ export const en: Messages = {
     keys: 'Keys',
     prerequisites: 'Requirements',
     noPrerequisite: 'No known requirement.',
+    notes: 'Condition this site cannot check (from the wiki):',
     hidden: 'The game also checks an internal condition that the source does not explain. Other quests may be needed.',
     completeToo: (v) => `Also complete ${count(v, 'required quest')}`,
     traderReq: (level) => (level ? 'level' : 'reputation'),

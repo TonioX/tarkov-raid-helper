@@ -1,8 +1,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { findCycle } from '../src/domain/graph.ts'
-import { API, ARSENAL_OUTPUT, arsenalNamesFor, GAME_MODE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_STATIONS, MIN_WEAPONS, outputFor } from './config.ts'
+import { API, ARSENAL_OUTPUT, arsenalNamesFor, CORRECTIONS_FILE, GAME_MODE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_STATIONS, MIN_WEAPONS, outputFor } from './config.ts'
 import { arsenalData } from './arsenal.ts'
+import { withCorrections } from './corrections.ts'
 import { gearData } from './gear.ts'
 import { withoutRetired } from './retired.ts'
 import { transform } from './transform.ts'
@@ -34,7 +35,9 @@ const [raw, strings] = await Promise.all([
 const [allTasks, traders, maps, allItems, hideout] = raw
 const byLang = new Map(strings)
 const loyalty = JSON.parse(await readFile(LOYALTY_FILE, 'utf8'))
-const { tasks, items } = withoutRetired(allTasks, allItems, loyalty.retired)
+const corrections = JSON.parse(await readFile(CORRECTIONS_FILE, 'utf8'))
+const { tasks, items } = withoutRetired(
+  withCorrections(allTasks, allItems, corrections), allItems, [...loyalty.retired, ...corrections.retired])
 const layouts = JSON.parse(await readFile(LAYOUTS_FILE, 'utf8'))
 const generatedAt = new Date().toISOString()
 

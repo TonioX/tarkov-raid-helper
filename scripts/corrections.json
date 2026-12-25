@@ -1,0 +1,2940 @@
+{
+  "added": [
+    {
+      "id": "6a76466e752258ce02073d07",
+      "name": "Cut Down to the Root",
+      "normalizedName": "cut-down-to-the-root",
+      "trader": "5c0647fdd443bc2504c2d371",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Cut_Down_to_the_Root",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 30000,
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "6a763f35ce9a947b4d0918b6",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [
+        {
+          "type": "taskStatus",
+          "task": "6a885ad91006f9d30a0ed61b",
+          "status": [
+            "complete"
+          ],
+          "description": "Complete Preserve a Valuable Piece"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "6a76466e752258ce02073d0b",
+          "type": "shoot",
+          "description": "Eliminate 15 Rogues on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "count": 15
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [
+          {
+            "item": "5449016a4bdc2d6f028b456f",
+            "count": 450000
+          },
+          {
+            "item": "5d235bb686f77443f4331278",
+            "count": 1
+          },
+          {
+            "item": "59faff1d86f7746c51718c9c",
+            "count": 2
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:honest-review",
+      "name": "Honest Review",
+      "normalizedName": "honest-review",
+      "trader": "656f0f98d80a697f855d34b1",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Honest_Review",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 15000,
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "notes": [],
+      "taskRequirements": [],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:honest-review:1",
+          "type": "visit",
+          "description": "Scout the intersection at the village on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:honest-review:2",
+          "type": "visit",
+          "description": "Scout the UN checkpoint at the main road on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:honest-review:3",
+          "type": "visit",
+          "description": "Scout the parking between the two main buildings at the water treatment plant on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:honest-review:4",
+          "type": "dialogue",
+          "description": "Share your feedback with the BTR Driver",
+          "maps": [],
+          "optional": false
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:im-something-of-a-btr-myself",
+      "name": "I'm Something of a BTR Myself",
+      "normalizedName": "im-something-of-a-btr-myself",
+      "trader": "656f0f98d80a697f855d34b1",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/I'm_Something_of_a_BTR_Myself",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 30000,
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:honest-review",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:im-something-of-a-btr-myself:1",
+          "type": "shoot",
+          "description": "Eliminate 15 Scavs with any 7.62x54R caliber weapon on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "count": 15
+        },
+        {
+          "id": "wiki:im-something-of-a-btr-myself:2",
+          "type": "dialogue",
+          "description": "Report back to the BTR Driver",
+          "maps": [],
+          "optional": false
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [
+          {
+            "item": "5c05300686f7746dce784e5d",
+            "count": 2
+          },
+          {
+            "item": "5c05308086f7746b2101e90b",
+            "count": 2
+          },
+          {
+            "item": "62a0a16d0b9d3c46de5b6e97",
+            "count": 2
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "6391d90f4ed9512be67647df",
+      "name": "Make Amends",
+      "normalizedName": "make-amends",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Make_Amends",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 0,
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "6261482fa4eb80027c4f2e11",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "6391d9ba4b15ca31f76bc325",
+          "type": "findQuestItem",
+          "description": "Obtain the V3 Flash drive on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "questItem": "6331bb0d1aa9f42b804997a6",
+          "possibleLocations": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "positions": [
+                {
+                  "x": -122.0297,
+                  "y": 37.5548,
+                  "z": 94.43048
+                },
+                {
+                  "x": -116.7881,
+                  "y": 40.7411,
+                  "z": 88.89661
+                },
+                {
+                  "x": -64.5793,
+                  "y": 27.5448,
+                  "z": 112.52942
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6391d9e7ee79ee703e3012e5",
+          "type": "findItem",
+          "description": "Reflash the Radio transmitter",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "62e910aaf957f2915e0a5e36"
+          ]
+        },
+        {
+          "id": "6391d9fd8ba6894d155e77db",
+          "type": "giveQuestItem",
+          "description": "Hand over the flash drive to Mechanic",
+          "maps": [],
+          "optional": false,
+          "questItem": "6331bb0d1aa9f42b804997a6"
+        },
+        {
+          "id": "63ab6a89e842787ad2135719",
+          "type": "visit",
+          "description": "Visit the Lighthouse building",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "position": {
+                "x": 442.23,
+                "y": 24.11,
+                "z": 460.69
+              },
+              "outline": [
+                {
+                  "x": 429.81,
+                  "y": 18.26,
+                  "z": 447.88
+                },
+                {
+                  "x": 429.81,
+                  "y": 18.26,
+                  "z": 473.5
+                },
+                {
+                  "x": 454.66,
+                  "y": 18.26,
+                  "z": 473.5
+                },
+                {
+                  "x": 454.66,
+                  "y": 18.26,
+                  "z": 447.88
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "5a7c2eca46aef81a7ca2145d",
+            "standing": 0.01
+          }
+        ],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "6391d912f8e5dd32bf4e3ab2",
+      "name": "Make Amends",
+      "normalizedName": "make-amends-2",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Make_Amends",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 0,
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "62614836f7308432be1d44cc",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "6391d9ba4b15ca31f76bc325",
+          "type": "findQuestItem",
+          "description": "Obtain the V3 Flash drive on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "questItem": "6331bb0d1aa9f42b804997a6",
+          "possibleLocations": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "positions": [
+                {
+                  "x": -122.0297,
+                  "y": 37.5548,
+                  "z": 94.43048
+                },
+                {
+                  "x": -116.7881,
+                  "y": 40.7411,
+                  "z": 88.89661
+                },
+                {
+                  "x": -64.5793,
+                  "y": 27.5448,
+                  "z": 112.52942
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6391d9e7ee79ee703e3012e5",
+          "type": "findItem",
+          "description": "Reflash the Radio transmitter",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "62e910aaf957f2915e0a5e36"
+          ]
+        },
+        {
+          "id": "6391d9fd8ba6894d155e77db",
+          "type": "giveQuestItem",
+          "description": "Hand over the flash drive to Mechanic",
+          "maps": [],
+          "optional": false,
+          "questItem": "6331bb0d1aa9f42b804997a6"
+        },
+        {
+          "id": "63ab6a89e842787ad2135719",
+          "type": "visit",
+          "description": "Visit the Lighthouse building",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "5a7c2eca46aef81a7ca2145d",
+            "standing": 0.01
+          }
+        ],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "6391d9144b15ca31f76bc323",
+      "name": "Make Amends",
+      "normalizedName": "make-amends-3",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Make_Amends",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 0,
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "6261483dc4874104f230c0cd",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "6391d9ba4b15ca31f76bc325",
+          "type": "findQuestItem",
+          "description": "Obtain the V3 Flash drive on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "questItem": "6331bb0d1aa9f42b804997a6",
+          "possibleLocations": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "positions": [
+                {
+                  "x": -122.0297,
+                  "y": 37.5548,
+                  "z": 94.43048
+                },
+                {
+                  "x": -116.7881,
+                  "y": 40.7411,
+                  "z": 88.89661
+                },
+                {
+                  "x": -64.5793,
+                  "y": 27.5448,
+                  "z": 112.52942
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6391d9e7ee79ee703e3012e5",
+          "type": "findItem",
+          "description": "Reflash the Radio transmitter",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "62e910aaf957f2915e0a5e36"
+          ]
+        },
+        {
+          "id": "6391d9fd8ba6894d155e77db",
+          "type": "giveQuestItem",
+          "description": "Hand over the flash drive to Mechanic",
+          "maps": [],
+          "optional": false,
+          "questItem": "6331bb0d1aa9f42b804997a6"
+        },
+        {
+          "id": "63ab6a89e842787ad2135719",
+          "type": "visit",
+          "description": "Visit the Lighthouse building",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "5a7c2eca46aef81a7ca2145d",
+            "standing": 0.01
+          }
+        ],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "626148251ed3bb5bcc5bd9ed",
+      "name": "Make Amends - Buyout",
+      "normalizedName": "make-amends-buyout",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Buyout",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 0,
+      "maps": [],
+      "notes": [
+        "Getting the Digital secure DSP radio transmitter decoded the first time."
+      ],
+      "taskRequirements": [
+        {
+          "task": "625d700cc48e6c62a440fab5",
+          "status": [
+            "complete",
+            "failed"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "62616a9ca4eb80027c4f2e12",
+          "type": "giveItem",
+          "description": "Hand over 1,000,000 RUB to Mechanic",
+          "maps": [],
+          "optional": false,
+          "count": 1000000,
+          "items": [
+            "5449016a4bdc2d6f028b456f"
+          ]
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "638f541a29ffd1183d187f57",
+            "standing": 0.01
+          }
+        ],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "6261482fa4eb80027c4f2e11",
+      "name": "Make Amends - Equipment",
+      "normalizedName": "make-amends-equipment",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Equipment",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 0,
+      "maps": [],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "626148251ed3bb5bcc5bd9ed",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "62616b17e7578c305945c9c9",
+          "type": "giveItem",
+          "description": "Hand over the 4 found in raid SVDS sniper rifles",
+          "maps": [],
+          "optional": false,
+          "count": 4,
+          "items": [
+            "5c46fbd72e2216398b5a8c9c"
+          ],
+          "foundInRaid": true
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "638f541a29ffd1183d187f57",
+            "standing": 0.01
+          }
+        ],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "6261483dc4874104f230c0cd",
+      "name": "Make Amends - Quarantine",
+      "normalizedName": "make-amends-quarantine",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Quarantine",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 0,
+      "maps": [],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "6261483ac48e6c62a440fab7",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "62692a8a161ea75b3470d90e",
+          "type": "plantItem",
+          "description": "Place a WI-FI Camera inside the quarantine zone in The Lab",
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "optional": false,
+          "items": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "zones": [
+            {
+              "map": "5b0fc42d86f7744a585f9105",
+              "position": {
+                "x": -129.05,
+                "y": 1.6,
+                "z": -358.51
+              },
+              "outline": [
+                {
+                  "x": -136.6,
+                  "y": -0.05,
+                  "z": -363.98
+                },
+                {
+                  "x": -136.6,
+                  "y": -0.05,
+                  "z": -353.04
+                },
+                {
+                  "x": -121.5,
+                  "y": -0.05,
+                  "z": -353.04
+                },
+                {
+                  "x": -121.5,
+                  "y": -0.05,
+                  "z": -363.98
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "638f541a29ffd1183d187f57",
+            "standing": 0.01
+          }
+        ],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "626148334149f1149b5b12ca",
+      "name": "Make Amends - Security",
+      "normalizedName": "make-amends-security",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Security",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 0,
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "notes": [
+        "Getting the Digital secure DSP radio transmitter decoded the second time."
+      ],
+      "taskRequirements": [
+        {
+          "task": "6391d90f4ed9512be67647df",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "62668b98ddc94657c21a1628",
+          "type": "plantItem",
+          "description": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "items": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "position": {
+                "x": -12.22,
+                "y": 7.32,
+                "z": -306.14
+              },
+              "outline": [
+                {
+                  "x": -7.41,
+                  "y": 6.06,
+                  "z": -307.59
+                },
+                {
+                  "x": -9.71,
+                  "y": 6.06,
+                  "z": -310.49
+                },
+                {
+                  "x": -17.03,
+                  "y": 6.06,
+                  "z": -304.69
+                },
+                {
+                  "x": -14.73,
+                  "y": 6.06,
+                  "z": -301.79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "62668ba11ed3bb5bcc5bd9ef",
+          "type": "plantItem",
+          "description": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "items": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "position": {
+                "x": -195.28,
+                "y": 6.15,
+                "z": -431.19
+              },
+              "outline": [
+                {
+                  "x": -193.34,
+                  "y": 4.89,
+                  "z": -429.98
+                },
+                {
+                  "x": -193.02,
+                  "y": 4.89,
+                  "z": -431.51
+                },
+                {
+                  "x": -197.22,
+                  "y": 4.89,
+                  "z": -432.4
+                },
+                {
+                  "x": -197.55,
+                  "y": 4.89,
+                  "z": -430.88
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "62668ba4aa168e51321d69e0",
+          "type": "plantItem",
+          "description": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "items": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "position": {
+                "x": 83.14,
+                "y": 6.15,
+                "z": -557.8
+              },
+              "outline": [
+                {
+                  "x": 84.94,
+                  "y": 4.89,
+                  "z": -554.83
+                },
+                {
+                  "x": 86.06,
+                  "y": 4.89,
+                  "z": -555.92
+                },
+                {
+                  "x": 81.35,
+                  "y": 4.89,
+                  "z": -560.77
+                },
+                {
+                  "x": 80.23,
+                  "y": 4.89,
+                  "z": -559.68
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "62668ba9a4eb80027c4f2e16",
+          "type": "plantItem",
+          "description": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "items": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "position": {
+                "x": -77.33,
+                "y": 12.01,
+                "z": -790.08
+              },
+              "outline": [
+                {
+                  "x": -75.5,
+                  "y": 10.75,
+                  "z": -788.97
+                },
+                {
+                  "x": -75.55,
+                  "y": 10.75,
+                  "z": -791.29
+                },
+                {
+                  "x": -79.16,
+                  "y": 10.75,
+                  "z": -791.2
+                },
+                {
+                  "x": -79.11,
+                  "y": 10.75,
+                  "z": -788.88
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "638f541a29ffd1183d187f57",
+            "standing": 0.01
+          }
+        ],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "6261483ac48e6c62a440fab7",
+      "name": "Make Amends - Software",
+      "normalizedName": "make-amends-software",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Software",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 0,
+      "maps": [],
+      "notes": [
+        "Getting the Digital secure DSP radio transmitter decoded the third time."
+      ],
+      "taskRequirements": [
+        {
+          "task": "6391d912f8e5dd32bf4e3ab2",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "626676e1c48e6c62a440faba",
+          "type": "giveItem",
+          "description": "Hand over 15 found in raid Secure Flash drives",
+          "maps": [],
+          "optional": false,
+          "count": 15,
+          "items": [
+            "590c621186f774138d11ea29"
+          ],
+          "foundInRaid": true
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "638f541a29ffd1183d187f57",
+            "standing": 0.01
+          }
+        ],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "62614836f7308432be1d44cc",
+      "name": "Make Amends - Sweep Up",
+      "normalizedName": "make-amends-sweep-up",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Sweep_Up",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 0,
+      "maps": [
+        "5704e5fad2720bc05b8b4567"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "626148334149f1149b5b12ca",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "626171a0f7308432be1d44cd",
+          "type": "shoot",
+          "description": "Eliminate 25 Raiders on Reserve",
+          "maps": [
+            "5704e5fad2720bc05b8b4567"
+          ],
+          "optional": false,
+          "count": 25
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "638f541a29ffd1183d187f57",
+            "standing": 0.01
+          }
+        ],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:new-beginning-prestige-2",
+      "name": "New Beginning (Prestige 2)",
+      "normalizedName": "new-beginning-prestige-2",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/New_Beginning_(Prestige_2)",
+      "minPlayerLevel": 20,
+      "factionName": "Any",
+      "experience": 11000,
+      "maps": [
+        "5b0fc42d86f7744a585f9105"
+      ],
+      "notes": [],
+      "taskRequirements": [],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:new-beginning-prestige-2:1",
+          "type": "shoot",
+          "description": "Eliminate 10 PMC operatives",
+          "maps": [],
+          "optional": false,
+          "count": 10
+        },
+        {
+          "id": "wiki:new-beginning-prestige-2:2",
+          "type": "extract",
+          "description": "Survive and extract from The Lab",
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-2:3",
+          "type": "giveItem",
+          "description": "Hand over 2 found in raid PMC figurines",
+          "maps": [],
+          "optional": false,
+          "count": 2,
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-2:4",
+          "type": "giveItem",
+          "description": "Hand over 2 found in raid Scav figurines",
+          "maps": [],
+          "optional": false,
+          "count": 2,
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-2:5",
+          "type": "giveItem",
+          "description": "Hand over 2 found in raid Boss figurines",
+          "maps": [],
+          "optional": false,
+          "count": 2,
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-2:6",
+          "type": "giveItem",
+          "description": "Hand over 2 found in raid Trader figurines",
+          "maps": [],
+          "optional": false,
+          "count": 2,
+          "foundInRaid": true
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "5ac3b934156ae10c4430e83c",
+            "standing": 0.01
+          }
+        ],
+        "items": [
+          {
+            "item": "5449016a4bdc2d6f028b456f",
+            "count": 200000
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:new-beginning-prestige-3",
+      "name": "New Beginning (Prestige 3)",
+      "normalizedName": "new-beginning-prestige-3",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/New_Beginning_(Prestige_3)",
+      "minPlayerLevel": 30,
+      "factionName": "Any",
+      "experience": 11000,
+      "maps": [
+        "5714dc692459777137212e12",
+        "5b0fc42d86f7744a585f9105"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:new-beginning-prestige-2",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:new-beginning-prestige-3:1",
+          "type": "shoot",
+          "description": "Eliminate 15 PMC operatives",
+          "maps": [],
+          "optional": false,
+          "count": 15
+        },
+        {
+          "id": "wiki:new-beginning-prestige-3:2",
+          "type": "shoot",
+          "description": "Eliminate 20 Raiders",
+          "maps": [],
+          "optional": false,
+          "count": 20
+        },
+        {
+          "id": "wiki:new-beginning-prestige-3:3",
+          "type": "extract",
+          "description": "Survive and extract from The Lab",
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-3:4",
+          "type": "extract",
+          "description": "Survive and extract from Streets of Tarkov",
+          "maps": [
+            "5714dc692459777137212e12"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-3:5",
+          "type": "giveItem",
+          "description": "Hand over 3 found in raid PMC figurines",
+          "maps": [],
+          "optional": false,
+          "count": 3,
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-3:6",
+          "type": "giveItem",
+          "description": "Hand over 3 found in raid Scav figurines",
+          "maps": [],
+          "optional": false,
+          "count": 3,
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-3:7",
+          "type": "giveItem",
+          "description": "Hand over 3 found in raid Boss figurines",
+          "maps": [],
+          "optional": false,
+          "count": 3,
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-3:8",
+          "type": "giveItem",
+          "description": "Hand over 3 found in raid Trader figurines",
+          "maps": [],
+          "optional": false,
+          "count": 3,
+          "foundInRaid": true
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "5ac3b934156ae10c4430e83c",
+            "standing": 0.1
+          }
+        ],
+        "items": [
+          {
+            "item": "5449016a4bdc2d6f028b456f",
+            "count": 2000000
+          },
+          {
+            "item": "59faff1d86f7746c51718c9c",
+            "count": 2
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:new-beginning-prestige-4",
+      "name": "New Beginning (Prestige 4)",
+      "normalizedName": "new-beginning-prestige-4",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/New_Beginning_(Prestige_4)",
+      "minPlayerLevel": 35,
+      "factionName": "Any",
+      "experience": 11000,
+      "maps": [
+        "5714dbc024597771384a510d",
+        "5714dc692459777137212e12",
+        "5b0fc42d86f7744a585f9105"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:new-beginning-prestige-3",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:new-beginning-prestige-4:1",
+          "type": "shoot",
+          "description": "Eliminate 20 PMC operatives",
+          "maps": [],
+          "optional": false,
+          "count": 20
+        },
+        {
+          "id": "wiki:new-beginning-prestige-4:2",
+          "type": "shoot",
+          "description": "Eliminate 30 Rogues",
+          "maps": [],
+          "optional": false,
+          "count": 30
+        },
+        {
+          "id": "wiki:new-beginning-prestige-4:3",
+          "type": "extract",
+          "description": "Survive and extract from The Lab",
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-4:4",
+          "type": "extract",
+          "description": "Use the transit from Streets of Tarkov to Interchange",
+          "maps": [
+            "5714dc692459777137212e12"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-4:5",
+          "type": "extract",
+          "description": "Survive and extract from Interchange",
+          "maps": [
+            "5714dbc024597771384a510d"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-4:6",
+          "type": "giveItem",
+          "description": "Hand over 3 found in raid PMC figurines",
+          "maps": [],
+          "optional": false,
+          "count": 3,
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-4:7",
+          "type": "giveItem",
+          "description": "Hand over 3 found in raid Scav figurines",
+          "maps": [],
+          "optional": false,
+          "count": 3,
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-4:8",
+          "type": "giveItem",
+          "description": "Hand over 3 found in raid Boss figurines",
+          "maps": [],
+          "optional": false,
+          "count": 3,
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-4:9",
+          "type": "giveItem",
+          "description": "Hand over 3 found in raid Trader figurines",
+          "maps": [],
+          "optional": false,
+          "count": 3,
+          "foundInRaid": true
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "5ac3b934156ae10c4430e83c",
+            "standing": 0.1
+          }
+        ],
+        "items": [
+          {
+            "item": "5449016a4bdc2d6f028b456f",
+            "count": 3000000
+          },
+          {
+            "item": "59faff1d86f7746c51718c9c",
+            "count": 3
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:new-beginning-prestige-5",
+      "name": "New Beginning (Prestige 5)",
+      "normalizedName": "new-beginning-prestige-5",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/New_Beginning_(Prestige_5)",
+      "minPlayerLevel": 45,
+      "factionName": "Any",
+      "experience": 11000,
+      "maps": [
+        "56f40101d2720b2a4d8b45d6",
+        "5714dbc024597771384a510d",
+        "5714dc692459777137212e12",
+        "5b0fc42d86f7744a585f9105"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:new-beginning-prestige-4",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:new-beginning-prestige-5:1",
+          "type": "shoot",
+          "description": "Eliminate 45 PMC operatives",
+          "maps": [],
+          "optional": false,
+          "count": 45
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:2",
+          "type": "shoot",
+          "description": "Eliminate 100 Rogues",
+          "maps": [],
+          "optional": false,
+          "count": 100
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:3",
+          "type": "shoot",
+          "description": "Eliminate any boss",
+          "maps": [],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:4",
+          "type": "extract",
+          "description": "Survive and extract from The Lab",
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:5",
+          "type": "extract",
+          "description": "Use the transit from Streets of Tarkov to Interchange",
+          "maps": [
+            "5714dc692459777137212e12"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:6",
+          "type": "extract",
+          "description": "Use the transit from Interchange to Customs",
+          "maps": [
+            "5714dbc024597771384a510d"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:7",
+          "type": "extract",
+          "description": "Survive and extract from Customs",
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:8",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: BEAR operative figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c652d60d0ac437100fed7"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:9",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Politician Mutkevich figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c66e40b2de553b618d4b8"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:10",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Killa figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "66572c82ad599021091c6118"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:11",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Reshala figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "66572be36a723f7f005a066e"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:12",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Ryzhy figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c67782a1356436041c9c5"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:13",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Scav figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c673673a43e23e857aebd"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:14",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Tagilla figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "66572cbdad599021091c611a"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:15",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: USEC operative figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c663a6689c676ce57af85"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:16",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Cultist figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c669103999d3c810c025b"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-5:17",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Den figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "66572b8d80b1cd4b6a67847f"
+          ],
+          "foundInRaid": true
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "5ac3b934156ae10c4430e83c",
+            "standing": 0.1
+          }
+        ],
+        "items": [
+          {
+            "item": "5449016a4bdc2d6f028b456f",
+            "count": 3000000
+          },
+          {
+            "item": "59faff1d86f7746c51718c9c",
+            "count": 3
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:new-beginning-prestige-6",
+      "name": "New Beginning (Prestige 6)",
+      "normalizedName": "new-beginning-prestige-6",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/New_Beginning_(Prestige_6)",
+      "minPlayerLevel": 45,
+      "factionName": "Any",
+      "experience": 11000,
+      "maps": [
+        "56f40101d2720b2a4d8b45d6",
+        "5714dbc024597771384a510d",
+        "5704e5fad2720bc05b8b4567",
+        "5714dc692459777137212e12",
+        "5b0fc42d86f7744a585f9105"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:new-beginning-prestige-5",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:new-beginning-prestige-6:1",
+          "type": "shoot",
+          "description": "Eliminate 50 PMC operatives",
+          "maps": [],
+          "optional": false,
+          "count": 50
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:2",
+          "type": "shoot",
+          "description": "Eliminate 100 Rogues",
+          "maps": [],
+          "optional": false,
+          "count": 100
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:3",
+          "type": "shoot",
+          "description": "Locate and neutralize any Boss with a headshot",
+          "maps": [],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:4",
+          "type": "shoot",
+          "description": "Eliminate 5 hooded men",
+          "maps": [],
+          "optional": false,
+          "count": 5
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:5",
+          "type": "extract",
+          "description": "Survive and extract from The Lab",
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:6",
+          "type": "extract",
+          "description": "Use the transit from Streets of Tarkov to Interchange",
+          "maps": [
+            "5714dc692459777137212e12"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:7",
+          "type": "extract",
+          "description": "Use the transit from Interchange to Customs",
+          "maps": [
+            "5714dbc024597771384a510d"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:8",
+          "type": "extract",
+          "description": "Use the transit from Customs to Reserve",
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:9",
+          "type": "extract",
+          "description": "Survive and extract from Reserve",
+          "maps": [
+            "5704e5fad2720bc05b8b4567"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:10",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: BEAR operative figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c652d60d0ac437100fed7"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:11",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Politician Mutkevich figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c66e40b2de553b618d4b8"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:12",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Killa figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "66572c82ad599021091c6118"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:13",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Reshala figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "66572be36a723f7f005a066e"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:14",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Ryzhy figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c67782a1356436041c9c5"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:15",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Scav figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c673673a43e23e857aebd"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:16",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Tagilla figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "66572cbdad599021091c611a"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:17",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: USEC operative figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c663a6689c676ce57af85"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:18",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Cultist figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "655c669103999d3c810c025b"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:new-beginning-prestige-6:19",
+          "type": "giveItem",
+          "description": "Hand over the found in raid item: Den figurine",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "66572b8d80b1cd4b6a67847f"
+          ],
+          "foundInRaid": true
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "5ac3b934156ae10c4430e83c",
+            "standing": 0.1
+          }
+        ],
+        "items": [
+          {
+            "item": "5449016a4bdc2d6f028b456f",
+            "count": 3000000
+          },
+          {
+            "item": "59faff1d86f7746c51718c9c",
+            "count": 3
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:pay-the-fare",
+      "name": "Pay the Fare!",
+      "normalizedName": "pay-the-fare",
+      "trader": "5ac3b934156ae10c4430e83c",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Pay_the_Fare!",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 30000,
+      "maps": [],
+      "notes": [
+        "Tell Mechanic that you found transport to the icebreaker in the Boreas story chapter."
+      ],
+      "taskRequirements": [],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:pay-the-fare:1",
+          "type": "findItem",
+          "description": "Find the item in raid: Pipe grip wrench",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "619cbfccbedcde2f5b3f7bdd"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:pay-the-fare:2",
+          "type": "giveItem",
+          "description": "Hand over the item",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "619cbfccbedcde2f5b3f7bdd"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:pay-the-fare:3",
+          "type": "findItem",
+          "description": "Find the item in raid: Ratchet wrench",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "60391afc25aff57af81f7085"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:pay-the-fare:4",
+          "type": "giveItem",
+          "description": "Hand over the item",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "60391afc25aff57af81f7085"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:pay-the-fare:5",
+          "type": "findItem",
+          "description": "Find the item in raid: Electric drill",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "59e35de086f7741778269d84"
+          ],
+          "foundInRaid": true
+        },
+        {
+          "id": "wiki:pay-the-fare:6",
+          "type": "giveItem",
+          "description": "Hand over the item",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "59e35de086f7741778269d84"
+          ],
+          "foundInRaid": true
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [
+          {
+            "item": "6a8c4c7999baf8bd5802f7fe",
+            "count": 10
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "6a885ad91006f9d30a0ed61b",
+      "name": "Preserve a Valuable Piece",
+      "normalizedName": "preserve-a-valuable-piece",
+      "trader": "638f541a29ffd1183d187f57",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Preserve_a_Valuable_Piece",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 40000,
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "6a76466e752258ce02073d07",
+          "status": [
+            "active"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [
+        {
+          "type": "taskStatus",
+          "task": "6a76466e752258ce02073d07",
+          "status": [
+            "complete"
+          ],
+          "description": "Complete Cut Down to the Root"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "6a885ad91006f9d30a0ed61d",
+          "type": "shoot",
+          "description": "Eliminate 7 PMC operatives on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "count": 7
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [
+          {
+            "item": "62987dfc402c7f69bf010923",
+            "count": 1
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:to-the-light-a-time-to-gather-stones",
+      "name": "To the Light - A Time to Gather Stones",
+      "normalizedName": "to-the-light-a-time-to-gather-stones",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_A_Time_to_Gather_Stones",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 25000,
+      "maps": [],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:to-the-light-a-time-to-throw-stones",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:to-the-light-a-time-to-gather-stones:1",
+          "type": "giveItem",
+          "description": "Hand over 2 found in raid PMC dogtags (Level 30 or higher)",
+          "maps": [],
+          "optional": false,
+          "count": 2,
+          "items": [
+            "59f32bb586f774757e1e8442",
+            "59f32c3b86f77472a31742f0",
+            "6662e9aca7e0b43baa3d5f74",
+            "6662e9cda7e0b43baa3d5f76",
+            "6662e9f37fa79a6d83730fa0",
+            "6662ea05f6259762c56f3189",
+            "675dc9d37ae1a8792107ca96",
+            "675dcb0545b1a2d108011b2b",
+            "6764202ae307804338014c1a",
+            "6764207f2fa5e32733055c4a",
+            "68418091b5b0c9e4c60f0e7a",
+            "684180bc51bf8645f7067bc8",
+            "684180ee9b6d80d840042e8a",
+            "684181208d035f60230f63f9",
+            "68df9908972cf1e1ec07256a",
+            "68df991142e96f583d042b8a",
+            "68df991dbeba86572e097ceb",
+            "68df9927a38a5e37d80df6c9",
+            "68df99975d4e135b130392ca",
+            "68df99a614ca2428b2017cd8",
+            "68df99b2f716906506098308",
+            "68df99c05d4e135b130392cc",
+            "68f0f60a121d878a2303eedb",
+            "68f0f63c645c14a02104142a",
+            "68f0f64f183146ea530330aa",
+            "68f0f662859ebec8d501b76a",
+            "68f153aa7da590b6df0515da",
+            "68f15cf222c8979ee308f495",
+            "68f15dbab2b53abd200b9378",
+            "68f15e26f1aa7e100a0ca208",
+            "68f15e53103c5d9d4f022c78",
+            "68fb41120760c7891606613c",
+            "68fb412b0760c7891606613e",
+            "68fb4143a854bc7ae80fad3e",
+            "68fb4157b280c103230e3b3c",
+            "6a3548e72a963bcdd8098649",
+            "6a3549435288a3fe6e085224",
+            "6a354a077e4ccdbe95005266",
+            "6a354a30652075cf460944c6",
+            "6a354a6240e6797a930312e5",
+            "6a354a6f8d465a55c70065c8",
+            "6a354a7e6632508bd10476d8",
+            "6a354a9a9cd7a91b45027a89",
+            "6a354aa56632508bd10476dc",
+            "6a354abe73339990030ca469",
+            "6aa2d537cfc9b36b300da067",
+            "6aa2d55e0b4e81daf20cd212",
+            "6aa2d585cfc9b36b300da06a",
+            "6aa2d5af0b4e81daf20cd215",
+            "6aa2d5d3667ebebca605d8f6",
+            "6aa2d5ee11d6c6361804dd57",
+            "6ab2d6031c7d617b290dd2b0",
+            "6ab2d68819b981e6870f35d3",
+            "6ab60a252bc101093f05029f",
+            "6ab60a57615ae75bdd0e39ce",
+            "6ab60a62d60e0dec3e04ff2c"
+          ],
+          "foundInRaid": true
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [
+          {
+            "item": "59faff1d86f7746c51718c9c",
+            "count": 3
+          },
+          {
+            "item": "5910968f86f77425cf569c32",
+            "count": 1
+          },
+          {
+            "item": "591094e086f7747caa7bb2ef",
+            "count": 1
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:to-the-light-a-time-to-throw-stones",
+      "name": "To the Light - A Time to Throw Stones",
+      "normalizedName": "to-the-light-a-time-to-throw-stones",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_A_Time_to_Throw_Stones",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 55000,
+      "maps": [
+        "5b0fc42d86f7744a585f9105"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:to-the-light-bite-the-dust",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:to-the-light-a-time-to-throw-stones:1",
+          "type": "shoot",
+          "description": "Eliminate 2 PMC operatives within one raid in The Lab",
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "optional": false,
+          "count": 2
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:to-the-light-bite-the-dust",
+      "name": "To the Light - Bite the Dust",
+      "normalizedName": "to-the-light-bite-the-dust",
+      "trader": "5935c25fb3acc3127c3d8cd9",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Bite_the_Dust",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 10000,
+      "maps": [],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:to-the-light-fallen-bird",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:to-the-light-bite-the-dust:1",
+          "type": "giveItem",
+          "description": "Hand over the evidence implicating the person behind the disruptions",
+          "maps": [],
+          "optional": false
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [
+          {
+            "item": "5696686a4bdc2da3298b456a",
+            "count": 1000
+          },
+          {
+            "item": "6389c8c5dbfd5e4b95197e6b",
+            "count": 1
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:to-the-light-clip-their-wings",
+      "name": "To the Light - Clip Their Wings",
+      "normalizedName": "to-the-light-clip-their-wings",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Clip_Their_Wings",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 45000,
+      "maps": [
+        "5704e3c2d2720bac5b8b4567",
+        "56f40101d2720b2a4d8b45d6",
+        "5704e554d2720bac5b8b456e"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:to-the-light-false-call",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:to-the-light-clip-their-wings:1",
+          "type": "plantItem",
+          "description": "Plant a Signal jammer at the weather station on the mountain on Woods (In one raid)",
+          "maps": [
+            "5704e3c2d2720bac5b8b4567"
+          ],
+          "optional": false,
+          "items": [
+            "5ac78a9b86f7741cca0bbd8d"
+          ]
+        },
+        {
+          "id": "wiki:to-the-light-clip-their-wings:2",
+          "type": "plantItem",
+          "description": "Plant a Signal jammer at the sawmill guardhouse on Woods (In one raid)",
+          "maps": [
+            "5704e3c2d2720bac5b8b4567"
+          ],
+          "optional": false,
+          "items": [
+            "5ac78a9b86f7741cca0bbd8d"
+          ]
+        },
+        {
+          "id": "wiki:to-the-light-clip-their-wings:3",
+          "type": "extract",
+          "description": "Use the transit from Woods to Customs (In one raid)",
+          "maps": [
+            "5704e3c2d2720bac5b8b4567"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:to-the-light-clip-their-wings:4",
+          "type": "plantItem",
+          "description": "Plant a Signal jammer on the second floor of the roadside construction site on Customs (In one raid)",
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "optional": false,
+          "items": [
+            "5ac78a9b86f7741cca0bbd8d"
+          ]
+        },
+        {
+          "id": "wiki:to-the-light-clip-their-wings:5",
+          "type": "extract",
+          "description": "Use the transit from Customs to Shoreline (In one raid)",
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "optional": false
+        },
+        {
+          "id": "wiki:to-the-light-clip-their-wings:6",
+          "type": "plantItem",
+          "description": "Plant a Signal jammer at the second floor archives in the Health Resort admin building on Shoreline (In one raid)",
+          "maps": [
+            "5704e554d2720bac5b8b456e"
+          ],
+          "optional": false,
+          "items": [
+            "5ac78a9b86f7741cca0bbd8d"
+          ]
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:to-the-light-dangerous-ambitions",
+      "name": "To the Light - Dangerous Ambitions",
+      "normalizedName": "to-the-light-dangerous-ambitions",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Dangerous_Ambitions",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 10000,
+      "maps": [],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:to-the-light-fallen-bird",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:to-the-light-dangerous-ambitions:1",
+          "type": "giveItem",
+          "description": "Hand over the Amulet from Lightkeeper to Peacekeeper",
+          "maps": [],
+          "optional": false
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [
+          {
+            "item": "5449016a4bdc2d6f028b456f",
+            "count": 100000
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:to-the-light-fallen-bird",
+      "name": "To the Light - Fallen Bird",
+      "normalizedName": "to-the-light-fallen-bird",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Fallen_Bird",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 10000,
+      "maps": [],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:to-the-light-clip-their-wings",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:to-the-light-fallen-bird:1",
+          "type": "extract",
+          "description": "Return to the Hideout",
+          "maps": [],
+          "optional": false
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [
+          {
+            "item": "5449016a4bdc2d6f028b456f",
+            "count": 500000
+          },
+          {
+            "item": "6183afd850224f204c1da514",
+            "count": 1
+          },
+          {
+            "item": "618168dc8004cc50514c34fc",
+            "count": 3
+          },
+          {
+            "item": "65702554bfc87b3a34093247",
+            "count": 4
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:to-the-light-false-call",
+      "name": "To the Light - False Call",
+      "normalizedName": "to-the-light-false-call",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_False_Call",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 30000,
+      "maps": [
+        "56f40101d2720b2a4d8b45d6"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:to-the-light-trust-but-verify",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:to-the-light-false-call:1",
+          "type": "shoot",
+          "description": "Eliminate 5 Scavs during 21:00-06:00 on Customs (In one raid)",
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "optional": false,
+          "count": 5,
+          "timeFromHour": 21,
+          "timeUntilHour": 6
+        },
+        {
+          "id": "wiki:to-the-light-false-call:2",
+          "type": "shoot",
+          "description": "Eliminate 1 PMC operative during 21:00-06:00 on Customs (In one raid)",
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "optional": false,
+          "count": 1,
+          "timeFromHour": 21,
+          "timeUntilHour": 6
+        },
+        {
+          "id": "wiki:to-the-light-false-call:3",
+          "type": "plantItem",
+          "description": "Hide a Wi-Fi camera at the AC unit at the convenience store near the bridge on Customs (In one raid)",
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "optional": false,
+          "items": [
+            "5b4391a586f7745321235ab2"
+          ]
+        },
+        {
+          "id": "wiki:to-the-light-false-call:4",
+          "type": "useItem",
+          "description": "Launch a yellow signal flare at the Shoreline transit on Customs (In one raid)",
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "optional": false
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "625d700cc48e6c62a440fab5",
+      "name": "To the Light - Getting Acquainted",
+      "normalizedName": "to-the-light-getting-acquainted",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Getting_Acquainted",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 32000,
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:to-the-light-the-other-side",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "6391e2f9e705511c8a4a1b85",
+          "type": "findQuestItem",
+          "description": "Obtain the V3 Flash drive on Lighthouse",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "questItem": "6331bb0d1aa9f42b804997a6",
+          "possibleLocations": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "positions": [
+                {
+                  "x": -122.0297,
+                  "y": 37.5548,
+                  "z": 94.43048
+                },
+                {
+                  "x": -116.7881,
+                  "y": 40.7411,
+                  "z": 88.89661
+                },
+                {
+                  "x": -64.5793,
+                  "y": 27.5448,
+                  "z": 112.52942
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6391e31bfa894f0a866afdec",
+          "type": "findItem",
+          "description": "Reflash the Radio transmitter using the V3 Flash drive",
+          "maps": [],
+          "optional": false,
+          "items": [
+            "62e910aaf957f2915e0a5e36"
+          ]
+        },
+        {
+          "id": "6391e329c115f907b14700b1",
+          "type": "giveQuestItem",
+          "description": "Hand over the flash drive",
+          "maps": [],
+          "optional": false,
+          "questItem": "6331bb0d1aa9f42b804997a6"
+        },
+        {
+          "id": "63ab727b1287ef0b827d0c95",
+          "type": "visit",
+          "description": "Visit the Lighthouse building",
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "optional": false,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "position": {
+                "x": 442.23,
+                "y": 24.11,
+                "z": 460.69
+              },
+              "outline": [
+                {
+                  "x": 429.81,
+                  "y": 18.26,
+                  "z": 447.88
+                },
+                {
+                  "x": 429.81,
+                  "y": 18.26,
+                  "z": 473.5
+                },
+                {
+                  "x": 454.66,
+                  "y": 18.26,
+                  "z": 473.5
+                },
+                {
+                  "x": 454.66,
+                  "y": 18.26,
+                  "z": 447.88
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:to-the-light-someone-called",
+      "name": "To the Light - Someone Called?",
+      "normalizedName": "to-the-light-someone-called",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Someone_Called%3F",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 10000,
+      "maps": [
+        "56f40101d2720b2a4d8b45d6"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:to-the-light-false-call",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:to-the-light-someone-called:1",
+          "type": "extract",
+          "description": "Return to the Hideout",
+          "maps": [],
+          "optional": false
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [
+          {
+            "item": "5449016a4bdc2d6f028b456f",
+            "count": 300000
+          },
+          {
+            "item": "5fc3f2d5900b1d5091531e57",
+            "count": 1
+          },
+          {
+            "item": "5a718b548dc32e000d46d262",
+            "count": 3
+          },
+          {
+            "item": "65702591c5d7d4cb4d07857c",
+            "count": 2
+          },
+          {
+            "item": "62178c4d4ecf221597654e3d",
+            "count": 3
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:to-the-light-the-other-side",
+      "name": "To the Light - The Other Side",
+      "normalizedName": "to-the-light-the-other-side",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_The_Other_Side",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 65000,
+      "maps": [
+        "56f40101d2720b2a4d8b45d6",
+        "5704e5fad2720bc05b8b4567",
+        "5714dc692459777137212e12"
+      ],
+      "notes": [],
+      "taskRequirements": [
+        {
+          "task": "wiki:to-the-light-a-time-to-gather-stones",
+          "status": [
+            "complete"
+          ]
+        }
+      ],
+      "traderRequirements": [],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:to-the-light-the-other-side:1",
+          "type": "plantItem",
+          "description": "Stash the TerraGroup \"Blue Folders\" materials in any marked room on Reserve",
+          "maps": [
+            "5704e5fad2720bc05b8b4567"
+          ],
+          "optional": false,
+          "items": [
+            "6389c8c5dbfd5e4b95197e6b"
+          ]
+        },
+        {
+          "id": "wiki:to-the-light-the-other-side:2",
+          "type": "plantItem",
+          "description": "Stash the TerraGroup \"Blue Folders\" materials in any marked room on Streets of Tarkov",
+          "maps": [
+            "5714dc692459777137212e12"
+          ],
+          "optional": false,
+          "items": [
+            "6389c8c5dbfd5e4b95197e6b"
+          ]
+        },
+        {
+          "id": "wiki:to-the-light-the-other-side:3",
+          "type": "plantItem",
+          "description": "Stash the TerraGroup \"Blue Folders\" materials in any marked room on Customs",
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "optional": false,
+          "items": [
+            "6389c8c5dbfd5e4b95197e6b"
+          ]
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [
+          {
+            "trader": "638f541a29ffd1183d187f57",
+            "standing": 0.01
+          }
+        ],
+        "items": [
+          {
+            "item": "5449016a4bdc2d6f028b456f",
+            "count": 300000
+          },
+          {
+            "item": "5fc22d7c187fea44d52eda44",
+            "count": 1
+          },
+          {
+            "item": "5fc23426900b1d5091531e15",
+            "count": 3
+          },
+          {
+            "item": "657023ccbfc87b3a3409320a",
+            "count": 2
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    },
+    {
+      "id": "wiki:to-the-light-trust-but-verify",
+      "name": "To the Light - Trust but Verify",
+      "normalizedName": "to-the-light-trust-but-verify",
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "wikiLink": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Trust_but_Verify",
+      "minPlayerLevel": 0,
+      "factionName": "Any",
+      "experience": 35000,
+      "maps": [
+        "5b0fc42d86f7744a585f9105"
+      ],
+      "notes": [
+        "Ask Mechanic about the possibility of working with Lightkeeper after learning about the Terminal situation in the Tour story chapter."
+      ],
+      "taskRequirements": [],
+      "traderRequirements": [
+        {
+          "trader": "54cb57776803fa99248b456e",
+          "requirementType": "level",
+          "compareMethod": ">=",
+          "value": 3
+        },
+        {
+          "trader": "58330581ace78e27b8b10cee",
+          "requirementType": "level",
+          "compareMethod": ">=",
+          "value": 3
+        },
+        {
+          "trader": "5935c25fb3acc3127c3d8cd9",
+          "requirementType": "level",
+          "compareMethod": ">=",
+          "value": 3
+        },
+        {
+          "trader": "5a7c2eca46aef81a7ca2145d",
+          "requirementType": "level",
+          "compareMethod": ">=",
+          "value": 3
+        },
+        {
+          "trader": "5ac3b934156ae10c4430e83c",
+          "requirementType": "level",
+          "compareMethod": ">=",
+          "value": 3
+        },
+        {
+          "trader": "5c0647fdd443bc2504c2d371",
+          "requirementType": "level",
+          "compareMethod": ">=",
+          "value": 3
+        }
+      ],
+      "failConditions": [],
+      "objectives": [
+        {
+          "id": "wiki:to-the-light-trust-but-verify:1",
+          "type": "plantItem",
+          "description": "Stash the Hard drive with false data in the server room near the weapon testing area in The Lab (In one raid)",
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "optional": false,
+          "questItem": "6a8993cab2713c27d90e9bb7"
+        },
+        {
+          "id": "wiki:to-the-light-trust-but-verify:2",
+          "type": "extract",
+          "description": "After that, extract through the Ventilation Shaft",
+          "maps": [],
+          "optional": true
+        },
+        {
+          "id": "wiki:to-the-light-trust-but-verify:3",
+          "type": "extract",
+          "description": "Extract from The Lab through the Ventilation Shaft (In one raid)",
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "optional": false
+        }
+      ],
+      "finishRewards": {
+        "traderStanding": [],
+        "items": [
+          {
+            "item": "5449016a4bdc2d6f028b456f",
+            "count": 300000
+          },
+          {
+            "item": "5c94bbff86f7747ee735c08f",
+            "count": 2
+          }
+        ],
+        "offerUnlock": [],
+        "craftUnlock": [],
+        "skillLevelReward": [],
+        "traderUnlock": []
+      }
+    }
+  ],
+  "changed": {
+    "596760e186f7741e11214d58": {
+      "maps": [
+        "55f2d3fd4bdc2d5f408b4567"
+      ]
+    },
+    "5d4bec3486f7743cac246665": {
+      "maps": [
+        "5704e5fad2720bc05b8b4567"
+      ]
+    },
+    "63966faeea19ac7ed845db2c": {
+      "requires": [
+        {
+          "task": "625d700cc48e6c62a440fab5",
+          "status": [
+            "complete"
+          ]
+        }
+      ]
+    },
+    "64f5deac39e45b527a7c4232": {
+      "objectives": {
+        "64f5deac39e45b527a7c4235": {
+          "maps": [
+            "5714dc692459777137212e12",
+            "5704e554d2720bac5b8b456e",
+            "653e6760052c01c1c805532f"
+          ],
+          "text": "Eliminate 10 PMCs with AK-12 with proprietary suppressor and PS-320 scope on Streets of Tarkov, Shoreline, or Ground Zero"
+        }
+      }
+    },
+    "669fa3910c828825de06d69f": {
+      "maps": [
+        "55f2d3fd4bdc2d5f408b4567"
+      ]
+    },
+    "6744a728352b4da8e003eda9": {
+      "maps": [
+        "5714dc692459777137212e12",
+        "5704e3c2d2720bac5b8b4567"
+      ]
+    },
+    "6744a9dfef61d56e020b5c4a": {
+      "maps": [
+        "5714dc692459777137212e12",
+        "5704e3c2d2720bac5b8b4567"
+      ]
+    },
+    "67a0967c003a9986cb0f5ac1": {
+      "objectives": {
+        "67dc393c6089aa48050efa02": {
+          "maps": [
+            "5704e3c2d2720bac5b8b4567",
+            "5704e4dad2720bb55b8b4567",
+            "5714dc692459777137212e12"
+          ],
+          "text": "Go to Woods, Lighthouse or Streets of Tarkov"
+        }
+      }
+    },
+    "67a096ed77dd677f600804ba": {
+      "maps": [
+        "5714dc692459777137212e12",
+        "5704e3c2d2720bac5b8b4567"
+      ]
+    },
+    "69c277f3ea6da9c23e07f8d2": {
+      "maps": [
+        "5714dc692459777137212e12",
+        "5704e3c2d2720bac5b8b4567"
+      ]
+    },
+    "69c2a2d004de49c8f0055a3d": {
+      "maps": [
+        "5714dc692459777137212e12",
+        "5704e3c2d2720bac5b8b4567"
+      ]
+    }
+  },
+  "retired": [
+    "5bc4826c86f774106d22d88b"
+  ],
+  "ids": {},
+  "review": [
+    {
+      "quest": "Fuel Shortage",
+      "source": "3 : Hand over the found in raid items from the Flammable materials category",
+      "wiki": "Hand over 5 items from the Flammable materials category with the Found in raid status"
+    },
+    {
+      "quest": "The Huntsman Path - Angry Watchman",
+      "source": "3 : Eliminate PMC operatives in the Dorms area on Customs",
+      "wiki": "Eliminate 5 PMCs in the Dorms area on Customs"
+    },
+    {
+      "quest": "Vacate the Premises",
+      "source": "36 : Eliminate any target inside The Labyrinth",
+      "wiki": "Eliminate 24 PMC operatives inside The Labyrinth"
+    }
+  ]
+}

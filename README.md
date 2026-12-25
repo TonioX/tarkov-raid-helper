@@ -18,6 +18,7 @@ npm run dev
 | `npm run dev` | serveur de développement |
 | `npm run data` | récupère les dernières quêtes PvE et régénère `public/data/quests.fr.json` et `quests.en.json` |
 | `npm run loyalty` | retrouve via le wiki les conditions de niveau de marchand ; à lancer si `npm run data` le demande |
+| `npm run corrections` | compare tarkov.dev, le wiki et TarkovTracker, puis écrit `scripts/corrections.json` ; à lancer avant `npm run data` |
 | `npm run layouts` | met à jour la disposition des compartiments des gilets et sacs |
 | `npm run maps` | met à jour les fonds de carte et leur géométrie |
 | `npm test` | tests des calculs et du fichier de données |

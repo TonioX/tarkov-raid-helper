@@ -99,6 +99,8 @@ export interface Quest {
   questCounts?: Array<{ trader: string; level: number; count: number }>
   /** The game checks an internal variable that could not be identified. */
   hiddenCondition?: true
+  /** Conditions only known as a sentence, in English. */
+  notes?: string[]
   objectives: Objective[]
   /** Quests whose completion makes this one fail. */
   failedBy?: string[]

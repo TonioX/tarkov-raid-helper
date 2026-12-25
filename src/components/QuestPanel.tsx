@@ -113,7 +113,7 @@ function Prerequisites({ quest }: { quest: Quest }) {
     .map((slug) => graph.bySlug.get(slug)!)
     .filter((q) => statusOf(progress, q) !== 'done')
   const unlockers = graph.traderUnlocks.get(quest.trader) ?? []
-  const free = !unlockers.length && !quest.requires.length && !quest.traderReqs.length && !quest.hiddenCondition && !quest.level
+  const free = !unlockers.length && !quest.requires.length && !quest.traderReqs.length && !quest.hiddenCondition && !quest.notes && !quest.level
   return (
     <Section title={t.sheet.prerequisites}>
       {free && <p className="muted">{t.sheet.noPrerequisite}</p>}
@@ -145,6 +145,12 @@ function Prerequisites({ quest }: { quest: Quest }) {
           )
         })}
       </ul>
+      {quest.notes && (
+        <div className="warning">
+          {t.sheet.notes}
+          <ul lang="en">{quest.notes.map((note) => <li key={note}>{note}</li>)}</ul>
+        </div>
+      )}
       {quest.hiddenCondition && (
         <p className="warning">
           {t.sheet.hidden}

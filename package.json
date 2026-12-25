@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "corrections": "node scripts/build-corrections.ts",
     "data": "node scripts/build-data.ts",
     "layouts": "node scripts/build-layouts.ts",
     "loyalty": "node scripts/build-loyalty.ts",

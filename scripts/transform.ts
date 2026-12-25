@@ -159,7 +159,7 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
   const quests = rawTasks.map((t): Quest => {
     const objectives: Objective[] = t.objectives.map(toObjective)
     const fromObjectives = objectives.flatMap((o) => o.maps)
-    const fallback = t.map ? [typeof t.map === 'string' ? t.map : t.map.id] : []
+    const fallback = t.maps?.length ? t.maps : t.map ? [typeof t.map === 'string' ? t.map : t.map.id] : []
     const r = t.finishRewards
     const failedBy: string[] = t.failConditions
       .filter((f: Raw) => f.type === 'taskStatus' && f.status?.includes('complete'))
@@ -182,7 +182,7 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
       }
     }
     return {
-      id: t.id,
+      id: t.siteId ?? t.id,
       slug: t.normalizedName,
       name: tr.tasks[t.name] ?? t.name,
       altName: tr.tasksAlt[t.name] ?? t.name,
@@ -201,6 +201,7 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
       traderReqs,
       questCounts: counts.length ? counts : undefined,
       hiddenCondition: counts.length < variables.length || undefined,
+      notes: t.notes?.length ? t.notes : undefined,
       objectives,
       failedBy: failedBy.length ? failedBy : undefined,
       fails: t.failConditions.map((f: Raw) => tr.tasks[f.description] ?? f.description),

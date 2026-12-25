@@ -10,6 +10,12 @@ export const gearOutputFor = (lang: string) => `public/data/gear.${lang}.json`
 /** Meaning of the source's opaque variables, written by build-loyalty.ts. */
 export const LOYALTY_FILE = 'scripts/loyalty.json'
 
+/** Our corrections of the source, written by build-corrections.ts. */
+export const CORRECTIONS_FILE = 'scripts/corrections.json'
+/** TarkovTracker's public data: its own repository, then the last public copy (MIT). */
+export const TRACKER_URLS = ['tarkovtracker-org/tarkov-data-overlay', 'miwidot/stammtisch-tracker-overlay']
+  .map((repo) => `https://raw.githubusercontent.com/${repo}/main/dist/overlay.json`)
+
 /** Position of the compartments of rigs and backpacks, written by build-layouts.ts. */
 export const LAYOUTS_FILE = 'scripts/grid-layouts.json'
 
@@ -17,6 +23,8 @@ export const LAYOUTS_FILE = 'scripts/grid-layouts.json'
 export const MIN_QUESTS = 300
 /** The wiki reporting more removed quests than this means a broken page. */
 export const MAX_RETIRED = 100
+/** The wiki listing more quests unknown to the source than this means a broken page. */
+export const MAX_ADDED = 60
 export const MIN_STATIONS = 20
 export const MIN_WEAPONS = 100
 export const MIN_GEAR = 150

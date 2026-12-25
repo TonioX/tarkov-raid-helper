@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { arrange } from '../scripts/gear.ts'
+import { compare, countIn, mapsIn, outdatedTwins, questsFromWiki, withCorrections, NO_CORRECTIONS, type Index } from '../scripts/corrections.ts'
 import { withoutRetired } from '../scripts/retired.ts'
 import { hideVariants } from '../scripts/transform.ts'
 import { hasQuest, isAvailable, isLocked, situation, type Profile } from '../src/domain/availability.ts'
@@ -360,6 +361,91 @@ describe('retired quests', () => {
     const arsenal: Arsenal = JSON.parse(readFileSync('public/data/arsenal.json', 'utf8'))
     const offers = [...gear.items, ...arsenal.weapons, ...arsenal.parts, ...arsenal.ammo].flatMap((i) => i.offers ?? [])
     expect(offers.filter((o) => o.quest && !slugs.has(o.quest))).toEqual([])
+  })
+})
+
+describe('corrections', () => {
+  const index: Index = {
+    maps: new Map([['The Lab', 'lab'], ['The Labyrinth', 'maze'], ['Woods', 'woods'], ['Customs', 'customs'], ['Shoreline', 'shore']]),
+    traders: new Map([['Mechanic', 'mech'], ['Skier', 'ski']]),
+    item: (title) => (title === 'Bolt' ? { ids: ['bolt'], quest: false } : undefined),
+  }
+  const page = (objectives: string, box = '') =>
+    `{{Infobox quest\n|given by =[[Mechanic]]\n${box}\n}}\n==Objectives==\n${objectives}\n\n==Rewards==\n* +1,500 [[EXP]]\n* [[Skier]] Rep '''+0.1'''\n* 3× [[Bolt]]\n** 9× [[Bolt]]\n`
+  const source = (id: string, objectives: object[], more = {}) => ({
+    id, name: `${id} name`, normalizedName: id, trader: 'mech', factionName: 'Any', taskRequirements: [], failConditions: [], objectives, ...more,
+  })
+  const en = { 'a name': 'A', t1: 'Eliminate 20 PMCs with an AK on Customs', t2: 'Eliminate Scavs on Woods' }
+  const items = { items: { bolt: {} } }
+
+  it('reads the maps of a sentence, not the ones it points to', () => {
+    expect(mapsIn('Mark the Woods transit on [[Customs]]', index.maps)).toEqual(['Customs'])
+    expect(mapsIn('Use the transit from [[Woods]] to [[Customs]] (In one raid)', index.maps)).toEqual(['Woods'])
+    expect(mapsIn('Go to [[Woods]] or [[Shoreline]]', index.maps)).toEqual(['Woods', 'Shoreline'])
+    expect(mapsIn('Inside The Labyrinth', index.maps)).toEqual(['The Labyrinth'])
+  })
+  it('reads quantities, not numbers inside names', () => {
+    expect(countIn('* Hand over the 4 found [[Found in raid|in raid]] rifles')).toBe(4)
+    expect(countIn('* Hand over 1,000,000 [[Roubles|RUB]]')).toBe(1_000_000)
+    expect(countIn('* Hand over the item: 6-STEN battery')).toBeUndefined()
+    expect(countIn('* Find 3-(b-TG) stimulant')).toBeUndefined()
+  })
+  it('replace wrong maps, unless the game itself placed the objective', () => {
+    const wiki = page('* Eliminate 20 PMCs with an [[AK]] on [[Woods]] or [[Shoreline]]')
+    const o = { id: 'o', description: 't1', count: 20, maps: ['customs'] }
+    expect(compare(source('a', [o]), wiki, en, index).change.objectives).toEqual({
+      o: { maps: ['woods', 'shore'], text: 'Eliminate 20 PMCs with an AK on Woods or Shoreline' },
+    })
+    const placed = compare(source('a', [{ ...o, zones: [{}] }]), wiki, en, index)
+    expect(placed.change).toEqual({})
+    expect(placed.review).toHaveLength(1)
+  })
+  it('only report a different quantity', () => {
+    const { change, review } = compare(source('a', [{ id: 'o', description: 't2', count: 3, maps: ['woods'] }]),
+      page('* Eliminate 5 [[Scavs]] on [[Woods]]'), en, index)
+    expect(change).toEqual({})
+    expect(review).toHaveLength(1)
+  })
+  it('spot the outdated twin of a quest, never both', () => {
+    const twin = (id: string, count: number) => source(id, [{ id: `${id}o`, description: 't2', count, maps: ['woods'] }])
+    const wiki = page('* Eliminate 5 [[Scavs]] on [[Woods]]')
+    expect(outdatedTwins([twin('a', 5), twin('b', 8)], wiki, en, index)).toEqual(['b'])
+    expect(outdatedTwins([twin('a', 7), twin('b', 8)], wiki, en, index)).toEqual([])
+  })
+
+  const chain = () => questsFromWiki([
+    { title: 'First', page: page('* Find the item [[Found in raid|in raid]]: [[Bolt]]\n* Hand over the [[Bolt|item]]') },
+    { title: 'Last', page: page('* Eliminate 5 [[Scavs]] on [[Woods]]', '|previous =[[First]]<br/>or<br/>Accept [[A]]\n|PMC level =PvP: 30<br/>PvE: 20') },
+  ], new Map([['A', 'a']]), [], index)
+
+  it('build the missing quests from the wiki', () => {
+    const [first, last, other] = chain()
+    expect(first).toMatchObject({ id: 'wiki:first', trader: 'mech', experience: 1500, finishRewards: { items: [{ item: 'bolt', count: 3 }], traderStanding: [{ trader: 'ski', standing: 0.1 }] } })
+    expect(first.objectives.map((o: any) => [o.type, o.items, o.foundInRaid])).toEqual([['findItem', ['bolt'], true], ['giveItem', ['bolt'], true]])
+    expect(last).toMatchObject({ minPlayerLevel: 20, taskRequirements: [{ task: 'wiki:first', status: ['complete'] }], objectives: [{ type: 'shoot', count: 5, maps: ['woods'] }] })
+    expect(other).toMatchObject({ id: 'wiki:last-2', taskRequirements: [{ task: 'a', status: ['active'] }] })
+  })
+  it('give way to the source, and keep the id the progress is saved under', () => {
+    const own = { tasks: { real: source('real', [], { normalizedName: 'first' }) }, questItems: {} }
+    const { tasks } = withCorrections(own, items, { ...NO_CORRECTIONS, added: chain() })
+    expect(Object.keys(tasks)).toEqual(['real', 'wiki:last', 'wiki:last-2'])
+    expect(tasks.real.siteId).toBe('wiki:first')
+    expect(tasks['wiki:last'].taskRequirements).toEqual([{ task: 'real', status: ['complete'] }])
+    expect(tasks['wiki:last-2'].taskRequirements).toEqual([]) // "A" is not in this source.
+  })
+  it('ignore items the source does not know', () => {
+    const { tasks } = withCorrections({ tasks: {}, questItems: {} }, { items: {} }, { ...NO_CORRECTIONS, added: chain() })
+    expect(tasks['wiki:first'].objectives[0].items).toBeUndefined()
+    expect(tasks['wiki:first'].finishRewards.items).toEqual([])
+  })
+  it('are all in the site data', () => {
+    const c = JSON.parse(readFileSync('scripts/corrections.json', 'utf8'))
+    for (const lang of ['fr', 'en']) {
+      const { quests } = load(lang)
+      const slugs = new Set(quests.map((q) => q.slug))
+      expect(c.added.filter((t: any) => !slugs.has(t.normalizedName))).toEqual([])
+      expect(quests.filter((q) => c.retired.includes(q.id))).toEqual([])
+    }
   })
 })
 

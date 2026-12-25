@@ -26,8 +26,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # These two only complete the data: when a source is down, the last known file is kept.
+      # These three only complete the data: when a source is down, the last known file is kept.
       - run: npm run loyalty
+        continue-on-error: true
+      - run: npm run corrections
         continue-on-error: true
       - run: npm run layouts
         continue-on-error: true
@@ -37,7 +39,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add public/data scripts/loyalty.json scripts/grid-layouts.json
+          git add public/data scripts/loyalty.json scripts/corrections.json scripts/grid-layouts.json
           if git diff --cached --quiet; then
             echo "No change in the quests." >> "$GITHUB_STEP_SUMMARY"
             exit 0

@@ -128,6 +128,7 @@ export const fr = {
     keys: 'Clés',
     prerequisites: 'Prérequis',
     noPrerequisite: 'Aucun prérequis connu.',
+    notes: 'Condition que le site ne peut pas vérifier (texte du wiki, en anglais) :',
     hidden: 'Le jeu vérifie aussi une condition interne que la source ne détaille pas. D’autres quêtes peuvent être nécessaires.',
     completeToo: (v: number) => `Terminer aussi ${count(v, 'quête requise', 'quêtes requises')}`,
     traderReq: (level: boolean): string => (level ? 'niveau' : 'réputation'),

@@ -14,6 +14,7 @@ import { clash, type GearData, type GearItem, type Slot } from '../src/domain/ge
 import { planRaid, suggestQuests, wearOptions } from '../src/domain/raid.ts'
 import { cheapest, decodeKit, encodeKit, requirementsOf, rollKit, rulesOf, seedOf, stow, type Loadout, type Style } from '../src/domain/roll.ts'
 import { bestOffer } from '../src/domain/raid.ts'
+import { missingOf, withHeld } from '../src/domain/stock.ts'
 import { luggageOf, parcelsOf } from '../src/domain/luggage.ts'
 import { pack, type Size } from '../src/domain/pack.ts'
 import { objectivesOn } from '../src/domain/spots.ts'
@@ -327,6 +328,28 @@ describe('hideout', () => {
   })
 })
 
+describe('stock', () => {
+  const need = { total: 10, foundInRaid: 4 }
+  it('never lets a bought item stand for one found in raid', () => {
+    expect(missingOf(need)).toBe(10)
+    expect(missingOf(need, { raid: 0, other: 50 })).toBe(4)
+    expect(missingOf(need, { raid: 4, other: 5 })).toBe(1)
+  })
+  it('uses spare items found in raid for the rest', () => {
+    expect(missingOf(need, { raid: 7, other: 0 })).toBe(3)
+    expect(missingOf(need, { raid: 50, other: 0 })).toBe(0)
+  })
+  it('forgets an item back to zero', () => {
+    const stock = withHeld({}, 'x', { raid: 2 })
+    expect(stock).toEqual({ x: { raid: 2, other: 0 } })
+    expect(withHeld(stock, 'x', { raid: 0 })).toEqual({})
+  })
+  it('cleans damaged quantities', () => {
+    expect(sanitize({ stock: { a: { raid: -1, other: 2.7 }, b: 5, c: { raid: 'x' }, d: { other: 1e12 } } }).stock)
+      .toEqual({ a: { raid: 0, other: 2 }, d: { raid: 0, other: 99_999_999 } })
+  })
+})
+
 describe('backup', () => {
   const saved: Saved = {
     progress: { a: 'done', b: 'active' },
@@ -334,19 +357,20 @@ describe('backup', () => {
     profile: { level: 23, loyalty: { prapor: 3 }, reputation: { fence: -1.5 } },
     availableOnly: true,
     hideout: { vents: 2 },
+    stock: { x: { raid: 1, other: 4 } },
   }
   const now = new Date('2026-12-24T12:00:00Z')
 
   it('restores what was exported', () => {
     expect(fromFile(toFile(saved, now), new Set(['a', 'b']))).toEqual({
-      saved: { progress: saved.progress, faction: 'USEC', profile: saved.profile, hideout: { vents: 2 } }, exportedAt: now, unknown: 0,
+      saved: { progress: saved.progress, faction: 'USEC', profile: saved.profile, hideout: { vents: 2 }, stock: saved.stock }, exportedAt: now, unknown: 0,
     })
   })
-  it('accepts a file made before the hideout, without wiping it', () => {
-    const { hideout: _, ...old } = JSON.parse(toFile(saved, now))
+  it('accepts a file made before the hideout and the stock, without wiping them', () => {
+    const { hideout: _, stock: __, ...old } = JSON.parse(toFile(saved, now))
     const read = fromFile(JSON.stringify(old), new Set(['a', 'b']))
     expect(read).toMatchObject({ saved: { faction: 'USEC' } })
-    expect(typeof read === 'object' && 'hideout' in read.saved).toBe(false)
+    expect(typeof read === 'object' && ('hideout' in read.saved || 'stock' in read.saved)).toBe(false)
   })
   it('skips and counts quests that no longer exist', () => {
     expect(fromFile(toFile(saved, now), new Set(['a']))).toMatchObject({ saved: { progress: { a: 'done' } }, unknown: 1 })
@@ -360,7 +384,7 @@ describe('backup', () => {
   it('cleans damaged values', () => {
     expect(sanitize({ progress: { a: 'done', b: 'hacked', c: 1 }, faction: 'X', profile: { level: 999, loyalty: { p: '4', q: 2 } } }))
       .toEqual({
-        progress: { a: 'done' }, faction: 'all', profile: { level: 1, loyalty: { q: 2 }, reputation: {} }, availableOnly: false, hideout: {},
+        progress: { a: 'done' }, faction: 'all', profile: { level: 1, loyalty: { q: 2 }, reputation: {} }, availableOnly: false, hideout: {}, stock: {},
       })
   })
 })

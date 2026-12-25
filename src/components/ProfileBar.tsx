@@ -1,43 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { BackupDialog } from './BackupDialog.tsx'
+import { NumberField } from './NumberField.tsx'
 import { isAvailable, MAX_LEVEL } from '../domain/availability.ts'
 import { forFaction, statusOf } from '../domain/filter.ts'
 import { useI18n } from '../i18n/index.tsx'
 import { useSituation } from '../state/available.ts'
 import { useData } from '../state/data.tsx'
 import { useProgress } from '../state/progress.tsx'
-
-interface NumberFieldProps {
-  label: string
-  value: number
-  min: number
-  max: number
-  step?: number
-  onChange: (value: number) => void
-}
-
-/** Keeps what is being typed ("", "-", "1.") and only reports valid numbers. */
-function NumberField({ label, value, min, max, step = 1, onChange }: NumberFieldProps) {
-  const [draft, setDraft] = useState<string | null>(null)
-  return (
-    <input
-      type="number"
-      inputMode={min < 0 ? 'text' : 'numeric'}
-      aria-label={label}
-      title={label}
-      min={min}
-      max={max}
-      step={step}
-      value={draft ?? value}
-      onChange={(e) => {
-        setDraft(e.target.value)
-        const typed = e.target.valueAsNumber
-        if (!Number.isNaN(typed) && typed >= min && typed <= max) onChange(step === 1 ? Math.round(typed) : typed)
-      }}
-      onBlur={() => setDraft(null)}
-    />
-  )
-}
 
 export function ProfileBar() {
   const { quests, traders } = useData()

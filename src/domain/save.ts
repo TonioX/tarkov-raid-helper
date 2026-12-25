@@ -1,6 +1,7 @@
 import { MAX_LEVEL, type Profile } from './availability.ts'
 import type { FactionChoice, Progress } from './filter.ts'
 import type { HideoutLevels } from './hideout.ts'
+import { MAX_HELD, type Stock } from './stock.ts'
 
 export interface Saved {
   progress: Progress
@@ -8,10 +9,11 @@ export interface Saved {
   profile: Profile
   availableOnly: boolean
   hideout: HideoutLevels
+  stock: Stock
 }
 
-/** What a backup file holds. Those made before the hideout existed have none. */
-export type Backup = Pick<Saved, 'progress' | 'faction' | 'profile'> & Partial<Pick<Saved, 'hideout'>>
+/** What a backup file holds. Older ones lack the last parts. */
+export type Backup = Pick<Saved, 'progress' | 'faction' | 'profile'> & Partial<Pick<Saved, 'hideout' | 'stock'>>
 
 const APP = 'tarkov-raid-helper'
 const VERSION = 1
@@ -21,6 +23,15 @@ const entries = (value: unknown): Array<[string, unknown]> =>
 
 const numbers = (value: unknown): Record<string, number> =>
   Object.fromEntries(entries(value).filter((e): e is [string, number] => Number.isFinite(e[1])))
+
+const quantity = (value: unknown): number =>
+  typeof value === 'number' && value > 0 ? Math.min(MAX_HELD, Math.floor(value)) : 0
+
+const stockOf = (value: unknown): Stock => Object.fromEntries(entries(value).flatMap(([id, raw]) => {
+  const held = Object.fromEntries(entries(raw))
+  const [raid, other] = [quantity(held.raid), quantity(held.other)]
+  return raid || other ? [[id, { raid, other }]] : []
+}))
 
 /** Turns anything into a usable state: stored data and files may be damaged. */
 export function sanitize(raw: unknown): Saved {
@@ -38,11 +49,12 @@ export function sanitize(raw: unknown): Saved {
     },
     availableOnly: saved.availableOnly === true,
     hideout: numbers(saved.hideout),
+    stock: stockOf(saved.stock),
   }
 }
 
-export const toFile = ({ progress, faction, profile, hideout }: Saved, now: Date): string =>
-  JSON.stringify({ app: APP, version: VERSION, exportedAt: now.toISOString(), progress, faction, profile, hideout }, null, 2)
+export const toFile = ({ progress, faction, profile, hideout, stock }: Saved, now: Date): string =>
+  JSON.stringify({ app: APP, version: VERSION, exportedAt: now.toISOString(), progress, faction, profile, hideout, stock }, null, 2)
 
 export type ImportError = 'unreadable' | 'foreign' | 'newer'
 
@@ -63,12 +75,16 @@ export function fromFile(text: string, knownIds: ReadonlySet<string>): Import | 
   const file = Object.fromEntries(entries(raw))
   if (file.app !== APP || typeof file.version !== 'number' || !file.progress) return 'foreign'
   if (file.version > VERSION) return 'newer'
-  const { progress, faction, profile, hideout } = sanitize(file)
+  const { progress, faction, profile, hideout, stock } = sanitize(file)
   const all = Object.entries(progress)
   const known = all.filter(([id]) => knownIds.has(id))
   const date = typeof file.exportedAt === 'string' ? new Date(file.exportedAt) : null
   return {
-    saved: { progress: Object.fromEntries(known), faction, profile, ...(file.hideout !== undefined && { hideout }) },
+    saved: {
+      progress: Object.fromEntries(known), faction, profile,
+      ...(file.hideout !== undefined && { hideout }),
+      ...(file.stock !== undefined && { stock }),
+    },
     exportedAt: date && !Number.isNaN(date.getTime()) ? date : null,
     unknown: all.length - known.length,
   }

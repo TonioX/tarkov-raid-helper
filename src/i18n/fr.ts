@@ -46,16 +46,16 @@ export const fr = {
     open: 'Sauvegarde',
     title: 'Sauvegarder ma progression',
     current: 'Actuellement :',
-    summary: (done: number, active: number, level: number, faction: string | null, hideout: number | null) =>
-      `${count(done, 'quête terminée', 'quêtes terminées')}, ${n(active)} en cours, niveau ${level}${faction ? `, ${faction}` : ''}${hideout === null ? '' : `, ${count(hideout, 'niveau', 'niveaux')} de planque`}.`,
+    summary: (done: number, active: number, level: number, faction: string | null, hideout: number | null, stock: number | null) =>
+      `${count(done, 'quête terminée', 'quêtes terminées')}, ${n(active)} en cours, niveau ${level}${faction ? `, ${faction}` : ''}${hideout === null ? '' : `, ${count(hideout, 'niveau', 'niveaux')} de planque`}${stock === null ? '' : `, ${count(stock, 'objet')} en stock`}.`,
     help: 'Ta progression reste dans ce navigateur. Exporte-la pour la garder ou la reprendre sur un autre appareil.',
     export: 'Exporter',
     import: 'Importer un fichier',
     inFile: (date: string | null) => (date ? `Fichier du ${date} :` : 'Dans le fichier :'),
     unknown: (v: number) => `${count(v, 'quête')} du fichier n’existe${v < 2 ? '' : 'nt'} plus : ignorée${v < 2 ? '' : 's'}.`,
-    replaceWarning: (hideout: boolean): string => (hideout
-      ? 'La progression, le profil, la faction et la planque actuels seront remplacés.'
-      : 'La progression, le profil et la faction actuels seront remplacés. Ce fichier ne contient pas la planque : la tienne est gardée.'),
+    replaceWarning: 'Tes données actuelles seront remplacées par celles du fichier.',
+    keepsHideout: 'Il ne contient pas la planque : la tienne est gardée.',
+    keepsStock: 'Il ne contient pas les objets en stock : les tiens sont gardés.',
     replace: 'Remplacer',
     cancel: 'Annuler',
     imported: 'Progression importée.',
@@ -224,6 +224,18 @@ export const fr = {
     precise: 'Objets précis',
     choice: 'Au choix',
     none: 'Aucun objet ne correspond à ces filtres.',
+    stock: 'Stock',
+    stockAll: 'Tous',
+    stockMissing: 'Il en manque',
+    held: 'J’en ai',
+    heldRaid: 'Trouvés en raid',
+    heldOther: 'Autres',
+    heldFor: (label: string, item: string) => `${label} : ${item}`,
+    less: 'Un de moins',
+    more: 'Un de plus',
+    left: (total: number) => `à réunir sur ${n(total)}`,
+    complete: 'Complet',
+    stockHelp: 'Note ce que tu as déjà : le total montre ce qui manque. Après une remise ou une construction, baisse le compteur toi-même.',
   },
 
   hideout: {
@@ -239,6 +251,7 @@ export const fr = {
     noItems: 'Aucun objet demandé.',
     skill: (name: string, level: number) => `${name} niveau ${level} (compétence, à vérifier en jeu)`,
     inRaid: 'trouvé en raid',
+    held: (v: number) => `en stock : ${n(v)}`,
     time: (seconds: number) => (seconds < 60 ? 'Construction immédiate' : `Construction : ${duration(seconds)}`),
   },
 

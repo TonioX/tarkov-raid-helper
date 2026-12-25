@@ -43,16 +43,16 @@ export const en: Messages = {
     open: 'Backup',
     title: 'Back up my progress',
     current: 'Right now:',
-    summary: (done, active, level, faction, hideout) =>
-      `${count(done, 'quest')} completed, ${n(active)} in progress, level ${level}${faction ? `, ${faction}` : ''}${hideout === null ? '' : `, ${count(hideout, 'hideout level')}`}.`,
+    summary: (done, active, level, faction, hideout, stock) =>
+      `${count(done, 'quest')} completed, ${n(active)} in progress, level ${level}${faction ? `, ${faction}` : ''}${hideout === null ? '' : `, ${count(hideout, 'hideout level')}`}${stock === null ? '' : `, ${count(stock, 'item')} in stock`}.`,
     help: 'Your progress stays in this browser. Export it to keep it or to continue on another device.',
     export: 'Export',
     import: 'Import a file',
     inFile: (date) => (date ? `File from ${date}:` : 'In the file:'),
     unknown: (v) => `${count(v, 'quest')} in the file no longer exist${v === 1 ? 's' : ''} and will be skipped.`,
-    replaceWarning: (hideout) => (hideout
-      ? 'Your current progress, profile, faction and hideout will be replaced.'
-      : 'Your current progress, profile and faction will be replaced. This file has no hideout: yours is kept.'),
+    replaceWarning: 'Your current data will be replaced by the content of the file.',
+    keepsHideout: 'It has no hideout: yours is kept.',
+    keepsStock: 'It has no items in stock: yours are kept.',
     replace: 'Replace',
     cancel: 'Cancel',
     imported: 'Progress imported.',
@@ -216,6 +216,18 @@ export const en: Messages = {
     precise: 'Specific items',
     choice: 'Any of several',
     none: 'No item matches these filters.',
+    stock: 'Stock',
+    stockAll: 'All',
+    stockMissing: 'Still missing',
+    held: 'I have',
+    heldRaid: 'Found in raid',
+    heldOther: 'Others',
+    heldFor: (label, item) => `${label}: ${item}`,
+    less: 'One less',
+    more: 'One more',
+    left: (total) => `to gather out of ${n(total)}`,
+    complete: 'Complete',
+    stockHelp: 'Enter what you already have: the total shows what is missing. After handing items over or building, lower the counter yourself.',
   },
 
   hideout: {
@@ -231,6 +243,7 @@ export const en: Messages = {
     noItems: 'No item required.',
     skill: (name, level) => `${name} level ${level} (skill, check in game)`,
     inRaid: 'found in raid',
+    held: (v) => `in stock: ${n(v)}`,
     time: (seconds) => (seconds < 60 ? 'Built instantly' : `Construction: ${duration(seconds)}`),
   },
 

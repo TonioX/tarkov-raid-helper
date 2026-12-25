@@ -2,11 +2,13 @@ import { useMemo, useState } from 'react'
 import { Hideout } from '../components/Hideout.tsx'
 import { ItemChoice } from '../components/ItemRef.tsx'
 import { QuestLink } from '../components/QuestBits.tsx'
+import { StockField } from '../components/StockField.tsx'
 import { Segmented } from '../components/Segmented.tsx'
 import { ParamSelect, SearchBox } from '../components/Toolbar.tsx'
 import { normalize, statusOf } from '../domain/filter.ts'
 import { hideoutNeeds, nextLevel } from '../domain/hideout.ts'
 import { questNeeds, sumNeeds, type HideoutUse, type Need as AnyNeed, type NeedKind, type NeedUse } from '../domain/needs.ts'
+import { heldFor, missingOf } from '../domain/stock.ts'
 import { useI18n } from '../i18n/index.tsx'
 import { useMyQuests, useSituation } from '../state/available.ts'
 import { useData } from '../state/data.tsx'
@@ -28,14 +30,19 @@ const askers = (need: Need) =>
 
 function NeedRow({ need }: { need: Need }) {
   const { t } = useI18n()
+  const { stock } = useProgress()
+  const held = heldFor(need, stock)
+  const missing = missingOf(need, held)
   const [all, setAll] = useState(false)
   const uses = all || need.uses.length <= USES_SHOWN + 1 ? need.uses : need.uses.slice(0, USES_SHOWN)
   return (
     <li>
       <div className="need-item"><ItemChoice ids={need.items} limit={3} /></div>
+      <div className="need-stock">{need.items.length === 1 && <StockField need={need} held={held} />}</div>
       <div className="need-total">
-        <b>{t.number(need.total)}</b>
-        {need.foundInRaid > 0 && (
+        {missing ? <b>{t.number(missing)}</b> : <b className="is-complete">{t.itemsView.complete}</b>}
+        {missing > 0 && missing < need.total && <small>{t.itemsView.left(need.total)}</small>}
+        {missing > 0 && need.foundInRaid > 0 && (
           <span>{need.foundInRaid === need.total ? t.itemsView.allInRaid : t.itemsView.someInRaid(need.foundInRaid)}</span>
         )}
       </div>
@@ -60,7 +67,7 @@ function NeedRow({ need }: { need: Need }) {
 
 export function ItemsView() {
   const { items, traders, hideout: stations } = useData()
-  const { progress, faction, hideout, availableOnly } = useProgress()
+  const { progress, faction, hideout, availableOnly, stock } = useProgress()
   const now = useSituation()
   const mine = useMyQuests()
   const { lang, t } = useI18n()
@@ -73,6 +80,7 @@ export function ItemsView() {
   const trader = source === 'hideout' ? '' : get('marchand')
   const fir = get('raid') === 'oui'
   const sort = get('tri')
+  const missingOnly = get('stock') === 'manque'
 
   const needs = useMemo(() => {
     const words = normalize(search).split(/\s+/).filter(Boolean)
@@ -97,8 +105,9 @@ export function ItemsView() {
         || name(a).localeCompare(name(b), lang))
   }, [mine, items, progress, stations, hideout, availableOnly, now, source, search, kind, trader, fir, sort, lang])
 
-  const single = needs.filter((n) => n.items.length === 1)
-  const choice = needs.filter((n) => n.items.length > 1)
+  const shown = missingOnly ? needs.filter((n) => missingOf(n, heldFor(n, stock))) : needs
+  const single = shown.filter((n) => n.items.length === 1)
+  const choice = shown.filter((n) => n.items.length > 1)
 
   return (
     <div className="content">
@@ -121,12 +130,13 @@ export function ItemsView() {
         ]} />
         </>}
         <ParamSelect label={t.itemsView.origin} param="raid" options={[['', t.filters.allFeminine], ['oui', t.condition.foundInRaid]]} />
+        <ParamSelect label={t.itemsView.stock} param="stock" options={[['', t.itemsView.stockAll], ['manque', t.itemsView.stockMissing]]} />
         <ParamSelect label={t.itemsView.sortBy} param="tri" options={[
           ['', t.itemsView.sortQuests], ['quantite', t.itemsView.sortQuantity], ['nom', t.itemsView.sortName],
         ]} />
       </div>
       <p className="result-count" role="status">
-        {t.needs(needs.length)} {t.itemsView.scopes[source]}
+        {t.needs(shown.length)} {t.itemsView.scopes[source]}
         {availableOnly && source !== 'quests' && ` ${t.itemsView.scopeAvailable}`}
       </p>
       {faction === 'all' && source !== 'hideout' && (
@@ -136,13 +146,14 @@ export function ItemsView() {
       )}
       {single.length > 0 && <>
         <h2 className="group-title">{t.itemsView.precise} <span>{single.length}</span></h2>
+        <p className="hint">{t.itemsView.stockHelp}</p>
         <ul className="needs">{single.map((n) => <NeedRow key={n.key} need={n} />)}</ul>
       </>}
       {choice.length > 0 && <>
         <h2 className="group-title">{t.itemsView.choice} <span>{choice.length}</span></h2>
         <ul className="needs">{choice.map((n) => <NeedRow key={n.key} need={n} />)}</ul>
       </>}
-      {!needs.length && <p className="empty">{t.itemsView.none}</p>}
+      {!shown.length && <p className="empty">{t.itemsView.none}</p>}
     </div>
   )
 }

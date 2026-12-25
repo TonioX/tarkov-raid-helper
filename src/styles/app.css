@@ -131,10 +131,20 @@ h3 { font-size: 1rem; font-weight: 700; }
 .item-one, .item-choice li, .detail li { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .item-choice ul, .detail ul { display: grid; gap: 6px; margin: 6px 0; }
 .needs { border-top: 1px solid var(--line); }
-.needs > li { display: grid; grid-template-columns: minmax(0, 1.2fr) 150px minmax(0, 1.4fr); gap: 6px 20px; padding: 10px 8px; border-bottom: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 62px; }
+.needs > li { display: grid; grid-template-columns: minmax(0, 1.2fr) 184px 130px minmax(0, 1.4fr); gap: 6px 20px; padding: 10px 8px; border-bottom: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 62px; }
 .need-total { display: grid; align-content: start; font-variant-numeric: tabular-nums; }
 .need-total b { font: 650 1.7rem/1.1 var(--tight-font); }
 .need-total span { font-size: .85rem; color: var(--amber); }
+.need-total small { font-size: .85rem; color: var(--muted); }
+.need-total .is-complete { color: var(--sage); }
+.need-stock { display: grid; gap: 6px; align-content: start; }
+.stock-field > span { display: block; margin-bottom: 2px; font-size: .82rem; color: var(--muted); }
+.stock-field > div { display: flex; width: 184px; border: 1px solid var(--line); background: var(--raised); }
+.stock-field button { width: 38px; min-height: 36px; padding: 0; border: 0; background: none; font-size: 1.2rem; line-height: 1; }
+.stock-field button:hover:not(:disabled) { background: var(--line); }
+.stock-field button:disabled { color: var(--edge); cursor: default; }
+.stock-field input { flex: 1; min-width: 0; padding: 0 4px; border: 0; background: var(--ground); text-align: center; font-variant-numeric: tabular-nums; appearance: textfield; }
+.stock-field input::-webkit-inner-spin-button { display: none; }
 .need-uses { display: grid; gap: 4px; align-content: start; }
 .need-uses li { display: flex; justify-content: space-between; gap: 12px; font-size: .94rem; }
 .need-uses .muted { white-space: nowrap; }
@@ -163,6 +173,8 @@ h3 { font-size: 1rem; font-weight: 700; }
 .station-items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
 .station-items b { font: 650 1.3rem/1 var(--tight-font); font-variant-numeric: tabular-nums; text-align: right; }
 .station-items small { display: block; font: .8rem var(--body-font); color: var(--amber); }
+.station-items .is-met { color: var(--sage); }
+.station-items .is-short { color: var(--muted); }
 
 /* Maps */
 .loadout { background: var(--raised); }
@@ -336,6 +348,10 @@ h3 { font-size: 1rem; font-weight: 700; }
   .quest-size span:empty { display: none; }
   .needs > li { grid-template-columns: minmax(0, 1fr) auto; }
   .need-total { text-align: right; }
+  .need-total { grid-area: 1 / 2; }
+  .need-stock { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; gap: 6px 14px; }
+  .need-stock:empty { display: none; }
+  .stock-field > div { width: 156px; }
   .need-uses { grid-column: 1 / -1; }
   .with-rail { grid-template-columns: 190px minmax(0, 1fr); }
   .rail > * { padding-left: 14px; }

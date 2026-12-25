@@ -2,6 +2,7 @@ import { createContext, use, useCallback, useEffect, useMemo, useState, type Rea
 import type { Profile } from '../domain/availability.ts'
 import type { FactionChoice, Status } from '../domain/filter.ts'
 import { sanitize, type Backup, type Saved } from '../domain/save.ts'
+import { withHeld, type Held } from '../domain/stock.ts'
 
 const KEY = 'tarkov-raid-helper/v1'
 
@@ -11,7 +12,8 @@ interface ProgressState extends Saved {
   setProfile: (change: Partial<Profile>) => void
   setAvailableOnly: (on: boolean) => void
   setStation: (slug: string, level: number) => void
-  /** Replaces progress, faction, profile, and the hideout if the backup has one. */
+  setHeld: (item: string, change: Partial<Held>) => void
+  /** Replaces what the backup holds, and keeps the rest. */
   restore: (backup: Backup) => void
 }
 
@@ -73,8 +75,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProfile: (change) => update((s) => ({ ...s, profile: { ...s.profile, ...change } })),
     setAvailableOnly: (availableOnly) => update((s) => ({ ...s, availableOnly })),
     setStation: (slug, level) => update((s) => ({ ...s, hideout: { ...s.hideout, [slug]: level } })),
-    restore: ({ progress, faction, profile, hideout }) =>
-      update((s) => ({ ...s, progress, faction, profile, hideout: hideout ?? s.hideout })),
+    setHeld: (item, change) => update((s) => ({ ...s, stock: withHeld(s.stock, item, change) })),
+    restore: (backup) => update((s) => ({ ...s, ...backup })),
   }), [saved, update])
 
   return <ProgressContext value={value}>{children}</ProgressContext>

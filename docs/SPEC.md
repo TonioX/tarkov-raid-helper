@@ -61,7 +61,7 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 
 **Progression** (dans le navigateur, `localStorage`) : chaque quête est à faire, en cours ou terminée. La faction est un réglage global.
 
-**Sauvegarde** : export et import d'un fichier JSON (progression, profil, faction, planque). Un fichier antérieur à la planque laisse celle en place. L'import montre le contenu du fichier et demande confirmation avant de remplacer. Un fichier illisible, étranger ou d'une version plus récente est refusé sans rien modifier.
+**Sauvegarde** : export et import d'un fichier JSON (progression, profil, faction, planque, stock). Une partie absente d'un ancien fichier garde sa valeur actuelle. L'import montre le contenu du fichier et demande confirmation avant de remplacer. Un fichier illisible, étranger ou d'une version plus récente est refusé sans rien modifier.
 
 ## 4. Règles de calcul des objets
 
@@ -81,6 +81,14 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 - Un premier niveau sans aucune condition (réserve) est considéré comme construit. Une réserve plus grande due à l'édition du jeu se règle à la main.
 - Changer un niveau ne modifie jamais les autres installations.
 - Un test construit toute la planque et vérifie qu'aucun niveau n'est inaccessible.
+
+### Stock (« J'en ai »)
+
+- Deux quantités par objet, mémorisées dans le navigateur : trouvés en raid et autres. Un objet trouvé en raid convient à toute demande ; un autre ne compte jamais pour une demande « trouvé en raid ».
+- La ligne montre ce qui reste à réunir, puis « Complet ». `?stock=manque` masque les lignes complètes.
+- Le stock couvre les demandes affichées : avec un filtre, il est entièrement compté pour celles-ci.
+- Pas de compteur sur les lignes « au choix » : un même objet y serait compté deux fois.
+- Terminer une quête ou construire un niveau ne baisse pas le stock, le joueur le fait.
 
 ## 5. Carte interactive
 

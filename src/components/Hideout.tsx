@@ -1,6 +1,7 @@
 import { Fragment, useState } from 'react'
 import { ItemChoice } from './ItemRef.tsx'
 import { builtLevel, countLevels, nextLevel, startLevel } from '../domain/hideout.ts'
+import type { Held } from '../domain/stock.ts'
 import type { Station } from '../domain/types.ts'
 import { useI18n } from '../i18n/index.tsx'
 import { useSituation } from '../state/available.ts'
@@ -10,10 +11,16 @@ import { useProgress } from '../state/progress.tsx'
 
 type Next = ReturnType<typeof nextLevel>
 
+function Owned({ held, raidOnly, count }: { held?: Held; raidOnly: boolean; count: number }) {
+  const { t } = useI18n()
+  const usable = held ? held.raid + (raidOnly ? 0 : held.other) : 0
+  return usable ? <small className={usable >= count ? 'is-met' : 'is-short'}>{t.hideout.held(usable)}</small> : null
+}
+
 function NextLevel({ station, next }: { station: Station; next: Next }) {
   const { t } = useI18n()
   const { traderBySlug } = useData()
-  const { setStation } = useProgress()
+  const { setStation, stock } = useProgress()
   if (!next) {
     return <li className="station-next"><h3>{station.name}</h3><p className="hint">{t.hideout.maxHelp}</p></li>
   }
@@ -43,7 +50,11 @@ function NextLevel({ station, next }: { station: Station; next: Next }) {
           {plan.items.map((r, i) => (
             <li key={i}>
               <ItemChoice ids={[r.item]} />
-              <b>{t.number(r.count)}{r.foundInRaid && <small>{t.hideout.inRaid}</small>}</b>
+              <b>
+                {t.number(r.count)}
+                {r.foundInRaid && <small>{t.hideout.inRaid}</small>}
+                <Owned held={stock[r.item]} raidOnly={!!r.foundInRaid} count={r.count} />
+              </b>
             </li>
           ))}
         </ul>

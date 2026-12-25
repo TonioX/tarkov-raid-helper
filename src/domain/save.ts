@@ -1,12 +1,17 @@
 import { MAX_LEVEL, type Profile } from './availability.ts'
 import type { FactionChoice, Progress } from './filter.ts'
+import type { HideoutLevels } from './hideout.ts'
 
 export interface Saved {
   progress: Progress
   faction: FactionChoice
   profile: Profile
   availableOnly: boolean
+  hideout: HideoutLevels
 }
+
+/** What a backup file holds. Those made before the hideout existed have none. */
+export type Backup = Pick<Saved, 'progress' | 'faction' | 'profile'> & Partial<Pick<Saved, 'hideout'>>
 
 const APP = 'tarkov-raid-helper'
 const VERSION = 1
@@ -32,16 +37,17 @@ export function sanitize(raw: unknown): Saved {
       reputation: numbers(profile.reputation),
     },
     availableOnly: saved.availableOnly === true,
+    hideout: numbers(saved.hideout),
   }
 }
 
-export const toFile = ({ progress, faction, profile }: Saved, now: Date): string =>
-  JSON.stringify({ app: APP, version: VERSION, exportedAt: now.toISOString(), progress, faction, profile }, null, 2)
+export const toFile = ({ progress, faction, profile, hideout }: Saved, now: Date): string =>
+  JSON.stringify({ app: APP, version: VERSION, exportedAt: now.toISOString(), progress, faction, profile, hideout }, null, 2)
 
 export type ImportError = 'unreadable' | 'foreign' | 'newer'
 
 export interface Import {
-  saved: Pick<Saved, 'progress' | 'faction' | 'profile'>
+  saved: Backup
   exportedAt: Date | null
   /** Quests of the file that no longer exist: left out. */
   unknown: number
@@ -57,12 +63,12 @@ export function fromFile(text: string, knownIds: ReadonlySet<string>): Import | 
   const file = Object.fromEntries(entries(raw))
   if (file.app !== APP || typeof file.version !== 'number' || !file.progress) return 'foreign'
   if (file.version > VERSION) return 'newer'
-  const { progress, faction, profile } = sanitize(file)
+  const { progress, faction, profile, hideout } = sanitize(file)
   const all = Object.entries(progress)
   const known = all.filter(([id]) => knownIds.has(id))
   const date = typeof file.exportedAt === 'string' ? new Date(file.exportedAt) : null
   return {
-    saved: { progress: Object.fromEntries(known), faction, profile },
+    saved: { progress: Object.fromEntries(known), faction, profile, ...(file.hideout !== undefined && { hideout }) },
     exportedAt: date && !Number.isNaN(date.getTime()) ? date : null,
     unknown: all.length - known.length,
   }

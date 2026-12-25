@@ -8,6 +8,7 @@ import { ancestors, buildGraph, descendants, findCycle, requiredCompletions } fr
 import { keyNeeds, questNeeds, sumNeeds } from '../src/domain/needs.ts'
 import geometries from '../src/data/map-geometry.json'
 import { contains, floorOf, rotate, type MapGeometry } from '../src/domain/geometry.ts'
+import { builtLevel, countLevels, hideoutNeeds, nextLevel, startLevel } from '../src/domain/hideout.ts'
 import { fromFile, sanitize, toFile, type Saved } from '../src/domain/save.ts'
 import { clash, type GearData, type GearItem, type Slot } from '../src/domain/gear.ts'
 import { planRaid, suggestQuests, wearOptions } from '../src/domain/raid.ts'
@@ -20,7 +21,7 @@ import { penetrationChance, powerLeft, speedsAt } from '../src/domain/ballistics
 import {
   blockers, closestPreset, decodeBuild, encodeBuild, missing, mount, mounted, partAt, statsOf, type Arsenal, type ArsenalNames,
 } from '../src/domain/weapon.ts'
-import type { Dataset, Objective, PrereqStatus, Quest } from '../src/domain/types.ts'
+import type { Dataset, Objective, PrereqStatus, Quest, Station, StationLevel } from '../src/domain/types.ts'
 
 const objective = (o: Partial<Objective>): Objective =>
   ({ id: Math.random().toString(36), type: 'giveItem', text: '', maps: [], ...o })
@@ -269,19 +270,83 @@ describe('availability', () => {
   })
 })
 
+describe('hideout', () => {
+  const level = (l: Partial<StationLevel> = {}): StationLevel =>
+    ({ time: 0, stations: [], traders: [], skills: [], items: [], ...l })
+  const station = (slug: string, levels: StationLevel[]): Station => ({ slug, name: slug, image: '', levels })
+  const vents = station('vents', [
+    level({ items: [{ item: 'x', count: 2 }] }),
+    level({ items: [{ item: 'x', count: 3, foundInRaid: true }], traders: [{ trader: 'ragman', kind: 'level', op: '>=', value: 2 }] }),
+  ])
+  const stash = station('stash', [level(), level({ items: [{ item: 'y', count: 1 }], stations: [{ station: 'vents', level: 1 }] })])
+  const all = [vents, stash]
+  const at = (loyalty: Record<string, number> = {}) =>
+    situation({ level: 1, loyalty, reputation: {} }, {}, 'all', buildGraph([]))
+
+  it('starts with the levels that ask for nothing, and stays within bounds', () => {
+    expect([startLevel(vents), startLevel(stash)]).toEqual([0, 1])
+    expect(builtLevel(stash, { stash: -3 })).toBe(1)
+    expect(builtLevel(vents, { vents: 99 })).toBe(2)
+    expect(countLevels(all, { vents: 1 })).toEqual({ built: 2, total: 4 })
+  })
+  it('only asks for the levels left to build', () => {
+    expect(hideoutNeeds(vents, {}).map((u) => [u.level, u.count])).toEqual([[1, 2], [2, 3]])
+    expect(hideoutNeeds(vents, { vents: 1 }).map((u) => [u.level, u.count])).toEqual([[2, 3]])
+    expect(hideoutNeeds(vents, { vents: 2 })).toEqual([])
+  })
+  it('checks other stations and traders before a level can be built', () => {
+    expect(nextLevel(stash, all, {}, at())?.ready).toBe(false)
+    expect(nextLevel(stash, all, { vents: 1 }, at())?.ready).toBe(true)
+    expect(nextLevel(vents, all, { vents: 1 }, at())?.ready).toBe(false)
+    expect(nextLevel(vents, all, { vents: 1 }, at({ ragman: 2 }))?.ready).toBe(true)
+    expect(nextLevel(vents, all, { vents: 2 }, at())).toBeNull()
+  })
+  it('adds up with quests on the same line', () => {
+    const uses = [...questNeeds(quest('a', { objectives: [objective({ items: ['x'], count: 4 })] })), ...hideoutNeeds(vents, {})]
+    expect(sumNeeds(uses)).toMatchObject([{ total: 9, foundInRaid: 3, uses: [{ count: 4 }, { level: 1 }, { level: 2 }] }])
+  })
+  it('can be built entirely, in both languages, with known items', () => {
+    for (const lang of ['fr', 'en']) {
+      const data: Dataset = JSON.parse(readFileSync(`public/data/quests.${lang}.json`, 'utf8'))
+      for (const s of data.hideout) {
+        for (const r of s.levels.flatMap((l) => l.items)) expect(data.items[r.item], r.item).toBeDefined()
+        for (const r of s.levels.flatMap((l) => l.traders)) expect(data.traders.some((x) => x.slug === r.trader)).toBe(true)
+      }
+      const levels: Record<string, number> = {}
+      const now = at(Object.fromEntries(data.traders.map((x) => [x.slug, 4])))
+      for (let moved = true; moved;) {
+        moved = false
+        for (const s of data.hideout) {
+          const next = nextLevel(s, data.hideout, levels, now)
+          if (next?.ready) { levels[s.slug] = next.level; moved = true }
+        }
+      }
+      const { built, total } = countLevels(data.hideout, levels)
+      expect(built).toBe(total)
+    }
+  })
+})
+
 describe('backup', () => {
   const saved: Saved = {
     progress: { a: 'done', b: 'active' },
     faction: 'USEC',
     profile: { level: 23, loyalty: { prapor: 3 }, reputation: { fence: -1.5 } },
     availableOnly: true,
+    hideout: { vents: 2 },
   }
   const now = new Date('2026-12-24T12:00:00Z')
 
   it('restores what was exported', () => {
     expect(fromFile(toFile(saved, now), new Set(['a', 'b']))).toEqual({
-      saved: { progress: saved.progress, faction: 'USEC', profile: saved.profile }, exportedAt: now, unknown: 0,
+      saved: { progress: saved.progress, faction: 'USEC', profile: saved.profile, hideout: { vents: 2 } }, exportedAt: now, unknown: 0,
     })
+  })
+  it('accepts a file made before the hideout, without wiping it', () => {
+    const { hideout: _, ...old } = JSON.parse(toFile(saved, now))
+    const read = fromFile(JSON.stringify(old), new Set(['a', 'b']))
+    expect(read).toMatchObject({ saved: { faction: 'USEC' } })
+    expect(typeof read === 'object' && 'hideout' in read.saved).toBe(false)
   })
   it('skips and counts quests that no longer exist', () => {
     expect(fromFile(toFile(saved, now), new Set(['a']))).toMatchObject({ saved: { progress: { a: 'done' } }, unknown: 1 })
@@ -295,7 +360,7 @@ describe('backup', () => {
   it('cleans damaged values', () => {
     expect(sanitize({ progress: { a: 'done', b: 'hacked', c: 1 }, faction: 'X', profile: { level: 999, loyalty: { p: '4', q: 2 } } }))
       .toEqual({
-        progress: { a: 'done' }, faction: 'all', profile: { level: 1, loyalty: { q: 2 }, reputation: {} }, availableOnly: false,
+        progress: { a: 'done' }, faction: 'all', profile: { level: 1, loyalty: { q: 2 }, reputation: {} }, availableOnly: false, hideout: {},
       })
   })
 })

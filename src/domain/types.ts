@@ -106,6 +106,24 @@ export interface Quest {
   rewards: Rewards
 }
 
+export interface StationLevel {
+  /** Construction time, in seconds. */
+  time: number
+  /** Other stations to build first. */
+  stations: Array<{ station: string; level: number }>
+  traders: Quest['traderReqs']
+  skills: Array<{ skill: string; level: number }>
+  items: Array<{ item: string; count: number; foundInRaid?: true }>
+}
+
+/** Part of the hideout. `levels[0]` is level 1. */
+export interface Station {
+  slug: string
+  name: string
+  image: string
+  levels: StationLevel[]
+}
+
 export interface Dataset {
   meta: { gameMode: string; lang: string; sourceUpdatedAt: string | null; generatedAt: string }
   traders: Trader[]
@@ -113,4 +131,6 @@ export interface Dataset {
   items: Record<string, Item>
   /** `requires[].quest` holds slugs, sorted by trader then level then name. */
   quests: Quest[]
+  /** Hideout stations, by name. */
+  hideout: Station[]
 }

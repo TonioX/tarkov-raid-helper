@@ -1,10 +1,16 @@
 import type { Slot } from '../domain/gear.ts'
-import type { NeedKind } from '../domain/needs.ts'
+import type { HideoutUse, NeedKind } from '../domain/needs.ts'
 import type { PrereqStatus } from '../domain/types.ts'
 
 const format = new Intl.NumberFormat('fr-FR')
 const n = (value: number) => format.format(value)
 const count = (value: number, one: string, many = `${one}s`) => `${n(value)} ${value < 2 ? one : many}`
+
+const duration = (seconds: number) => {
+  const minutes = Math.round(seconds / 60)
+  return [[Math.floor(minutes / 1440), 'j'], [Math.floor(minutes / 60) % 24, 'h'], [minutes % 60, 'min']]
+    .filter(([v]) => v).map(([v, unit]) => `${v} ${unit}`).join(' ')
+}
 
 /** Reference language: every other one must have the same shape (see `Messages`). */
 export const fr = {
@@ -40,14 +46,16 @@ export const fr = {
     open: 'Sauvegarde',
     title: 'Sauvegarder ma progression',
     current: 'Actuellement :',
-    summary: (done: number, active: number, level: number, faction: string | null) =>
-      `${count(done, 'quête terminée', 'quêtes terminées')}, ${n(active)} en cours, niveau ${level}${faction ? `, ${faction}` : ''}.`,
+    summary: (done: number, active: number, level: number, faction: string | null, hideout: number | null) =>
+      `${count(done, 'quête terminée', 'quêtes terminées')}, ${n(active)} en cours, niveau ${level}${faction ? `, ${faction}` : ''}${hideout === null ? '' : `, ${count(hideout, 'niveau', 'niveaux')} de planque`}.`,
     help: 'Ta progression reste dans ce navigateur. Exporte-la pour la garder ou la reprendre sur un autre appareil.',
     export: 'Exporter',
     import: 'Importer un fichier',
     inFile: (date: string | null) => (date ? `Fichier du ${date} :` : 'Dans le fichier :'),
     unknown: (v: number) => `${count(v, 'quête')} du fichier n’existe${v < 2 ? '' : 'nt'} plus : ignorée${v < 2 ? '' : 's'}.`,
-    replaceWarning: 'La progression, le profil et la faction actuels seront remplacés.',
+    replaceWarning: (hideout: boolean): string => (hideout
+      ? 'La progression, le profil, la faction et la planque actuels seront remplacés.'
+      : 'La progression, le profil et la faction actuels seront remplacés. Ce fichier ne contient pas la planque : la tienne est gardée.'),
     replace: 'Remplacer',
     cancel: 'Annuler',
     imported: 'Progression importée.',
@@ -195,20 +203,43 @@ export const fr = {
       hand: 'À remettre', place: 'À déposer', find: 'À trouver', build: 'À assembler', use: 'À utiliser',
     } as Record<NeedKind, string>,
     kind: {
-      hand: 'à remettre', place: 'à déposer', find: 'à trouver', build: 'à assembler', use: 'à utiliser',
-    } as Record<NeedKind, string>,
+      hand: 'à remettre', place: 'à déposer', find: 'à trouver', build: 'à assembler', use: 'à utiliser', upgrade: 'à fournir',
+    } as Record<NeedKind | HideoutUse['kind'], string>,
     origin: 'Origine',
     sortBy: 'Trier par',
-    sortQuests: 'Nombre de quêtes',
+    sortQuests: 'Nombre de demandes',
     sortQuantity: 'Quantité',
     sortName: 'Nom',
-    scope: 'pour les quêtes non terminées, objectifs facultatifs exclus.',
+    source: 'Besoins',
+    sources: { all: 'Tout', quests: 'Quêtes', hideout: 'Planque' },
+    scopes: {
+      all: 'pour les quêtes non terminées et les niveaux de planque à construire.',
+      quests: 'pour les quêtes non terminées, objectifs facultatifs exclus.',
+      hideout: 'pour les niveaux de planque à construire.',
+    },
+    scopeAvailable: 'Planque : seulement les niveaux constructibles maintenant.',
     factionWarning: 'Les totaux additionnent les quêtes BEAR et USEC. Choisis ta faction en haut de page pour des quantités justes.',
     allInRaid: 'trouvés en raid',
     someInRaid: (v: number) => `dont ${n(v)} trouvés en raid`,
     precise: 'Objets précis',
     choice: 'Au choix',
     none: 'Aucun objet ne correspond à ces filtres.',
+  },
+
+  hideout: {
+    title: 'Ma planque',
+    built: (built: number, total: number) => `${count(built, 'niveau construit', 'niveaux construits')} sur ${n(total)}`,
+    help: 'Indique le niveau construit de chaque installation : ses objets sortent du total. Clique sur une installation pour voir ce que demande le niveau suivant.',
+    levelOf: (name: string) => `Niveau construit de ${name}`,
+    ready: 'Constructible',
+    max: 'Niveau maximum',
+    maxHelp: 'Plus rien à construire ici.',
+    station: (name: string, level: number) => `${name}, niveau ${level}`,
+    markBuilt: (level: number) => `Niveau ${level} construit`,
+    noItems: 'Aucun objet demandé.',
+    skill: (name: string, level: number) => `${name} niveau ${level} (compétence, à vérifier en jeu)`,
+    inRaid: 'trouvé en raid',
+    time: (seconds: number) => (seconds < 60 ? 'Construction immédiate' : `Construction : ${duration(seconds)}`),
   },
 
   mapsView: {

@@ -1,4 +1,4 @@
-import type { Dataset, Item, Objective, PrereqStatus, Quest, Spot } from '../src/domain/types.ts'
+import type { Dataset, Item, Objective, PrereqStatus, Quest, Spot, Station } from '../src/domain/types.ts'
 import { MAP_VARIANTS, ORDINARY_MOBS, MAX_LISTED_ITEMS, TRADER_ORDER } from './config.ts'
 
 /* The source is external and loosely shaped: it is read as `any` here, and only here. */
@@ -10,13 +10,14 @@ export interface Source {
   traders: Raw
   maps: Raw
   items: Raw
+  hideout: Raw
   loyalty: {
     /** Variable id -> the trader loyalty level whose completed quests it counts. */
     variables: Record<string, { trader: string; level: number }>
     /** Quest id -> loyalty level given by the wiki only. */
     quests: Record<string, number>
   }
-  tr: { tasks: Strings; tasksAlt: Strings; traders: Strings; maps: Strings; items: Strings }
+  tr: { tasks: Strings; tasksAlt: Strings; traders: Strings; maps: Strings; items: Strings; hideout: Strings }
 }
 
 export function hideVariants(slugs: string[]): string[] {
@@ -222,11 +223,42 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
     }
   })
 
+  const stationSlug = (id: string): string => {
+    const station = src.hideout[id]
+    if (!station) throw new Error(`Installation inconnue : ${id}`)
+    return station.normalizedName
+  }
+  const hideout = Object.values<Raw>(src.hideout).map((s): Station => ({
+    slug: s.normalizedName,
+    name: tr.hideout[s.name] ?? s.name,
+    image: s.imageLink,
+    levels: [...s.levels].sort((a: Raw, b: Raw) => a.level - b.level).map((l: Raw, i: number) => {
+      if (l.level !== i + 1) throw new Error(`Niveaux incomplets : ${s.normalizedName}`)
+      return {
+        time: l.constructionTime,
+        // The previous level of the same station goes without saying.
+        stations: l.stationLevelRequirements
+          .map((r: Raw) => ({ station: stationSlug(r.station), level: r.level }))
+          .filter((r: Raw) => r.station !== s.normalizedName),
+        traders: l.traderRequirements.map((r: Raw) => ({
+          trader: traderSlug(r.trader), kind: r.requirementType, op: r.compareMethod, value: r.value,
+        })),
+        skills: l.skillRequirements.map((r: Raw) => ({ skill: tr.hideout[r.skill] ?? r.skill, level: r.level })),
+        items: l.itemRequirements.map((r: Raw) => ({
+          item: useItem(r.item), count: r.count, ...(r.attributes?.foundInRaid && { foundInRaid: true as const }),
+        })),
+      }
+    }),
+  })).sort((a, b) => a.name.localeCompare(b.name, meta.lang))
+
   const rank = (slug: string) => {
     const i = TRADER_ORDER.indexOf(slug)
     return i < 0 ? TRADER_ORDER.length : i
   }
-  const usedTraders = new Set(quests.map((q) => q.trader))
+  const usedTraders = new Set([
+    ...quests.map((q) => q.trader),
+    ...hideout.flatMap((s) => s.levels.flatMap((l) => l.traders.map((r) => r.trader))),
+  ])
   const traders = Object.values<Raw>(src.traders)
     .filter((t) => usedTraders.has(t.normalizedName)
       || quests.some((q) => q.traderReqs.some((r) => r.trader === t.normalizedName)
@@ -270,5 +302,5 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
     || a.level - b.level
     || a.name.localeCompare(b.name, meta.lang, { numeric: true }))
 
-  return { meta, traders, maps, items, quests }
+  return { meta, traders, maps, items, quests, hideout }
 }

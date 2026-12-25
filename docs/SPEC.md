@@ -4,7 +4,7 @@
 
 Site web en français et en anglais qui répertorie les quêtes d'Escape from Tarkov **en PvE uniquement** et les montre sous plusieurs angles : par marchand, par carte, par dépendances, par objets à réunir.
 
-Hors périmètre v1 : PvP, comptes utilisateurs, prix du marché, planque.
+Hors périmètre v1 : PvP, comptes utilisateurs, prix du marché.
 
 ## 2. Source de données
 
@@ -16,10 +16,11 @@ API JSON publique de [tarkov.dev](https://tarkov.dev/api), chemin `/pve/…`. L'
 | `/pve/traders`, `_fr` | marchands | 60 Ko |
 | `/pve/maps`, `_fr` | noms des cartes | 8,8 Mo |
 | `/pve/items`, `_fr` | noms et icônes d'objets | 19 Mo |
+| `/pve/hideout`, `_fr`, `_en` | installations de la planque, objets par niveau | 8 Ko compressé |
 
 Ces volumes interdisent un appel direct depuis le navigateur. `npm run data` télécharge, réduit et valide les données, puis écrit `public/data/quests.fr.json` et `quests.en.json`. Le site ne lit que celui de la langue choisie. Les images restent servies par `assets.tarkov.dev`.
 
-La génération échoue, sans toucher aux fichiers existants, si : une requête échoue, moins de 300 quêtes sont reçues, un prérequis, un marchand ou un objet référencé n'existe pas, ou un cycle apparaît dans les prérequis.
+La génération échoue, sans toucher aux fichiers existants, si : une requête échoue, moins de 300 quêtes ou de 20 installations sont reçues, un prérequis, un marchand ou un objet référencé n'existe pas, ou un cycle apparaît dans les prérequis.
 
 ### Particularités constatées (24/12/2026)
 
@@ -46,7 +47,7 @@ Chaque nuit à 03:17 UTC : niveaux du wiki, données, tests, puis commit et publ
 | `/raid/:carte` | Préparation d'un raid : quêtes proposées, équipement, objets à emporter et à rapporter |
 | `/equipement` | Roulette : tirage au sort d'un équipement complet |
 | `/arme` | Atelier : pièces, munitions, statistiques en direct, balistique |
-| `/objets` | Objets nécessaires, quantités cumulées, part « trouvé en raid », quêtes concernées |
+| `/objets` | Objets nécessaires aux quêtes et à la planque, quantités cumulées, part « trouvé en raid », quêtes concernées |
 
 **Fiche de quête** : panneau ouvert par `?quete=<slug>` dans toutes les vues, donc partageable. Elle montre marchand, niveau, faction, cartes, objectifs et leurs conditions, objets et quantités, clés, prérequis, quêtes débloquées, causes d'échec, récompenses, lien wiki.
 
@@ -60,7 +61,7 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 
 **Progression** (dans le navigateur, `localStorage`) : chaque quête est à faire, en cours ou terminée. La faction est un réglage global.
 
-**Sauvegarde** : export et import d'un fichier JSON (progression, profil, faction). L'import montre le contenu du fichier et demande confirmation avant de remplacer. Un fichier illisible, étranger ou d'une version plus récente est refusé sans rien modifier.
+**Sauvegarde** : export et import d'un fichier JSON (progression, profil, faction, planque). Un fichier antérieur à la planque laisse celle en place. L'import montre le contenu du fichier et demande confirmation avant de remplacer. Un fichier illisible, étranger ou d'une version plus récente est refusé sans rien modifier.
 
 ## 4. Règles de calcul des objets
 
@@ -70,6 +71,16 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 4. Les quêtes terminées sont retirées du total.
 5. Sans faction choisie, les quêtes BEAR et USEC s'additionnent : la vue l'indique.
 6. Limite connue : des quêtes mutuellement exclusives sont toutes comptées.
+
+### Planque
+
+- Le joueur indique le niveau construit de chaque installation (panneau « Ma planque » de la vue Objets, mémorisé dans le navigateur). Les objets de tous les niveaux restants s'ajoutent à ceux des quêtes, sur la même ligne.
+- `?pour=quetes` ou `?pour=planque` limite la vue à une source. Les filtres Usage et Marchand ne concernent que les quêtes.
+- `?station=<slug>` montre ce que demande le niveau suivant : installations, marchands, compétences, durée, objets.
+- « Disponibles seulement » ne garde que les niveaux constructibles : installations et marchands requis atteints. Les compétences sont affichées mais pas suivies, donc jamais bloquantes.
+- Un premier niveau sans aucune condition (réserve) est considéré comme construit. Une réserve plus grande due à l'édition du jeu se règle à la main.
+- Changer un niveau ne modifie jamais les autres installations.
+- Un test construit toute la planque et vérifie qu'aucun niveau n'est inaccessible.
 
 ## 5. Carte interactive
 
@@ -141,4 +152,4 @@ Points d'extension :
 
 ## 10. Pistes suivantes
 
-Planque et troc.
+Fabrications de la planque et troc.

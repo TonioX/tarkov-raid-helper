@@ -1,4 +1,4 @@
-import type { Objective, Quest } from './types.ts'
+import type { Objective, Quest, Station } from './types.ts'
 
 export type NeedKind = 'hand' | 'find' | 'place' | 'use' | 'build'
 
@@ -19,16 +19,30 @@ export interface NeedUse {
   foundInRaid: boolean
 }
 
-export interface Need {
+/** Items asked by one level of a hideout station. */
+export interface HideoutUse {
+  station: Station
+  level: number
+  kind: 'upgrade'
+  items: string[]
+  count: number
+  foundInRaid: boolean
+}
+
+export interface Need<U extends NeedUse | HideoutUse = NeedUse> {
   key: string
   /** Several items means "any of these". */
   items: string[]
   total: number
   foundInRaid: number
-  uses: NeedUse[]
+  uses: U[]
 }
 
-const itemsKey = (o: Objective) => [...(o.items ?? [])].sort().join('+')
+const itemsKey = (o: { items?: string[] }) => [...(o.items ?? [])].sort().join('+')
+
+const sameUse = (a: NeedUse | HideoutUse, b: NeedUse | HideoutUse): boolean =>
+  a.kind === b.kind && a.foundInRaid === b.foundInRaid
+  && ('quest' in a ? 'quest' in b && a.quest === b.quest : 'station' in b && a.station === b.station && a.level === b.level)
 
 /** Items one quest asks for. "Find X" then "hand over X" counts once. */
 export function questNeeds(quest: Quest): NeedUse[] {
@@ -50,19 +64,19 @@ export function questNeeds(quest: Quest): NeedUse[] {
 }
 
 /** Totals per item. A quest asking for the same item several times gets one line. */
-export function sumNeeds(uses: NeedUse[]): Need[] {
-  const needs = new Map<string, Need>()
+export function sumNeeds<U extends NeedUse | HideoutUse>(uses: U[]): Need<U>[] {
+  const needs = new Map<string, Need<U>>()
   for (const use of uses) {
-    const key = itemsKey(use.objective)
+    const asked: { items?: string[] } = 'quest' in use ? use.objective : use
+    const key = itemsKey(asked)
     let need = needs.get(key)
     if (!need) {
-      need = { key, items: use.objective.items!, total: 0, foundInRaid: 0, uses: [] }
+      need = { key, items: asked.items!, total: 0, foundInRaid: 0, uses: [] }
       needs.set(key, need)
     }
     need.total += use.count
     if (use.foundInRaid) need.foundInRaid += use.count
-    const same = need.uses.find((u) =>
-      u.quest === use.quest && u.kind === use.kind && u.foundInRaid === use.foundInRaid)
+    const same = need.uses.find((u) => sameUse(u, use))
     if (same) same.count += use.count
     else need.uses.push({ ...use })
   }

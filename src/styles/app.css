@@ -139,6 +139,31 @@ h3 { font-size: 1rem; font-weight: 700; }
 .need-uses li { display: flex; justify-content: space-between; gap: 12px; font-size: .94rem; }
 .need-uses .muted { white-space: nowrap; }
 
+/* Hideout */
+.hideout { background: var(--raised); }
+.hideout > summary { padding: 12px 16px; font-weight: 600; cursor: pointer; }
+.hideout > summary span { margin-left: 8px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hideout > .hint { padding: 0 16px; max-width: 80ch; }
+.stations { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 256px), 1fr)); grid-auto-flow: dense; gap: 8px; padding: 12px 16px 16px; }
+.station { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; background: var(--ground); border: 1px solid var(--line); }
+.station.is-open { border-color: var(--amber); }
+.station button { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 56px; padding: 6px 8px; border: 0; background: none; text-align: left; line-height: 1.2; }
+.station button:hover { background: var(--raised); }
+.station img { width: 40px; height: 40px; object-fit: contain; }
+.station small { display: block; margin-top: 2px; font-size: .82rem; color: var(--muted); }
+.station .is-ready { color: var(--sage); }
+.station select { height: 36px; margin-right: 8px; padding: 0 4px; background: var(--raised); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.station-next { grid-column: 1 / -1; display: grid; gap: 12px; padding: 14px 16px; background: var(--ground); border: 1px solid var(--amber); }
+.station-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.station-head h3 { font-size: 1.15rem; }
+.station-reqs { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: .94rem; }
+.station-reqs .is-met { color: var(--sage); }
+.station-reqs .is-unmet { color: var(--amber); }
+.station-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px 20px; }
+.station-items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.station-items b { font: 650 1.3rem/1 var(--tight-font); font-variant-numeric: tabular-nums; text-align: right; }
+.station-items small { display: block; font: .8rem var(--body-font); color: var(--amber); }
+
 /* Maps */
 .loadout { background: var(--raised); }
 .loadout summary { padding: 12px 16px; font-weight: 600; cursor: pointer; }

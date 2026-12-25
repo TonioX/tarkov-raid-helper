@@ -1,7 +1,7 @@
 import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Profile } from '../domain/availability.ts'
 import type { FactionChoice, Status } from '../domain/filter.ts'
-import { sanitize, type Saved } from '../domain/save.ts'
+import { sanitize, type Backup, type Saved } from '../domain/save.ts'
 
 const KEY = 'tarkov-raid-helper/v1'
 
@@ -10,8 +10,9 @@ interface ProgressState extends Saved {
   setFaction: (faction: FactionChoice) => void
   setProfile: (change: Partial<Profile>) => void
   setAvailableOnly: (on: boolean) => void
-  /** Replaces progress, faction and profile. */
-  restore: (saved: Pick<Saved, 'progress' | 'faction' | 'profile'>) => void
+  setStation: (slug: string, level: number) => void
+  /** Replaces progress, faction, profile, and the hideout if the backup has one. */
+  restore: (backup: Backup) => void
 }
 
 function parse(raw: string | null): Saved {
@@ -71,7 +72,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setFaction: (faction) => update((s) => ({ ...s, faction })),
     setProfile: (change) => update((s) => ({ ...s, profile: { ...s.profile, ...change } })),
     setAvailableOnly: (availableOnly) => update((s) => ({ ...s, availableOnly })),
-    restore: ({ progress, faction, profile }) => update((s) => ({ ...s, progress, faction, profile })),
+    setStation: (slug, level) => update((s) => ({ ...s, hideout: { ...s.hideout, [slug]: level } })),
+    restore: ({ progress, faction, profile, hideout }) =>
+      update((s) => ({ ...s, progress, faction, profile, hideout: hideout ?? s.hideout })),
   }), [saved, update])
 
   return <ProgressContext value={value}>{children}</ProgressContext>

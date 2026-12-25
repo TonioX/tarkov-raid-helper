@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { countProgress, fromFile, toFile, type Import, type ImportError, type Saved } from '../domain/save.ts'
+import { countProgress, fromFile, toFile, type Backup, type Import, type ImportError } from '../domain/save.ts'
+import { countLevels } from '../domain/hideout.ts'
 import { useI18n } from '../i18n/index.tsx'
 import { useData } from '../state/data.tsx'
 import { useProgress } from '../state/progress.tsx'
@@ -9,21 +10,22 @@ type Outcome = { kind: 'error'; error: ImportError } | { kind: 'done' } | null
 export function BackupDialog() {
   const { t } = useI18n()
   const b = t.backup
-  const { quests } = useData()
-  const { progress, faction, profile, availableOnly, restore } = useProgress()
+  const { quests, hideout: stations } = useData()
+  const { progress, faction, profile, availableOnly, hideout, restore } = useProgress()
   const dialog = useRef<HTMLDialogElement>(null)
   const [pending, setPending] = useState<Import | null>(null)
   const [outcome, setOutcome] = useState<Outcome>(null)
 
-  const summary = (s: Pick<Saved, 'progress' | 'faction' | 'profile'>) => {
+  const summary = (s: Backup) => {
     const { done, active } = countProgress(s.progress)
-    return b.summary(done, active, s.profile.level, s.faction === 'all' ? null : s.faction)
+    return b.summary(done, active, s.profile.level, s.faction === 'all' ? null : s.faction,
+      s.hideout ? countLevels(stations, s.hideout).built : null)
   }
 
   const save = () => {
     const now = new Date()
     const url = URL.createObjectURL(new Blob(
-      [toFile({ progress, faction, profile, availableOnly }, now)], { type: 'application/json' },
+      [toFile({ progress, faction, profile, availableOnly, hideout }, now)], { type: 'application/json' },
     ))
     const link = document.createElement('a')
     link.href = url
@@ -55,7 +57,7 @@ export function BackupDialog() {
       }}>{b.open}</button>
       <dialog ref={dialog} className="backup" aria-labelledby="backup-title">
         <h2 id="backup-title">{b.title}</h2>
-        <p>{b.current} {summary({ progress, faction, profile })}</p>
+        <p>{b.current} {summary({ progress, faction, profile, hideout })}</p>
 
         {pending ? (
           <div className="backup-confirm" role="alert">
@@ -64,7 +66,7 @@ export function BackupDialog() {
               {summary(pending.saved)}
             </p>
             {pending.unknown > 0 && <p className="hint">{b.unknown(pending.unknown)}</p>}
-            <p className="warning">{b.replaceWarning}</p>
+            <p className="warning">{b.replaceWarning(!!pending.saved.hideout)}</p>
             <div className="backup-actions">
               <button className="button" onClick={() => setPending(null)}>{b.cancel}</button>
               <button className="button is-primary" onClick={() => {

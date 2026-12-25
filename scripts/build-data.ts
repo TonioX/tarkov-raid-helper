@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { findCycle } from '../src/domain/graph.ts'
-import { API, ARSENAL_OUTPUT, arsenalNamesFor, GAME_MODE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_WEAPONS, outputFor } from './config.ts'
+import { API, ARSENAL_OUTPUT, arsenalNamesFor, GAME_MODE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_STATIONS, MIN_WEAPONS, outputFor } from './config.ts'
 import { arsenalData } from './arsenal.ts'
 import { gearData } from './gear.ts'
 import { transform } from './transform.ts'
@@ -24,31 +24,34 @@ async function get(path: string): Promise<any> {
 const codes = LANGS.map((l) => l.lang)
 console.log(`Téléchargement des données ${GAME_MODE} (${codes.join(', ')})…`)
 
-const FILES = ['tasks', 'traders', 'maps', 'items'] as const
+const FILES = ['tasks', 'traders', 'maps', 'items', 'hideout'] as const
 const [raw, strings] = await Promise.all([
   Promise.all(FILES.map(get)),
   Promise.all(codes.map(async (lang) =>
     [lang, await Promise.all(FILES.map((file) => get(`${file}_${lang}`)))] as const)),
 ])
-const [tasks, traders, maps, items] = raw
+const [tasks, traders, maps, items, hideout] = raw
 const byLang = new Map(strings)
 const loyalty = JSON.parse(await readFile(LOYALTY_FILE, 'utf8'))
 const layouts = JSON.parse(await readFile(LAYOUTS_FILE, 'utf8'))
 const generatedAt = new Date().toISOString()
 
 const datasets = LANGS.map(({ lang, alt }) => {
-  const [trTasks, trTraders, trMaps, trItems] = byLang.get(lang)!
+  const [trTasks, trTraders, trMaps, trItems, trHideout] = byLang.get(lang)!
   return transform(
     {
-      tasks, traders, maps, items, loyalty,
-      tr: { tasks: trTasks, tasksAlt: byLang.get(alt)![0], traders: trTraders, maps: trMaps, items: trItems },
+      tasks, traders, maps, items, hideout, loyalty,
+      tr: { tasks: trTasks, tasksAlt: byLang.get(alt)![0], traders: trTraders, maps: trMaps, items: trItems, hideout: trHideout },
     },
     { gameMode: GAME_MODE, lang, sourceUpdatedAt, generatedAt },
   )
 })
 
 // Every language is checked before any file is written.
-for (const { quests } of datasets) {
+for (const { quests, hideout: stations } of datasets) {
+  if (stations.length < MIN_STATIONS) {
+    throw new Error(`Seulement ${stations.length} installations de planque reçues, fichiers non modifiés.`)
+  }
   if (quests.length < MIN_QUESTS) {
     throw new Error(`Seulement ${quests.length} quêtes reçues, fichiers non modifiés.`)
   }
@@ -86,7 +89,7 @@ if (arsenal.weapons.length < MIN_WEAPONS) {
 
 for (const dataset of datasets) {
   await save(outputFor(dataset.meta.lang), dataset,
-    `${dataset.quests.length} quêtes, ${dataset.maps.length} cartes, ${Object.keys(dataset.items).length} objets`)
+    `${dataset.quests.length} quêtes, ${dataset.maps.length} cartes, ${dataset.hideout.length} installations, ${Object.keys(dataset.items).length} objets`)
 }
 for (const { lang, gear } of stocks) {
   await save(gearOutputFor(lang), gear, `${gear.items.length} équipements en vente`)

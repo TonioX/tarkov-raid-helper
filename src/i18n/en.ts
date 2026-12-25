@@ -4,6 +4,12 @@ const format = new Intl.NumberFormat('en-GB')
 const n = (value: number) => format.format(value)
 const count = (value: number, one: string, many = `${one}s`) => `${n(value)} ${value === 1 ? one : many}`
 
+const duration = (seconds: number) => {
+  const minutes = Math.round(seconds / 60)
+  return [[Math.floor(minutes / 1440), 'd'], [Math.floor(minutes / 60) % 24, 'h'], [minutes % 60, 'min']]
+    .filter(([v]) => v).map(([v, unit]) => `${v} ${unit}`).join(' ')
+}
+
 export const en: Messages = {
   locale: 'en-GB',
   number: n,
@@ -37,14 +43,16 @@ export const en: Messages = {
     open: 'Backup',
     title: 'Back up my progress',
     current: 'Right now:',
-    summary: (done, active, level, faction) =>
-      `${count(done, 'quest')} completed, ${n(active)} in progress, level ${level}${faction ? `, ${faction}` : ''}.`,
+    summary: (done, active, level, faction, hideout) =>
+      `${count(done, 'quest')} completed, ${n(active)} in progress, level ${level}${faction ? `, ${faction}` : ''}${hideout === null ? '' : `, ${count(hideout, 'hideout level')}`}.`,
     help: 'Your progress stays in this browser. Export it to keep it or to continue on another device.',
     export: 'Export',
     import: 'Import a file',
     inFile: (date) => (date ? `File from ${date}:` : 'In the file:'),
     unknown: (v) => `${count(v, 'quest')} in the file no longer exist${v === 1 ? 's' : ''} and will be skipped.`,
-    replaceWarning: 'Your current progress, profile and faction will be replaced.',
+    replaceWarning: (hideout) => (hideout
+      ? 'Your current progress, profile, faction and hideout will be replaced.'
+      : 'Your current progress, profile and faction will be replaced. This file has no hideout: yours is kept.'),
     replace: 'Replace',
     cancel: 'Cancel',
     imported: 'Progress imported.',
@@ -188,19 +196,42 @@ export const en: Messages = {
     title: 'Required items',
     usage: 'Use',
     usages: { hand: 'Hand over', place: 'Place', find: 'Find', build: 'Build', use: 'Use' },
-    kind: { hand: 'to hand over', place: 'to place', find: 'to find', build: 'to build', use: 'to use' },
+    kind: { hand: 'to hand over', place: 'to place', find: 'to find', build: 'to build', use: 'to use', upgrade: 'to supply' },
     origin: 'Origin',
     sortBy: 'Sort by',
-    sortQuests: 'Number of quests',
+    sortQuests: 'Number of requests',
     sortQuantity: 'Quantity',
     sortName: 'Name',
-    scope: 'for quests not completed, optional objectives excluded.',
+    source: 'Needed for',
+    sources: { all: 'All', quests: 'Quests', hideout: 'Hideout' },
+    scopes: {
+      all: 'for quests not completed and hideout levels left to build.',
+      quests: 'for quests not completed, optional objectives excluded.',
+      hideout: 'for hideout levels left to build.',
+    },
+    scopeAvailable: 'Hideout: only levels that can be built now.',
     factionWarning: 'Totals add up BEAR and USEC quests. Pick your faction at the top of the page for accurate quantities.',
     allInRaid: 'found in raid',
     someInRaid: (v) => `${n(v)} of them found in raid`,
     precise: 'Specific items',
     choice: 'Any of several',
     none: 'No item matches these filters.',
+  },
+
+  hideout: {
+    title: 'My hideout',
+    built: (built, total) => `${n(built)} of ${n(total)} levels built`,
+    help: 'Set the level built for each station: its items leave the total. Click a station to see what the next level asks for.',
+    levelOf: (name) => `Level built for ${name}`,
+    ready: 'Can be built',
+    max: 'Maximum level',
+    maxHelp: 'Nothing left to build here.',
+    station: (name, level) => `${name}, level ${level}`,
+    markBuilt: (level) => `Level ${level} built`,
+    noItems: 'No item required.',
+    skill: (name, level) => `${name} level ${level} (skill, check in game)`,
+    inRaid: 'found in raid',
+    time: (seconds) => (seconds < 60 ? 'Built instantly' : `Construction: ${duration(seconds)}`),
   },
 
   mapsView: {

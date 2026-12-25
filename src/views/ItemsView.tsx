@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react'
+import { Hideout } from '../components/Hideout.tsx'
 import { ItemChoice } from '../components/ItemRef.tsx'
 import { QuestLink } from '../components/QuestBits.tsx'
+import { Segmented } from '../components/Segmented.tsx'
 import { ParamSelect, SearchBox } from '../components/Toolbar.tsx'
 import { normalize, statusOf } from '../domain/filter.ts'
-import { questNeeds, sumNeeds, type Need, type NeedKind } from '../domain/needs.ts'
+import { hideoutNeeds, nextLevel } from '../domain/hideout.ts'
+import { questNeeds, sumNeeds, type HideoutUse, type Need as AnyNeed, type NeedKind, type NeedUse } from '../domain/needs.ts'
 import { useI18n } from '../i18n/index.tsx'
-import { useMyQuests } from '../state/available.ts'
+import { useMyQuests, useSituation } from '../state/available.ts'
 import { useData } from '../state/data.tsx'
 import { useParam } from '../state/params.ts'
 import { useProgress } from '../state/progress.tsx'
@@ -14,7 +17,14 @@ const KINDS: NeedKind[] = ['hand', 'place', 'find', 'build', 'use']
 
 const USES_SHOWN = 5
 
-const questCount = (need: Need) => new Set(need.uses.map((u) => u.quest)).size
+type Need = AnyNeed<NeedUse | HideoutUse>
+
+const SOURCES = { all: '', quests: 'quetes', hideout: 'planque' } as const
+type Source = keyof typeof SOURCES
+
+/** Quests and hideout levels asking for the item. */
+const askers = (need: Need) =>
+  new Set(need.uses.map((u) => ('quest' in u ? u.quest : `${u.station.slug}:${u.level}`))).size
 
 function NeedRow({ need }: { need: Need }) {
   const { t } = useI18n()
@@ -31,8 +41,8 @@ function NeedRow({ need }: { need: Need }) {
       </div>
       <ul className="need-uses">
         {uses.map((u) => (
-          <li key={u.objective.id}>
-            <QuestLink quest={u.quest} />
+          <li key={'quest' in u ? u.objective.id : `${u.station.slug}:${u.level}:${u.foundInRaid}`}>
+            {'quest' in u ? <QuestLink quest={u.quest} /> : <span>{t.hideout.station(u.station.name, u.level)}</span>}
             <span className="muted">{t.number(u.count)} {t.itemsView.kind[u.kind]}</span>
           </li>
         ))}
@@ -49,32 +59,43 @@ function NeedRow({ need }: { need: Need }) {
 }
 
 export function ItemsView() {
-  const { items, traders } = useData()
-  const { progress, faction } = useProgress()
+  const { items, traders, hideout: stations } = useData()
+  const { progress, faction, hideout, availableOnly } = useProgress()
+  const now = useSituation()
   const mine = useMyQuests()
   const { lang, t } = useI18n()
-  const { get } = useParam()
+  const { get, set } = useParam()
   const search = get('q')
-  const kind = get('usage') as NeedKind | ''
-  const trader = get('marchand')
+  const asked = get('pour')
+  const source: Source = asked === SOURCES.quests ? 'quests' : asked === SOURCES.hideout ? 'hideout' : 'all'
+  // These two only make sense for quests.
+  const kind = source === 'hideout' ? '' : get('usage') as NeedKind | ''
+  const trader = source === 'hideout' ? '' : get('marchand')
   const fir = get('raid') === 'oui'
   const sort = get('tri')
 
   const needs = useMemo(() => {
     const words = normalize(search).split(/\s+/).filter(Boolean)
-    const uses = mine
+    const forQuests = source === 'hideout' ? [] : mine
       .filter((q) => statusOf(progress, q) !== 'done' && (!trader || q.trader === trader))
       .flatMap(questNeeds)
-      .filter((n) => (!kind || n.kind === kind) && (!fir || n.foundInRaid))
+      .filter((n) => !kind || n.kind === kind)
+    const forHideout = source === 'quests' || kind || trader ? [] : stations.flatMap((s) => {
+      const left = hideoutNeeds(s, hideout)
+      if (!availableOnly) return left
+      const next = nextLevel(s, stations, hideout, now)
+      return next?.ready ? left.filter((u) => u.level === next.level) : []
+    })
+    const uses = [...forQuests, ...forHideout].filter((n) => !fir || n.foundInRaid)
     const name = (n: Need) => items[n.items[0]!]!.name
     return sumNeeds(uses)
       .filter((n) => !words.length || n.items.some((id) => {
         const text = normalize(`${items[id]!.name} ${items[id]!.short}`)
         return words.every((w) => text.includes(w))
       }))
-      .sort((a, b) => (sort === 'nom' ? 0 : sort === 'quantite' ? b.total - a.total : questCount(b) - questCount(a))
+      .sort((a, b) => (sort === 'nom' ? 0 : sort === 'quantite' ? b.total - a.total : askers(b) - askers(a))
         || name(a).localeCompare(name(b), lang))
-  }, [mine, items, progress, search, kind, trader, fir, sort, lang])
+  }, [mine, items, progress, stations, hideout, availableOnly, now, source, search, kind, trader, fir, sort, lang])
 
   const single = needs.filter((n) => n.items.length === 1)
   const choice = needs.filter((n) => n.items.length > 1)
@@ -82,23 +103,33 @@ export function ItemsView() {
   return (
     <div className="content">
       <h1>{t.itemsView.title}</h1>
+      <Segmented
+        label={t.itemsView.source}
+        options={(Object.keys(SOURCES) as Source[]).map((s) => [s, t.itemsView.sources[s]] as const)}
+        value={source}
+        onChange={(s) => set({ pour: SOURCES[s] || null })}
+      />
+      {source !== 'quests' && <Hideout key={source} open={source === 'hideout'} />}
       <div className="toolbar">
         <SearchBox placeholder={t.filters.searchItem} />
+        {source !== 'hideout' && <>
         <ParamSelect label={t.itemsView.usage} param="usage" options={[
           ['', t.filters.allMasculine], ...KINDS.map((k): [string, string] => [k, t.itemsView.usages[k]]),
         ]} />
         <ParamSelect label={t.filters.trader} param="marchand" options={[
           ['', t.filters.allMasculine], ...traders.map((tr): [string, string] => [tr.slug, tr.name]),
         ]} />
+        </>}
         <ParamSelect label={t.itemsView.origin} param="raid" options={[['', t.filters.allFeminine], ['oui', t.condition.foundInRaid]]} />
         <ParamSelect label={t.itemsView.sortBy} param="tri" options={[
           ['', t.itemsView.sortQuests], ['quantite', t.itemsView.sortQuantity], ['nom', t.itemsView.sortName],
         ]} />
       </div>
       <p className="result-count" role="status">
-        {t.needs(needs.length)} {t.itemsView.scope}
+        {t.needs(needs.length)} {t.itemsView.scopes[source]}
+        {availableOnly && source !== 'quests' && ` ${t.itemsView.scopeAvailable}`}
       </p>
-      {faction === 'all' && (
+      {faction === 'all' && source !== 'hideout' && (
         <p className="warning">
           {t.itemsView.factionWarning}
         </p>

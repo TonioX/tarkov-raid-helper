@@ -1,8 +1,8 @@
 /* Map backgrounds: geometry from tarkov.dev, SVG files from tarkov-dev-svg-maps
    (CC BY-NC-SA 4.0, credited on the map and in public/maps/LICENSE.txt). */
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import type { MapGeometry } from '../src/domain/geometry.ts'
-import { MAP_VARIANTS } from './config.ts'
+import { GEOMETRY_FILE, MAP_VARIANTS } from './config.ts'
 
 const SOURCE = 'https://raw.githubusercontent.com/the-hideout/tarkov-dev/main/src/data/maps.json'
 
@@ -59,6 +59,9 @@ for (const group of groups) {
 for (const [variant, base] of Object.entries(MAP_VARIANTS)) {
   if (geometry[base]) geometry[variant] ??= geometry[base]
 }
+const known = Object.keys(await readFile(GEOMETRY_FILE, 'utf8').then(JSON.parse, () => ({})))
+const lost = known.filter((slug) => !geometry[slug])
+if (lost.length) throw new Error(`Cartes disparues de la source : ${lost.join(', ')}, rien n’a été écrit.`)
 
 const files = await Promise.all([...svgs].map(async ([name, url]) => {
   const text = await (await get(url)).text()
@@ -77,5 +80,5 @@ await writeFile('public/maps/LICENSE.txt',
 Licence : CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
 Fichiers non modifiés. Usage commercial interdit.
 `)
-await writeFile('src/data/map-geometry.json', `${JSON.stringify(geometry)}\n`)
+await writeFile(GEOMETRY_FILE, `${JSON.stringify(geometry)}\n`)
 console.log(`${Object.keys(geometry).length} cartes, ${files.length} fonds SVG`)

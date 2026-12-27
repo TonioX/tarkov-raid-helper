@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { arrange } from '../scripts/gear.ts'
 import { compare, countIn, mapsIn, outdatedTwins, questsFromWiki, withCorrections, NO_CORRECTIONS, type Index } from '../scripts/corrections.ts'
 import { withoutRetired } from '../scripts/retired.ts'
-import { hideVariants } from '../scripts/transform.ts'
+import { hideVariants, placeable } from '../scripts/transform.ts'
+import { pagesOf } from '../scripts/wiki.ts'
 import { hasQuest, isAvailable, isLocked, situation, type Profile } from '../src/domain/availability.ts'
 import { filterQuests, forFaction, type Progress } from '../src/domain/filter.ts'
 import { ancestors, buildGraph, descendants, findCycle, requiredCompletions } from '../src/domain/graph.ts'
@@ -127,6 +128,11 @@ describe('filter', () => {
 })
 
 describe('geometry', () => {
+  it('drops the spots of maps nobody has drawn yet', () => {
+    const [known, fresh] = [{ map: 'woods', x: 1, y: 0, z: 1 }, { map: 'new-map', x: 1, y: 0, z: 1 }]
+    expect(placeable([known, fresh], ['woods', 'new-map'], new Set(['woods']))).toEqual([known])
+    expect(placeable([fresh], ['new-map'], new Set(['woods']))).toBeUndefined()
+  })
   const map = {
     floors: [
       { name: { fr: 'étage', en: 'floor' }, source: 'a', extents: [{ height: [3, 6], bounds: [[[10, 10], [0, 0]]] }] },
@@ -361,6 +367,22 @@ describe('retired quests', () => {
     const arsenal: Arsenal = JSON.parse(readFileSync('public/data/arsenal.json', 'utf8'))
     const offers = [...gear.items, ...arsenal.weapons, ...arsenal.parts, ...arsenal.ammo].flatMap((i) => i.offers ?? [])
     expect(offers.filter((o) => o.quest && !slugs.has(o.quest))).toEqual([])
+  })
+})
+
+describe('wiki answers', () => {
+  it('follows renamed pages and leaves missing ones empty', () => {
+    const query = {
+      redirects: [{ from: 'Old', to: 'New' }],
+      pages: [{ title: 'New', revisions: [{ slots: { main: { content: 'text' } } }] }, { title: 'Gone', missing: true }],
+    }
+    expect(pagesOf(query, ['Old', 'Gone'])).toEqual([['Old', { title: 'New', text: 'text' }], ['Gone', { title: 'Gone', text: '' }]])
+  })
+  it('accepts a batch made of links to other languages only', () =>
+    expect(pagesOf({ interwiki: [{ title: 'zh:任務', iw: 'zh' }] }, ['zh:任務'])).toEqual([['zh:任務', { title: 'zh:任務', text: '' }]]))
+  it('refuses a broken answer', () => {
+    expect(() => pagesOf(undefined, ['Debut'])).toThrow()
+    expect(() => pagesOf({}, ['Debut'])).toThrow()
   })
 })
 

@@ -9,6 +9,19 @@ export async function getJson(url: string): Promise<any> {
 
 export interface Page { /** Title after redirects. */ title: string; text: string }
 
+/** Pages of one answer by requested title. A missing page has an empty text. */
+export function pagesOf(query: any, asked: string[]): Array<[string, Page]> {
+  // Titles of another language's wiki ("zh:任務") are answered apart, without any page.
+  if (!query?.pages && !query?.interwiki) throw new Error('Réponse du wiki sans pages.')
+  const moved = new Map<string, string>([...(query.normalized ?? []), ...(query.redirects ?? [])].map((m: any) => [m.from, m.to]))
+  const content = new Map<string, string>((query.pages ?? []).map((p: any) => [p.title, p.revisions?.[0].slots.main.content ?? '']))
+  return asked.map((from) => {
+    let title = from
+    for (let hops = 0; hops < 5 && moved.has(title); hops++) title = moved.get(title)!
+    return [from, { title, text: content.get(title) ?? '' }]
+  })
+}
+
 /** Pages by requested title. A missing page has an empty text. */
 export async function wikiPages(titles: string[]): Promise<Map<string, Page>> {
   const unique = [...new Set(titles)]
@@ -17,13 +30,7 @@ export async function wikiPages(titles: string[]): Promise<Map<string, Page>> {
   await Promise.all(batches.map(async (batch) => {
     const { query } = await getJson(`${WIKI}?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1`
       + `&format=json&formatversion=2&titles=${encodeURIComponent(batch.join('|'))}`)
-    const moved = new Map<string, string>([...(query.normalized ?? []), ...(query.redirects ?? [])].map((m: any) => [m.from, m.to]))
-    const content = new Map<string, string>(query.pages.map((p: any) => [p.title, p.revisions?.[0].slots.main.content ?? '']))
-    for (const asked of batch) {
-      let title = asked
-      for (let hops = 0; hops < 5 && moved.has(title); hops++) title = moved.get(title)!
-      pages.set(asked, { title, text: content.get(title) ?? '' })
-    }
+    for (const [asked, page] of pagesOf(query, batch)) pages.set(asked, page)
   }))
   return pages
 }

@@ -258,7 +258,7 @@ export const en: Messages = {
     gear: 'Items to place or use',
     optional: '(optional)',
     none: 'No quest on this map with these filters.',
-    noBackground: (name) => `No map background available for ${name}.`,
+    noBackground: (name) => `The drawing of ${name} is not published yet. It will show up here once it is out.`,
     region: (name) => `Map: ${name}`,
     floors: 'Floor',
     failed: 'Map background not loaded. Positions are still accurate.',

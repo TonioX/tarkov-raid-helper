@@ -17,12 +17,20 @@ export interface Source {
     /** Quest id -> loyalty level given by the wiki only. */
     quests: Record<string, number>
   }
+  /** Slugs of the maps we have a drawing of. */
+  drawn: Set<string>
   tr: { tasks: Strings; tasksAlt: Strings; traders: Strings; maps: Strings; items: Strings; hideout: Strings }
 }
 
 export function hideVariants(slugs: string[]): string[] {
   const unique = [...new Set(slugs)]
   return unique.filter((slug) => !unique.includes(MAP_VARIANTS[slug] ?? ''))
+}
+
+/** A new map reaches the quests before anyone has drawn it: its spots wait for the drawing. */
+export function placeable(spots: Spot[], maps: string[], drawn: Set<string>): Spot[] | undefined {
+  const kept = spots.filter((s) => maps.includes(s.map) && drawn.has(s.map))
+  return kept.length ? kept : undefined
 }
 
 export function transform(src: Source, meta: Dataset['meta']): Dataset {
@@ -96,8 +104,7 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
         }
       }
     }
-    const kept = spots.filter((s) => maps.includes(s.map))
-    return kept.length ? kept : undefined
+    return placeable(spots, maps, src.drawn)
   }
 
   const toObjective = (o: Raw): Objective => {
@@ -292,6 +299,7 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
       slug: m.normalizedName as string,
       name: tr.maps[m.name] ?? m.name,
       duration: m.raidDuration as number,
+      ...(!src.drawn.has(m.normalizedName) && { undrawn: true as const }),
       bosses: bossesOf(m),
       accessKeys: (m.accessKeys ?? []).map(useItem),
     }))

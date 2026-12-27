@@ -24,7 +24,7 @@ npm run dev
 | `npm test` | tests des calculs et du fichier de données |
 | `npm run build` | vérification des types et site statique dans `dist/` |
 
-Chaque nuit, GitHub récupère les données, lance les tests et publie seulement si les quêtes ont changé (`.github/workflows/update-data.yml`). Fais donc `git pull` avant de travailler. Seuls les fonds de carte restent à mettre à jour à la main.
+Chaque nuit, GitHub récupère les données, lance les tests et publie seulement si les quêtes ont changé (`.github/workflows/update-data.yml`). Fais donc `git pull` avant de travailler. Les fonds de carte suivent aussi : une nouvelle carte apparaît d'abord sans plan, puis avec dès que tarkov.dev le publie.
 
 En cas de données incohérentes, la commande échoue et garde les anciens fichiers.
 

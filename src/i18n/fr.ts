@@ -266,7 +266,7 @@ export const fr = {
     gear: 'Objets à déposer ou utiliser',
     optional: '(facultatif)',
     none: 'Aucune quête sur cette carte avec ces filtres.',
-    noBackground: (name: string) => `Pas de fond de carte disponible pour ${name}.`,
+    noBackground: (name: string) => `Le plan de ${name} n’est pas encore publié. Il s’ajoutera ici dès sa sortie.`,
     region: (name: string) => `Carte : ${name}`,
     floors: 'Étage',
     failed: 'Fond de carte non chargé. Les positions restent justes.',

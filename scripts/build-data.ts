@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { findCycle } from '../src/domain/graph.ts'
-import { API, ARSENAL_OUTPUT, arsenalNamesFor, CORRECTIONS_FILE, GAME_MODE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_STATIONS, MIN_WEAPONS, outputFor } from './config.ts'
+import { API, ARSENAL_OUTPUT, arsenalNamesFor, CORRECTIONS_FILE, GAME_MODE, GEOMETRY_FILE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_STATIONS, MIN_WEAPONS, outputFor } from './config.ts'
 import { arsenalData } from './arsenal.ts'
 import { withCorrections } from './corrections.ts'
 import { gearData } from './gear.ts'
@@ -39,13 +39,14 @@ const corrections = JSON.parse(await readFile(CORRECTIONS_FILE, 'utf8'))
 const { tasks, items } = withoutRetired(
   withCorrections(allTasks, allItems, corrections), allItems, [...loyalty.retired, ...corrections.retired])
 const layouts = JSON.parse(await readFile(LAYOUTS_FILE, 'utf8'))
+const drawn = new Set(Object.keys(JSON.parse(await readFile(GEOMETRY_FILE, 'utf8'))))
 const generatedAt = new Date().toISOString()
 
 const datasets = LANGS.map(({ lang, alt }) => {
   const [trTasks, trTraders, trMaps, trItems, trHideout] = byLang.get(lang)!
   return transform(
     {
-      tasks, traders, maps, items, hideout, loyalty,
+      tasks, traders, maps, items, hideout, loyalty, drawn,
       tr: { tasks: trTasks, tasksAlt: byLang.get(alt)![0], traders: trTraders, maps: trMaps, items: trItems, hideout: trHideout },
     },
     { gameMode: GAME_MODE, lang, sourceUpdatedAt, generatedAt },
@@ -102,6 +103,9 @@ for (const { lang, gear } of stocks) {
 
 await save(ARSENAL_OUTPUT, arsenal, `${arsenal.weapons.length} armes, ${arsenal.parts.length} pièces, ${arsenal.ammo.length} munitions`)
 for (const lang of codes) await save(arsenalNamesFor(lang), names(byLang.get(lang)![3]), 'noms des armes et pièces')
+
+const undrawn = datasets[0]!.maps.filter((m) => m.undrawn).map((m) => m.name)
+if (undrawn.length) console.warn(`Pas encore de fond de carte : ${undrawn.join(', ')}.`)
 
 const unexplained = datasets[0]!.quests.filter((q) => q.hiddenCondition).length
 if (unexplained) console.warn(`${unexplained} quêtes ont une condition inexpliquée : lance "npm run loyalty", puis "npm run data".`)

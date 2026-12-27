@@ -108,7 +108,7 @@ export function MapsView() {
           </Suspense>
           <p className="hint">
             {spots.length > 0 && `${t.mapsView.legend} `}
-            {unplaced > 0 && t.mapsView.unplaced(unplaced)}
+            {unplaced > 0 && !('undrawn' in map) && t.mapsView.unplaced(unplaced)}
           </p>
         </>}
 

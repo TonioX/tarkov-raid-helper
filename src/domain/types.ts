@@ -9,6 +9,8 @@ export interface GameMap {
   name: string
   /** Minutes. */
   duration: number
+  /** New map: nobody has published its drawing yet. */
+  undrawn?: true
   /** Bosses and guards worth knowing about, most likely first. */
   bosses: Array<{ name: string; chance: number; image: string }>
   /** Items needed to enter. */

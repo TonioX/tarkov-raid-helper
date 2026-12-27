@@ -16,6 +16,9 @@ export const CORRECTIONS_FILE = 'scripts/corrections.json'
 export const TRACKER_URLS = ['tarkovtracker-org/tarkov-data-overlay', 'miwidot/stammtisch-tracker-overlay']
   .map((repo) => `https://raw.githubusercontent.com/${repo}/main/dist/overlay.json`)
 
+/** Drawings of the maps and where they lie, written by build-maps.ts. */
+export const GEOMETRY_FILE = 'src/data/map-geometry.json'
+
 /** Position of the compartments of rigs and backpacks, written by build-layouts.ts. */
 export const LAYOUTS_FILE = 'scripts/grid-layouts.json'
 

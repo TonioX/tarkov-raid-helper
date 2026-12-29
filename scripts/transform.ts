@@ -1,3 +1,5 @@
+import { exitsOf, type ExitContext, type WikiExits } from './exits.ts'
+import type { Bounds } from '../src/domain/geometry.ts'
 import type { Dataset, Item, Objective, PrereqStatus, Quest, Spot, Station } from '../src/domain/types.ts'
 import { MAP_VARIANTS, ORDINARY_MOBS, MAX_LISTED_ITEMS, TRADER_ORDER } from './config.ts'
 
@@ -17,9 +19,10 @@ export interface Source {
     /** Quest id -> loyalty level given by the wiki only. */
     quests: Record<string, number>
   }
-  /** Slugs of the maps we have a drawing of. */
-  drawn: Set<string>
-  tr: { tasks: Strings; tasksAlt: Strings; traders: Strings; maps: Strings; items: Strings; hideout: Strings }
+  /** Drawn maps, by slug. */
+  geometry: Record<string, { bounds: Bounds }>
+  exits: WikiExits
+  tr: { tasks: Strings; tasksAlt: Strings; traders: Strings; maps: Strings; items: Strings; hideout: Strings; mapsEn: Strings; itemsEn: Strings }
 }
 
 export function hideVariants(slugs: string[]): string[] {
@@ -35,6 +38,7 @@ export function placeable(spots: Spot[], maps: string[], drawn: Set<string>): Sp
 
 export function transform(src: Source, meta: Dataset['meta']): Dataset {
   const { tr } = src
+  const drawn = new Set(Object.keys(src.geometry))
   const rawTasks: Raw[] = Object.values(src.tasks.tasks)
   const items: Record<string, Item> = {}
 
@@ -104,7 +108,7 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
         }
       }
     }
-    return placeable(spots, maps, src.drawn)
+    return placeable(spots, maps, drawn)
   }
 
   const toObjective = (o: Raw): Objective => {
@@ -292,6 +296,23 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
     return [...bosses.values()].sort((a, b) => b.chance - a.chance)
   }
 
+  const itemIds = new Map(Object.values<Raw>(src.items.items).map((i) => [tr.itemsEn[i.name], i.id as string]))
+  const optionalItem = (id: string | undefined) => (id && (src.items.items[id] || src.tasks.questItems[id]) ? useItem(id) : undefined)
+  const exitContext: ExitContext = {
+    maps: new Map(Object.values<Raw>(src.maps.maps).map((m) => [m.normalizedName, m])),
+    bounds: Object.fromEntries(Object.entries(src.geometry).map(([slug, g]) => [slug, g.bounds])),
+    wiki: src.exits,
+    name: (key) => tr.maps[key] ?? key,
+    english: (key) => tr.mapsEn[key] ?? key,
+    mapName: (id) => {
+      const target = src.maps.maps[id]
+      return target && (tr.maps[target.name] ?? target.name)
+    },
+    toSpot,
+    item: optionalItem,
+    itemByName: (english) => optionalItem(itemIds.get(english)),
+  }
+
   const usedMaps = new Set(quests.flatMap((q) => [...q.maps, ...q.objectives.flatMap((o) => o.maps)]))
   const maps = Object.values<Raw>(src.maps.maps)
     .filter((m) => usedMaps.has(m.normalizedName))
@@ -299,9 +320,10 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
       slug: m.normalizedName as string,
       name: tr.maps[m.name] ?? m.name,
       duration: m.raidDuration as number,
-      ...(!src.drawn.has(m.normalizedName) && { undrawn: true as const }),
+      ...(!drawn.has(m.normalizedName) && { undrawn: true as const }),
       bosses: bossesOf(m),
       accessKeys: (m.accessKeys ?? []).map(useItem),
+      exits: exitsOf(m, exitContext),
     }))
     .sort((a, b) => a.name.localeCompare(b.name, meta.lang))
 

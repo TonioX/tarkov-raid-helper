@@ -44,7 +44,7 @@ La génération échoue, sans toucher aux fichiers existants, si : une requête 
 
 ### Mise à jour automatique
 
-Chaque nuit à 03:17 UTC : niveaux et quêtes retirées d'après le wiki, corrections, fonds de carte, données, tests, puis commit et publication si les quêtes ont changé. Si le wiki est indisponible, les niveaux et corrections déjà connus sont gardés. Si l'API ou un test échoue, rien n'est publié et GitHub prévient par e-mail. La date affichée sur le site est celle du dernier changement.
+Chaque nuit à 03:17 UTC : niveaux et quêtes retirées d'après le wiki, corrections, extractions, fonds de carte, données, tests, puis commit et publication si les quêtes ont changé. Si le wiki est indisponible, les niveaux et corrections déjà connus sont gardés. Si l'API ou un test échoue, rien n'est publié et GitHub prévient par e-mail. La date affichée sur le site est celle du dernier changement.
 
 ## 3. Vues
 
@@ -109,6 +109,8 @@ Une quête est disponible si le marchand est débloqué, si le niveau du joueur,
 - Quête ouverte : ses points prennent le numéro de l'objectif, les autres s'estompent.
 - `?objectif=<id>` cadre la carte sur un objectif. Le lien « Voir sur la carte » existe dans la fiche et dans la liste.
 - Fonds : SVG de The Hideout, copiés dans `public/maps` (CC BY-NC-SA 4.0, crédit affiché, pas d'usage commercial). Le labo, Le labyrinthe et Brise-glace n'ont pas de SVG positionné : tuiles servies par tarkov.dev.
+- Emplacements des objets de quête : ceux déjà vus sont gardés dans `scripts/places.json`, car la source en perd parfois (303 le 27/12/2026, 98 le 29). Un nouvel emplacement s'ajoute. S'ils sont tous à plus de 100 m des anciens, l'objet a été déplacé : les anciens sont remplacés.
+- Extractions et transits : position, zone, coût et nom viennent de tarkov.dev; camp, conditions et clés du wiki (`npm run exits`, dans `scripts/exits.json`). Une sortie absente du wiki reste affichée, en pointillés et signalée. Une sortie d'une autre carte, hors limites, est retirée. Les boutons PMC, Scavs et Transits sont mémorisés dans le navigateur; scavs masqués au départ. Un nom n'est écrit que s'il n'en couvre pas un autre.
 - Nouvelle carte : ses quêtes arrivent avant son plan. En attendant, la page l'annonce et ses points sont ignorés. Le plan est cherché chaque nuit, les points reviennent avec lui.
 - `npm run maps` refuse tout SVG contenant autre chose que du dessin (script, image, lien externe).
 

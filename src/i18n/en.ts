@@ -269,6 +269,27 @@ export const en: Messages = {
     detail: (type, text) => `${type}: ${text}`,
   },
 
+  exits: {
+    title: 'Exits',
+    groups: { pmc: 'PMC', scav: 'Scavs', transit: 'Transits' },
+    sides: { pmc: 'PMC extract', scav: 'Scav extract', shared: 'PMC and scav extract', transit: 'Transit to another map' },
+    to: (map) => `To ${map}`,
+    cost: (item, amount, vehicle) => `To pay: ${amount > 1 ? `${n(amount)} × ` : ''}${item}${vehicle ? ', depending on your reputation' : ''}`,
+    key: (names) => `Key: ${names}`,
+    needs: {
+      flare: 'Shoot a green flare inside the signal area',
+      signal: 'Open when green flares burn next to it',
+      coop: 'A PMC and a scav must leave together',
+      vehicle: 'Leaves once, 4 players at most',
+      climb: 'Red Rebel ice pick and paracord, no body armor',
+      noBackpack: 'No backpack',
+      switch: 'Power, lever or button to activate first',
+      late: 'Opens later in the raid',
+    },
+    uncertain: 'Closed in some raids',
+    unlisted: 'Not on the wiki: maybe removed from the game or too recent',
+  },
+
   raid: {
     title: 'Plan a raid',
     heading: (map) => `Raid: ${map}`,

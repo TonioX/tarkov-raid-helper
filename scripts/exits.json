@@ -1,0 +1,1159 @@
+{
+ "customs": {
+  "administrationgate": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "boilerroombasementcoop": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [
+    "coop"
+   ],
+   "keys": []
+  },
+  "crossroads": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "dormsvex": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "vehicle"
+   ],
+   "keys": []
+  },
+  "gatenearmedblock": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "oldgasstation": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "signal"
+   ],
+   "keys": []
+  },
+  "railroadpassageflare": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "flare"
+   ],
+   "keys": []
+  },
+  "railroadtoport": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "railroadtoreserve": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "railroadtotarkov": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "reservecheckpoint": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "smugglersboat": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "smugglersbunkerzb1012": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "trailerpark": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "uncheckpoint": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "zb1011": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "zb1013": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "switch"
+   ],
+   "keys": [
+    "ZB-1013 key"
+   ]
+  }
+ },
+ "end-of-the-line": {
+  "floodedbasement": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "noBackpack",
+    "switch"
+   ],
+   "keys": []
+  },
+  "povodyrspath": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  }
+ },
+ "factory": {
+  "camerabunkerdoor": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "cellars": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": [
+    "Factory emergency exit key"
+   ]
+  },
+  "courtyardgate": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "gate0": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "gate3": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "medtentgate": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": [
+    "Factory emergency exit key"
+   ]
+  },
+  "officewindow": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "smugglerspassage": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  }
+ },
+ "ground-zero": {
+  "emercomcheckpoint": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "miraaveflare": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "flare"
+   ],
+   "keys": []
+  },
+  "nakatanibasementstairs": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "policecordonvex": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "vehicle"
+   ],
+   "keys": []
+  },
+  "scavcheckpointcoop": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [
+    "coop"
+   ],
+   "keys": []
+  },
+  "tartowerssalesoffice": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  }
+ },
+ "icebreaker": {
+  "helicopter": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "flare"
+   ],
+   "keys": []
+  }
+ },
+ "interchange": {
+  "uncheckpoint": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "pathtoriverflare": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "flare"
+   ],
+   "keys": []
+  },
+  "powerstationvex": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "vehicle"
+   ],
+   "keys": []
+  },
+  "railwayexfil": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "saferoomexfil": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "switch"
+   ],
+   "keys": [
+    "Object 11SR keycard"
+   ]
+  },
+  "scavcampcoop": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [
+    "coop"
+   ],
+   "keys": []
+  }
+ },
+ "lighthouse": {
+  "armoredtrain": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "hideoutunderthelandingstage": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "industrialzonegates": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "mountainpass": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "climb"
+   ],
+   "keys": []
+  },
+  "uncheckpointnorth": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "passagebythelake": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "pathtoshoreline": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "roadtoreservevex": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "vehicle"
+   ],
+   "keys": []
+  },
+  "scavhideoutatthegrotto": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "sidetunnelcoop": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [
+    "coop"
+   ],
+   "keys": []
+  },
+  "southernroad": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "southernroadlandslide": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  }
+ },
+ "reserve": {
+  "armoredtrain": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [
+    "pmc",
+    "scav"
+   ],
+   "needs": [],
+   "keys": []
+  },
+  "bunkerhermeticdoor": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [
+    "switch"
+   ],
+   "keys": []
+  },
+  "checkpointfence": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "cliffdescent": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "climb"
+   ],
+   "keys": []
+  },
+  "d2": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "switch"
+   ],
+   "keys": []
+  },
+  "depothermeticdoor": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "exittowoods": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "heatingpipe": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "holeinthewallbythemountains": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "scavlandscoop": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [
+    "coop"
+   ],
+   "keys": []
+  },
+  "sewermanhole": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [
+    "noBackpack"
+   ],
+   "keys": []
+  }
+ },
+ "shoreline": {
+  "adminbasement": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "climberstrail": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "climb"
+   ],
+   "keys": []
+  },
+  "eastwinggymentrance": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "lighthouse": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "mountainbunker": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "pathtolighthouse": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "pierboat": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "signal"
+   ],
+   "keys": []
+  },
+  "railwaybridge": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "roadtocustoms": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "roadtonorthvex": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "vehicle"
+   ],
+   "keys": []
+  },
+  "ruinedroad": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "smugglerspathcoop": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [
+    "coop"
+   ],
+   "keys": []
+  },
+  "tunnel": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "uncheckpoint": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  }
+ },
+ "streets-of-tarkov": {
+  "cardinalparking": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "collapsedcrane": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "courtyard": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "signal"
+   ],
+   "keys": []
+  },
+  "crashsite": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "damagedhouse": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "entrancetocatacombs": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "unexpocheckpoint": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "klimovshoppingmallexfil": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "klimovstreetflare": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "flare"
+   ],
+   "keys": []
+  },
+  "nearkamchatskayaarch": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "pinewoodbasementcoop": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [
+    "coop"
+   ],
+   "keys": []
+  },
+  "primorskyavetaxivex": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "vehicle"
+   ],
+   "keys": []
+  },
+  "sewermanhole": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "sewerriver": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "smugglersbasement": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "stylobatebuildingelevator": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "ventilationshaft": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  }
+ },
+ "the-lab": {
+  "cargoelevator": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "switch"
+   ],
+   "keys": []
+  },
+  "hangargate": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "switch"
+   ],
+   "keys": []
+  },
+  "mainelevator": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "switch"
+   ],
+   "keys": []
+  },
+  "medicalblockelevator": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "switch"
+   ],
+   "keys": []
+  },
+  "parkinggate": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "switch"
+   ],
+   "keys": []
+  },
+  "sewageconduit": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "switch"
+   ],
+   "keys": []
+  },
+  "ventilationshaft": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "noBackpack"
+   ],
+   "keys": []
+  }
+ },
+ "the-labyrinth": {
+  "ariadnespath": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": [
+    "Ariadne symbol key"
+   ]
+  },
+  "thewayup": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "late"
+   ],
+   "keys": []
+  }
+ },
+ "woods": {
+  "boat": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "bridgevex": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "vehicle"
+   ],
+   "keys": []
+  },
+  "deadmansplace": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "easternrocks": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "friendshipbridgecoop": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [
+    "coop"
+   ],
+   "keys": []
+  },
+  "mountainstash": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "oldrailwaydepot": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "outskirts": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "powerlinepassageflare": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [
+    "flare"
+   ],
+   "keys": []
+  },
+  "railwaybridgetotarkov": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "ruafgate": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "signal"
+   ],
+   "keys": []
+  },
+  "ruafroadblock": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "scavbunker": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "scavhouse": {
+   "sides": [
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "unroadblocknorth": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "unroadblocksouth": {
+   "sides": [
+    "pmc",
+    "scav"
+   ],
+   "uncertain": [],
+   "needs": [],
+   "keys": []
+  },
+  "zb014": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "signal"
+   ],
+   "keys": [
+    "ZB-014 key"
+   ]
+  },
+  "zb016": {
+   "sides": [
+    "pmc"
+   ],
+   "uncertain": [
+    "pmc"
+   ],
+   "needs": [
+    "signal"
+   ],
+   "keys": []
+  }
+ }
+}

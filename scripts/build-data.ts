@@ -1,10 +1,11 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { findCycle } from '../src/domain/graph.ts'
-import { API, ARSENAL_OUTPUT, arsenalNamesFor, CORRECTIONS_FILE, GAME_MODE, GEOMETRY_FILE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_STATIONS, MIN_WEAPONS, outputFor } from './config.ts'
+import { API, ARSENAL_OUTPUT, arsenalNamesFor, CORRECTIONS_FILE, EXITS_FILE, GAME_MODE, GEOMETRY_FILE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_STATIONS, MIN_WEAPONS, outputFor, PLACES_FILE } from './config.ts'
 import { arsenalData } from './arsenal.ts'
 import { withCorrections } from './corrections.ts'
 import { gearData } from './gear.ts'
+import { countPlaces, rememberPlaces, withPlaces } from './places.ts'
 import { withoutRetired } from './retired.ts'
 import { transform } from './transform.ts'
 
@@ -36,18 +37,22 @@ const [allTasks, traders, maps, allItems, hideout] = raw
 const byLang = new Map(strings)
 const loyalty = JSON.parse(await readFile(LOYALTY_FILE, 'utf8'))
 const corrections = JSON.parse(await readFile(CORRECTIONS_FILE, 'utf8'))
+const knownPlaces = await readFile(PLACES_FILE, 'utf8')
+const places = rememberPlaces(JSON.parse(knownPlaces), allTasks.tasks)
 const { tasks, items } = withoutRetired(
-  withCorrections(allTasks, allItems, corrections), allItems, [...loyalty.retired, ...corrections.retired])
+  withCorrections({ ...allTasks, tasks: withPlaces(allTasks.tasks, places) }, allItems, corrections), allItems, [...loyalty.retired, ...corrections.retired])
 const layouts = JSON.parse(await readFile(LAYOUTS_FILE, 'utf8'))
-const drawn = new Set(Object.keys(JSON.parse(await readFile(GEOMETRY_FILE, 'utf8'))))
+const geometry = JSON.parse(await readFile(GEOMETRY_FILE, 'utf8'))
+const exits = JSON.parse(await readFile(EXITS_FILE, 'utf8'))
+const [, , mapsEn, itemsEn] = byLang.get('en')!
 const generatedAt = new Date().toISOString()
 
 const datasets = LANGS.map(({ lang, alt }) => {
   const [trTasks, trTraders, trMaps, trItems, trHideout] = byLang.get(lang)!
   return transform(
     {
-      tasks, traders, maps, items, hideout, loyalty, drawn,
-      tr: { tasks: trTasks, tasksAlt: byLang.get(alt)![0], traders: trTraders, maps: trMaps, items: trItems, hideout: trHideout },
+      tasks, traders, maps, items, hideout, loyalty, geometry, exits,
+      tr: { tasks: trTasks, tasksAlt: byLang.get(alt)![0], traders: trTraders, maps: trMaps, items: trItems, hideout: trHideout, mapsEn, itemsEn },
     },
     { gameMode: GAME_MODE, lang, sourceUpdatedAt, generatedAt },
   )
@@ -106,6 +111,11 @@ for (const lang of codes) await save(arsenalNamesFor(lang), names(byLang.get(lan
 
 const undrawn = datasets[0]!.maps.filter((m) => m.undrawn).map((m) => m.name)
 if (undrawn.length) console.warn(`Pas encore de fond de carte : ${undrawn.join(', ')}.`)
+
+const allPlaces = `${JSON.stringify(places)}\n`
+if (knownPlaces.trim() !== allPlaces.trim()) await writeFile(PLACES_FILE, allPlaces)
+const given = countPlaces(rememberPlaces({}, allTasks.tasks))
+console.log(`Emplacements d’objets de quête : ${countPlaces(places)} connus, ${given} donnés par la source aujourd’hui`)
 
 const unexplained = datasets[0]!.quests.filter((q) => q.hiddenCondition).length
 if (unexplained) console.warn(`${unexplained} quêtes ont une condition inexpliquée : lance "npm run loyalty", puis "npm run data".`)

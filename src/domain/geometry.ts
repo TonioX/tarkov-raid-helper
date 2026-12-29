@@ -33,6 +33,11 @@ export const contains = ([a, b]: Bounds, x: number, z: number): boolean =>
   x >= Math.min(a[0], b[0]) && x <= Math.max(a[0], b[0])
   && z >= Math.min(a[1], b[1]) && z <= Math.max(a[1], b[1])
 
+/** Same, allowing for a few meters past the edge. */
+export const within = ([a, b]: Bounds, x: number, z: number, margin: number): boolean =>
+  x >= Math.min(a[0], b[0]) - margin && x <= Math.max(a[0], b[0]) + margin
+  && z >= Math.min(a[1], b[1]) - margin && z <= Math.max(a[1], b[1]) + margin
+
 /** Index in `floors`, or -1 for the base level. */
 export const floorOf = (map: MapGeometry, spot: Spot): number =>
   map.floors.findIndex((floor) => floor.extents.some((e) =>

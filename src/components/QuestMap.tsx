@@ -5,12 +5,17 @@ import geometries from '../data/map-geometry.json'
 import { floorOf, rotate, type Bounds, type MapGeometry } from '../domain/geometry.ts'
 import { objectiveLabel } from '../domain/labels.ts'
 import type { PlacedSpot } from '../domain/spots.ts'
+import type { Exit } from '../domain/types.ts'
 import { useI18n, type Messages } from '../i18n/index.tsx'
+import { useData } from '../state/data.tsx'
+import { EXIT_GROUPS, isShown, useExitGroups } from '../state/exits.ts'
+import { drawExits } from './exit-layer.ts'
 
 interface Props {
   map: string
   name: string
   spots: PlacedSpot[]
+  exits: Exit[]
   /** Quest shown in full while the others fade. */
   quest: string
   objective: string
@@ -59,9 +64,11 @@ function label(t: Messages, { quest, objective }: PlacedSpot): HTMLElement {
   return box
 }
 
-export default function QuestMap({ map: slug, name, spots, quest, objective, focusKey, onOpen }: Props) {
+export default function QuestMap({ map: slug, name, spots, exits, quest, objective, focusKey, onOpen }: Props) {
   const geometry = (geometries as unknown as Record<string, MapGeometry | undefined>)[slug]
   const { lang, t } = useI18n()
+  const { items } = useData()
+  const { groups, toggle } = useExitGroups()
   const box = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<L.Map | null>(null)
   const [svg, setSvg] = useState<SVGSVGElement | null>(null)
@@ -143,6 +150,11 @@ export default function QuestMap({ map: slug, name, spots, quest, objective, foc
     return () => { for (const layer of layers) layer.remove() }
   }, [geometry, map, svg, floor])
 
+  const ways = useMemo(
+    () => (geometry ? exits.filter((e) => isShown(e, groups)).map((e) => ({ ...e, floor: floorOf(geometry, e.spot) })) : []),
+    [geometry, exits, groups],
+  )
+
   // Zones and markers.
   useEffect(() => {
     if (!map) return
@@ -191,6 +203,12 @@ export default function QuestMap({ map: slug, name, spots, quest, objective, foc
     return () => { layer.remove() }
   }, [map, placed, quest, objective, floor, t])
 
+  // After the quest markers, whose places the names of the exits avoid.
+  useEffect(
+    () => (map ? drawExits(map, ways, floor, t, items) : undefined),
+    [map, ways, floor, t, items, placed, quest],
+  )
+
   // Bring the requested quest or objective into view, once per request.
   const target = `${quest}/${objective}`
   const last = useRef({ map: null as L.Map | null, target: '/', focusKey: '' })
@@ -233,6 +251,16 @@ export default function QuestMap({ map: slug, name, spots, quest, objective, foc
             <button key={f.index} aria-pressed={floor === f.index} onClick={() => setFloor(f.index)}>
               <span>{f.name}</span>
               <span className="rail-count">{placed.filter((s) => s.floor === f.index).length || ''}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {exits.length > 0 && (
+        <div className="map-exits" role="group" aria-label={t.exits.title}>
+          <span>{t.exits.title}</span>
+          {EXIT_GROUPS.filter((g) => exits.some((e) => isShown(e, [g]))).map((g) => (
+            <button key={g} className={`exit-${g}`} aria-pressed={groups.includes(g)} onClick={() => toggle(g)}>
+              {t.exits.groups[g]}
             </button>
           ))}
         </div>

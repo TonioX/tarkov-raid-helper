@@ -277,6 +277,28 @@ export const fr = {
     detail: (type: string, text: string) => `${type} : ${text}`,
   },
 
+  exits: {
+    title: 'Sorties',
+    groups: { pmc: 'PMC', scav: 'Scavs', transit: 'Transits' },
+    sides: { pmc: 'Extraction PMC', scav: 'Extraction scav', shared: 'Extraction PMC et scav', transit: 'Transit vers une autre carte' },
+    to: (map: string) => `Vers ${map}`,
+    cost: (item: string, amount: number, vehicle: boolean) =>
+      `À payer : ${amount > 1 ? `${n(amount)} × ` : ''}${item}${vehicle ? ', selon ta réputation' : ''}`,
+    key: (names: string) => `Clé : ${names}`,
+    needs: {
+      flare: 'Fusée verte à tirer dans la zone de signal',
+      signal: 'Ouverte si des fusées vertes brûlent à côté',
+      coop: 'Un PMC et un scav doivent sortir ensemble',
+      vehicle: 'Un seul départ, 4 joueurs maximum',
+      climb: 'Piolet Red Rebel et paracorde, sans gilet pare-balles',
+      noBackpack: 'Sans sac à dos',
+      switch: 'Courant, levier ou bouton à activer avant',
+      late: 'Ouvre plus tard dans le raid',
+    },
+    uncertain: 'Fermée certains raids',
+    unlisted: 'Absente du wiki : peut-être retirée du jeu ou trop récente',
+  },
+
   raid: {
     title: 'Préparer un raid',
     heading: (map: string) => `Raid : ${map}`,

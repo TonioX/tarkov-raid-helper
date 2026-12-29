@@ -7,6 +7,7 @@
     "dev": "vite",
     "corrections": "node scripts/build-corrections.ts",
     "data": "node scripts/build-data.ts",
+    "exits": "node scripts/build-exits.ts",
     "layouts": "node scripts/build-layouts.ts",
     "loyalty": "node scripts/build-loyalty.ts",
     "maps": "node scripts/build-maps.ts",

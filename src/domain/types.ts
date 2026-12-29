@@ -15,6 +15,27 @@ export interface GameMap {
   bosses: Array<{ name: string; chance: number; image: string }>
   /** Items needed to enter. */
   accessKeys: string[]
+  /** Empty until the map is drawn. */
+  exits: Exit[]
+}
+
+/** Conditions of an extract, as told by the wiki. */
+export type ExitNeed = 'flare' | 'signal' | 'coop' | 'vehicle' | 'climb' | 'noBackpack' | 'switch' | 'late'
+
+export interface Exit {
+  /** For a transit, the map it leads to. */
+  name: string
+  side: 'pmc' | 'scav' | 'shared' | 'transit'
+  spot: Spot
+  /** Paid or handed over to leave. */
+  cost?: { item: string; count: number }
+  /** All of them are needed. */
+  keys?: string[]
+  needs?: ExitNeed[]
+  /** Closed in some raids. */
+  uncertain?: true
+  /** Absent from the wiki: removed from the game, or too recent. */
+  unlisted?: true
 }
 export interface Item {
   name: string

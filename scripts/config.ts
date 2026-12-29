@@ -19,6 +19,14 @@ export const TRACKER_URLS = ['tarkovtracker-org/tarkov-data-overlay', 'miwidot/s
 /** Drawings of the maps and where they lie, written by build-maps.ts. */
 export const GEOMETRY_FILE = 'src/data/map-geometry.json'
 
+/** Every place seen so far for the quest items, kept by build-data.ts. */
+export const PLACES_FILE = 'scripts/places.json'
+
+/** What the wiki says of the extracts, written by build-exits.ts. */
+export const EXITS_FILE = 'scripts/exits.json'
+/** Fewer extracts than this on the wiki means the tables changed shape. */
+export const MIN_EXITS = 80
+
 /** Position of the compartments of rigs and backpacks, written by build-layouts.ts. */
 export const LAYOUTS_FILE = 'scripts/grid-layouts.json'
 

@@ -100,6 +100,7 @@ export function MapsView() {
               map={current}
               name={map.name}
               spots={spots}
+              exits={'exits' in map ? map.exits : []}
               quest={focused?.slug ?? ''}
               objective={objectiveId}
               focusKey={state?.focus ? key : ''}

@@ -4,6 +4,8 @@ import { arrange } from '../scripts/gear.ts'
 import { compare, countIn, mapsIn, outdatedTwins, questsFromWiki, withCorrections, NO_CORRECTIONS, type Index } from '../scripts/corrections.ts'
 import { withoutRetired } from '../scripts/retired.ts'
 import { hideVariants, placeable } from '../scripts/transform.ts'
+import { exitsFromWiki, exitsOf, type ExitContext } from '../scripts/exits.ts'
+import { rememberPlaces, withPlaces } from '../scripts/places.ts'
 import { pagesOf } from '../scripts/wiki.ts'
 import { hasQuest, isAvailable, isLocked, situation, type Profile } from '../src/domain/availability.ts'
 import { filterQuests, forFaction, type Progress } from '../src/domain/filter.ts'
@@ -183,6 +185,17 @@ describe.each(['fr', 'en'])('generated dataset (%s)', (lang) => {
       .filter((s) => !maps[s.map] || !near(maps[s.map]!.bounds, s))
       .map((s) => `${q.slug} ${s.map} ${s.x},${s.z}`)))
     expect(outside).toEqual([])
+  })
+  it('gives a way out of every drawn map with raids', () => {
+    const exits = data.maps.flatMap((m) => m.exits.map((e) => ({ ...e, on: m.slug })))
+    expect(exits.length).toBeGreaterThan(150)
+    for (const slug of ['customs', 'woods', 'factory', 'shoreline', 'reserve', 'the-lab']) {
+      expect(exits.some((e) => e.on === slug && e.side !== 'scav' && e.side !== 'transit')).toBe(true)
+    }
+    for (const e of exits) {
+      expect(e.spot.map).toBe(e.on)
+      for (const id of [e.cost?.item, ...(e.keys ?? [])]) if (id) expect(data.items[id]).toBeDefined()
+    }
   })
   it('has no dangling reference', () => {
     const slugs = new Set(data.quests.map((q) => q.slug))
@@ -384,6 +397,108 @@ describe('wiki answers', () => {
     expect(() => pagesOf(undefined, ['Debut'])).toThrow()
     expect(() => pagesOf({}, ['Debut'])).toThrow()
   })
+})
+
+describe('places of quest items', () => {
+  const tasks = (...xs: number[]) => ({ t: { objectives: [
+    { id: 'o', possibleLocations: xs.length ? [{ map: 'm', positions: xs.map((x) => ({ x, y: 0, z: 0 })) }] : [] },
+    { id: 'other' },
+  ] } })
+  const known = rememberPlaces({}, tasks(1, 10, 20))
+  const xs = (places: typeof known) => places.o!.m!.map(([x]) => x)
+  it('keeps the places the source loses', () => {
+    expect(xs(rememberPlaces(known, tasks(10)))).toEqual([1, 10, 20])
+    expect(xs(rememberPlaces(known, tasks()))).toEqual([1, 10, 20])
+  })
+  it('trusts a single new place nearby without forgetting the others', () =>
+    expect(xs(rememberPlaces(known, tasks(50)))).toEqual([1, 10, 20, 50]))
+  it('adds a new place, without repeating a known one', () =>
+    expect(xs(rememberPlaces(known, tasks(10.5, 30)))).toEqual([1, 10, 20, 30]))
+  it('keeps neighbours apart but not repeats', () => expect(xs(rememberPlaces({}, tasks(1, 1.5, 1)))).toEqual([1, 1.5]))
+  it('follows an item moved elsewhere', () => expect(xs(rememberPlaces(known, tasks(500, 600)))).toEqual([500, 600]))
+  it('gives them back to the quests', () => {
+    const { t } = withPlaces(tasks(), known)
+    expect(t.objectives[0].possibleLocations).toEqual([{ map: 'm', positions: [1, 10, 20].map((x) => ({ x, y: 0, z: 0 })) }])
+    expect(t.objectives[0].maps).toEqual(['m'])
+    expect(t.objectives[1]).toEqual({ id: 'other' })
+  })
+})
+
+describe('extracts', () => {
+  const page = `==Extractions==
+{| class="wikitable"
+!Extraction
+!Name
+!Faction
+!Always available
+!Single-Use
+!Requirements
+!Notes
+|-
+![[File:A.png|240px]]
+! style="text-align: left;" |Old Station
+|All
+|PMC: <font color="red">✘</font><br/>Scav: <font color="green">✔</font>
+|✘
+|Green flares = Open for PMCs
+|In the basement.
+|-
+![[File:B.png|240px]]
+! style="text-align: left;" |Bunker's Door
+|PMC
+|<font color="green">✔</font>
+|✘
+|Activate lever<br/>+[[File:K.png|link=Bunker key]]
+|
+|-
+![[File:C.png|240px]]
+! style="text-align: left;" |Secret Path
+|All
+|✔
+|✘
+|[[File:N.png|link=Note]] [[Note]]
+|}
+==Maps==`
+  const wiki = exitsFromWiki(page)
+  it('reads the table of the wiki', () => {
+    expect(wiki).toEqual({
+      oldstation: { sides: ['pmc', 'scav'], uncertain: ['pmc'], needs: ['signal'], keys: [] },
+      bunkersdoor: { sides: ['pmc'], uncertain: [], needs: ['switch'], keys: ['Bunker key'] },
+      secretpath: { sides: ['pmc', 'scav'], uncertain: [], needs: [], keys: [] },
+    })
+  })
+  const way = (name: string, faction: string | undefined, x: number, more = {}) =>
+    ({ name, faction, position: { x, y: 0, z: 5 }, ...more })
+  const base = { id: '1', normalizedName: 'factory', extracts: [
+    way('Old Station', 'pmc', 1), way('Old Station', 'scav', 9), way("Bunker's Door", 'pmc', 5),
+    way('Secret Path', 'pmc', 6, { transferItem: { item: 'gone', count: 1 } }), way('Gone', 'scav', 7), way('Neighbour', 'pmc', 12),
+  ], transits: [{ map: '2', position: { x: 15, y: 0, z: 5 } }, { map: 'unknown', position: { x: 2, y: 0, z: 5 } }] }
+  const night = { id: '3', normalizedName: 'night-factory', extracts: [way('Old Station', undefined, 8), way('Old Station', undefined, 2)] }
+  const context: ExitContext = {
+    maps: new Map([['factory', base], ['night-factory', night]]),
+    bounds: { factory: [[0, 0], [10, 10]], 'night-factory': [[0, 0], [10, 10]] },
+    wiki: { factory: wiki },
+    name: (k) => k, english: (k) => k, mapName: (id) => (id === '2' ? 'Woods' : undefined),
+    toSpot: (map, p) => ({ map, ...p }), item: (id) => (id === 'gone' ? undefined : id), itemByName: (n) => n,
+  }
+  const found = exitsOf(base, context)
+  const named = (name: string) => found.filter((e) => e.name === name)
+  it('joins both sources', () => {
+    expect(named('Old Station').map((e) => [e.side, e.uncertain, e.needs])).toEqual([['pmc', true, ['signal']], ['scav', undefined, undefined]])
+    expect(named("Bunker's Door")[0]).toMatchObject({ side: 'pmc', keys: ['Bunker key'], needs: ['switch'] })
+    expect(named('Secret Path')[0]!.side).toBe('shared')
+  })
+  it('survives an unknown item or map', () => {
+    expect(named('Secret Path')[0]!.cost).toBeUndefined()
+    expect(found.filter((e) => e.side === 'transit').map((e) => e.name)).toEqual(['Woods'])
+  })
+  it('flags what the wiki ignores and drops the exits of other maps', () => {
+    expect(named('Gone')[0]!.unlisted).toBe(true)
+    expect(named('Neighbour')).toEqual([])
+  })
+  it('reads the side of a variant on its base map', () => 
+    expect(exitsOf(night, context).map((e) => [e.side, e.spot.x])).toEqual([['pmc', 2], ['scav', 8]]))
+  it('waits for the drawing', () => expect(exitsOf(base, { ...context, bounds: {} })).toEqual([]))
 })
 
 describe('corrections', () => {
@@ -765,7 +880,7 @@ it('packs what quests need once per piece, choosing the smallest alternative', (
     objective({ type: 'plantItem', items: ['pistol'], maps: ['m'] }),
     objective({ type: 'plantItem', items: ['rifle'], maps: ['elsewhere'] }),
   ] })
-  const map = { slug: 'm', name: 'm', duration: 0, bosses: [], accessKeys: ['pass'] }
+  const map = { slug: 'm', name: 'm', duration: 0, bosses: [], accessKeys: ['pass'], exits: [] }
   const parcels = parcelsOf(luggageOf([{ quest: q, objectives: objectivesOn(q, 'm') }], map), items)
   expect(parcels.map((p) => p.key.replace(/\d*-/, '-').replace(/-\d+$/, ''))).toEqual(
     ['bring-pistol', 'bring-pistol', 'bring-marker', 'bring-marker', 'bring-marker', 'access-pass', 'key-key'])

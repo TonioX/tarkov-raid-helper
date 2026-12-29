@@ -218,7 +218,7 @@ export default function RaidView() {
         </div>
 
         <Suspense fallback={<div className="map-frame map-loading" role="status">{t.loadingMap}</div>}>
-          <QuestMap key={current} map={current} name={map.name} spots={spots} quest={get('quete')} objective=""
+          <QuestMap key={current} map={current} name={map.name} spots={spots} exits={map.exits} quest={get('quete')} objective=""
             focusKey="" onOpen={(slug) => navigate(questHref(slug), { preventScrollReset: true })} />
         </Suspense>
       </div>

@@ -19,6 +19,20 @@ function saved(): ExitGroup[] {
   }
 }
 
+const BOSS_KEY = 'tarkov-raid-helper/bosses'
+
+/** Whether bosses are shown on the maps, remembered too. */
+export function useBossesShown() {
+  const [shown, setShown] = useState(() => {
+    try { return localStorage.getItem(BOSS_KEY) !== 'off' } catch { return true }
+  })
+  const toggle = () => {
+    setShown(!shown)
+    try { localStorage.setItem(BOSS_KEY, shown ? 'off' : 'on') } catch { /* Kept for this visit only. */ }
+  }
+  return { shown, toggle }
+}
+
 /** Kinds of exits shown on the maps, remembered from one map to the next. */
 export function useExitGroups() {
   const [groups, setGroups] = useState(saved)

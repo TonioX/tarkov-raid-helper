@@ -43,6 +43,7 @@ export function MapsView() {
   )
   const rail = [...maps, { slug: ANY_MAP, name: t.mapsView.anyMap }]
   const map = rail.find((m) => m.slug === current)
+  const roaming = map && 'bosses' in map ? map.bosses.filter((b) => b.roams) : []
 
   const entries = useMemo(
     () => candidates
@@ -101,6 +102,7 @@ export function MapsView() {
               name={map.name}
               spots={spots}
               exits={'exits' in map ? map.exits : []}
+              bossZones={'bossZones' in map ? map.bossZones : []}
               quest={focused?.slug ?? ''}
               objective={objectiveId}
               focusKey={state?.focus ? key : ''}
@@ -111,6 +113,7 @@ export function MapsView() {
             {spots.length > 0 && `${t.mapsView.legend} `}
             {unplaced > 0 && !('undrawn' in map) && t.mapsView.unplaced(unplaced)}
           </p>
+          {roaming.length > 0 && <p className="hint">{t.bosses.roaming(roaming)}</p>}
         </>}
 
         {(keys.length > 0 || gear.length > 0) && (

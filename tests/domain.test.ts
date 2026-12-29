@@ -4,6 +4,7 @@ import { arrange } from '../scripts/gear.ts'
 import { compare, countIn, mapsIn, outdatedTwins, questsFromWiki, withCorrections, NO_CORRECTIONS, type Index } from '../scripts/corrections.ts'
 import { withoutRetired } from '../scripts/retired.ts'
 import { hideVariants, placeable } from '../scripts/transform.ts'
+import { bossZonesOf, type BossContext } from '../scripts/bosses.ts'
 import { exitsFromWiki, exitsOf, type ExitContext } from '../scripts/exits.ts'
 import { rememberPlaces, withPlaces } from '../scripts/places.ts'
 import { pagesOf } from '../scripts/wiki.ts'
@@ -196,6 +197,17 @@ describe.each(['fr', 'en'])('generated dataset (%s)', (lang) => {
       expect(e.spot.map).toBe(e.on)
       for (const id of [e.cost?.item, ...(e.keys ?? [])]) if (id) expect(data.items[id]).toBeDefined()
     }
+  })
+  it('places the bosses of the maps they are known for', () => {
+    const at = (slug: string) => data.maps.find((m) => m.slug === slug)!
+    for (const [slug, name] of [['customs', 'Reshala'], ['woods', 'Shturman'], ['interchange', 'Killa'], ['reserve', 'Glukhar'], ['streets-of-tarkov', 'Kaban']] as const) {
+      expect(at(slug).bossZones.some((z) => z.bosses.some((b) => b.name === name))).toBe(true)
+    }
+    for (const m of data.maps) for (const z of m.bossZones) {
+      expect(z.places.length).toBeGreaterThan(0)
+      for (const b of z.bosses) expect(b.chance > 0 && b.chance <= (b.total ?? 1)).toBe(true)
+    }
+    expect(at('customs').bosses.find((b) => b.name === 'Partisan')?.roams).toBe(true)
   })
   it('has no dangling reference', () => {
     const slugs = new Set(data.quests.map((q) => q.slug))
@@ -422,6 +434,37 @@ describe('places of quest items', () => {
     expect(t.objectives[0].maps).toEqual(['m'])
     expect(t.objectives[1]).toEqual({ id: 'other' })
   })
+})
+
+describe('boss zones', () => {
+  const mob = (normalizedName: string) => ({ name: normalizedName, normalizedName, imagePortraitLink: normalizedName })
+  const context: BossContext = {
+    mobs: Object.fromEntries(['reshala', 'guard', 'knight', 'raider', 'bear', 'tagilla'].map((m) => [m, mob(m)])),
+    bounds: [[0, 0], [100, 100]],
+    name: (k) => k, english: (k) => (k === 'BotZone' ? 'Any scav spawn' : k),
+  }
+  const at = (spawnKey: string, chance: number, ...xs: number[]) =>
+    ({ name: spawnKey, spawnKey, chance, positions: xs.map((x) => ({ x, y: 0, z: 5 })) })
+  const boss = (id: string, spawnChance: number, spawnLocations: object[], more = {}) =>
+    ({ mob: id, spawnChance, spawnLocations, spawnTime: -1, escorts: [], ...more })
+  const zones = bossZonesOf({ bosses: [
+    boss('reshala', 0.8, [at('Dorms', 0.5, 30, 10, 900), at('Fort', 0.5, 50)], { escorts: [{ mob: 'guard', amount: [{ count: 2 }, { count: 4 }] }] }),
+    boss('knight', 0.5, [at('Fort', 1, 50)]),
+    boss('raider', 0.3, [at('Zone12', 1, 60)], { spawnTrigger: 'Switch' }),
+    boss('raider', 0.2, [at('Zone12', 1, 60)], { spawnTime: 600 }),
+    boss('bear', 1, [at('Dorms', 1, 10)]),
+    boss('tagilla', 1, [at('BotZone', 1, 10)]),
+    boss('unknown', 1, [at('Dorms', 1, 10)]),
+  ] }, context)
+  it('groups bosses by place and shares their chance', () => {
+    expect(zones.map((z) => [z.name, z.bosses.map((b) => [b.name, b.chance, b.total])])).toEqual([
+      ['Dorms', [['reshala', 0.4, 0.8]]], ['Fort', [['knight', 0.5, undefined], ['reshala', 0.4, 0.8]]], [undefined, [['raider', 0.3, undefined]]],
+    ])
+    expect(zones[0]!.bosses[0]!.guards).toEqual([{ name: 'guard', min: 2, max: 4 }])
+  })
+  it('keeps the places on the map, in a stable order', () => expect(zones[0]!.places).toEqual([[10, 0, 5], [30, 0, 5]]))
+  it('prefers a known time to a trigger', () => expect(zones[2]!.bosses[0]).toMatchObject({ groups: 2, delay: 10, triggered: true }))
+  it('waits for the drawing', () => expect(bossZonesOf({ bosses: [] }, { ...context, bounds: undefined })).toEqual([]))
 })
 
 describe('extracts', () => {
@@ -880,7 +923,7 @@ it('packs what quests need once per piece, choosing the smallest alternative', (
     objective({ type: 'plantItem', items: ['pistol'], maps: ['m'] }),
     objective({ type: 'plantItem', items: ['rifle'], maps: ['elsewhere'] }),
   ] })
-  const map = { slug: 'm', name: 'm', duration: 0, bosses: [], accessKeys: ['pass'], exits: [] }
+  const map = { slug: 'm', name: 'm', duration: 0, bosses: [], accessKeys: ['pass'], exits: [], bossZones: [] }
   const parcels = parcelsOf(luggageOf([{ quest: q, objectives: objectivesOn(q, 'm') }], map), items)
   expect(parcels.map((p) => p.key.replace(/\d*-/, '-').replace(/-\d+$/, ''))).toEqual(
     ['bring-pistol', 'bring-pistol', 'bring-marker', 'bring-marker', 'bring-marker', 'access-pass', 'key-key'])

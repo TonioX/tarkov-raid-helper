@@ -1,3 +1,4 @@
+import { bossZonesOf } from './bosses.ts'
 import { exitsOf, type ExitContext, type WikiExits } from './exits.ts'
 import type { Bounds } from '../src/domain/geometry.ts'
 import type { Dataset, Item, Objective, PrereqStatus, Quest, Spot, Station } from '../src/domain/types.ts'
@@ -289,7 +290,7 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
     for (const { mob, spawnChance } of map.bosses ?? []) {
       const raw = src.maps.mobs[mob]
       if (!raw || ORDINARY_MOBS.has(raw.normalizedName)) continue
-      const name = tr.maps[raw.name] ?? raw.name
+      const name = (tr.maps[raw.name] ?? raw.name).replace(/\s+/g, ' ').trim()
       const chance = Math.max(bosses.get(name)?.chance ?? 0, spawnChance)
       bosses.set(name, { name, chance, image: raw.imagePortraitLink })
     }
@@ -316,15 +317,25 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
   const usedMaps = new Set(quests.flatMap((q) => [...q.maps, ...q.objectives.flatMap((o) => o.maps)]))
   const maps = Object.values<Raw>(src.maps.maps)
     .filter((m) => usedMaps.has(m.normalizedName))
-    .map((m) => ({
-      slug: m.normalizedName as string,
-      name: tr.maps[m.name] ?? m.name,
-      duration: m.raidDuration as number,
-      ...(!drawn.has(m.normalizedName) && { undrawn: true as const }),
-      bosses: bossesOf(m),
-      accessKeys: (m.accessKeys ?? []).map(useItem),
-      exits: exitsOf(m, exitContext),
-    }))
+    .map((m) => {
+      const bossZones = bossZonesOf(m, {
+        mobs: src.maps.mobs,
+        bounds: src.geometry[m.normalizedName]?.bounds,
+        name: exitContext.name,
+        english: exitContext.english,
+      })
+      const placed = new Set(bossZones.flatMap((z) => z.bosses.map((b) => b.name)))
+      return {
+        slug: m.normalizedName as string,
+        name: tr.maps[m.name] ?? m.name,
+        duration: m.raidDuration as number,
+        ...(!drawn.has(m.normalizedName) && { undrawn: true as const }),
+        bosses: bossesOf(m).map((b) => ({ ...b, ...(drawn.has(m.normalizedName) && !placed.has(b.name) && { roams: true as const }) })),
+        bossZones,
+        accessKeys: (m.accessKeys ?? []).map(useItem),
+        exits: exitsOf(m, exitContext),
+      }
+    })
     .sort((a, b) => a.name.localeCompare(b.name, meta.lang))
 
   const order = new Map(traders.map((t, i) => [t.slug, i]))

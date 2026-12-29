@@ -5,17 +5,19 @@ import geometries from '../data/map-geometry.json'
 import { floorOf, rotate, type Bounds, type MapGeometry } from '../domain/geometry.ts'
 import { objectiveLabel } from '../domain/labels.ts'
 import type { PlacedSpot } from '../domain/spots.ts'
-import type { Exit } from '../domain/types.ts'
+import type { BossZone, Exit } from '../domain/types.ts'
 import { useI18n, type Messages } from '../i18n/index.tsx'
 import { useData } from '../state/data.tsx'
-import { EXIT_GROUPS, isShown, useExitGroups } from '../state/exits.ts'
-import { drawExits } from './exit-layer.ts'
+import { EXIT_GROUPS, isShown, useBossesShown, useExitGroups } from '../state/pins.ts'
+import { drawPins } from './pin-layer.ts'
+import { bossPin, exitPin } from './pins.ts'
 
 interface Props {
   map: string
   name: string
   spots: PlacedSpot[]
   exits: Exit[]
+  bossZones: BossZone[]
   /** Quest shown in full while the others fade. */
   quest: string
   objective: string
@@ -64,11 +66,12 @@ function label(t: Messages, { quest, objective }: PlacedSpot): HTMLElement {
   return box
 }
 
-export default function QuestMap({ map: slug, name, spots, exits, quest, objective, focusKey, onOpen }: Props) {
+export default function QuestMap({ map: slug, name, spots, exits, bossZones, quest, objective, focusKey, onOpen }: Props) {
   const geometry = (geometries as unknown as Record<string, MapGeometry | undefined>)[slug]
   const { lang, t } = useI18n()
   const { items } = useData()
   const { groups, toggle } = useExitGroups()
+  const bosses = useBossesShown()
   const box = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<L.Map | null>(null)
   const [svg, setSvg] = useState<SVGSVGElement | null>(null)
@@ -95,6 +98,8 @@ export default function QuestMap({ map: slug, name, spots, exits, quest, objecti
     m.fitBounds(bounds)
     m.setMinZoom(m.getZoom() - 0.5)
     m.setMaxBounds(bounds.pad(0.4))
+    // The drawing arrives late: without a pane of its own, it would cover the zones.
+    m.createPane('drawing').style.zIndex = '250'
     const resize = new ResizeObserver(() => m.invalidateSize())
     resize.observe(box.current)
     setMap(m)
@@ -104,7 +109,7 @@ export default function QuestMap({ map: slug, name, spots, exits, quest, objecti
       loadSvg(import.meta.env.BASE_URL + geometry.svg, abort.signal)
         .then((el) => {
           if (abort.signal.aborted) return
-          L.svgOverlay(el, bounds, { className: 'map-drawing' }).addTo(m)
+          L.svgOverlay(el, bounds, { className: 'map-drawing', pane: 'drawing' }).addTo(m)
           setSvg(el)
         })
         .catch(() => { if (!abort.signal.aborted) setFailed(true) })
@@ -142,18 +147,20 @@ export default function QuestMap({ map: slug, name, spots, exits, quest, objecti
     const options = { tileSize: geometry.tileSize, maxNativeZoom: geometry.maxZoom, minZoom: 0, bounds: toBounds(geometry.bounds) }
     const layers = [L.tileLayer(geometry.base.source, { ...options, opacity: source ? 0.35 : 1 })]
     if (source) layers.push(L.tileLayer(source, options))
+    // Tiles missing at the edges are normal: only a map without any is a failure.
+    let loaded = false
     for (const layer of layers) {
-      layer.on('tileerror', () => setFailed(true))
-      layer.on('tileload', () => setFailed(false))
+      layer.on('tileerror', () => { if (!loaded) setFailed(true) })
+      layer.on('tileload', () => { loaded = true; setFailed(false) })
       layer.addTo(map)
     }
     return () => { for (const layer of layers) layer.remove() }
   }, [geometry, map, svg, floor])
 
-  const ways = useMemo(
-    () => (geometry ? exits.filter((e) => isShown(e, groups)).map((e) => ({ ...e, floor: floorOf(geometry, e.spot) })) : []),
-    [geometry, exits, groups],
-  )
+  const pins = useMemo(() => (geometry ? [
+    ...exits.filter((e) => isShown(e, groups)).map((e) => exitPin(e, geometry, floor, t, items)),
+    ...(bosses.shown ? bossZones : []).map((z) => bossPin(z, slug, geometry, floor, t)),
+  ] : []), [geometry, slug, exits, groups, bossZones, bosses.shown, floor, t, items])
 
   // Zones and markers.
   useEffect(() => {
@@ -203,11 +210,8 @@ export default function QuestMap({ map: slug, name, spots, exits, quest, objecti
     return () => { layer.remove() }
   }, [map, placed, quest, objective, floor, t])
 
-  // After the quest markers, whose places the names of the exits avoid.
-  useEffect(
-    () => (map ? drawExits(map, ways, floor, t, items) : undefined),
-    [map, ways, floor, t, items, placed, quest],
-  )
+  // After the quest markers, whose places the names of the pins avoid.
+  useEffect(() => (map ? drawPins(map, pins) : undefined), [map, pins, placed, quest])
 
   // Bring the requested quest or objective into view, once per request.
   const target = `${quest}/${objective}`
@@ -255,14 +259,17 @@ export default function QuestMap({ map: slug, name, spots, exits, quest, objecti
           ))}
         </div>
       )}
-      {exits.length > 0 && (
-        <div className="map-exits" role="group" aria-label={t.exits.title}>
-          <span>{t.exits.title}</span>
+      {(exits.length > 0 || bossZones.length > 0) && (
+        <div className="map-pins" role="group" aria-label={t.mapsView.shown}>
+          {exits.length > 0 && <span>{t.exits.title}</span>}
           {EXIT_GROUPS.filter((g) => exits.some((e) => isShown(e, [g]))).map((g) => (
             <button key={g} className={`exit-${g}`} aria-pressed={groups.includes(g)} onClick={() => toggle(g)}>
               {t.exits.groups[g]}
             </button>
           ))}
+          {bossZones.length > 0 && (
+            <button className="pin-boss" aria-pressed={bosses.shown} onClick={bosses.toggle}>{t.bosses.title}</button>
+          )}
         </div>
       )}
       {failed && <p className="map-error" role="alert">{t.mapsView.failed}</p>}

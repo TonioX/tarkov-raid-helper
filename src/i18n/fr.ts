@@ -4,6 +4,7 @@ import type { PrereqStatus } from '../domain/types.ts'
 
 const format = new Intl.NumberFormat('fr-FR')
 const n = (value: number) => format.format(value)
+const percent = (share: number) => `${Math.round(share * 100)} %`
 const count = (value: number, one: string, many = `${one}s`) => `${n(value)} ${value < 2 ? one : many}`
 
 const duration = (seconds: number) => {
@@ -269,6 +270,7 @@ export const fr = {
     noBackground: (name: string) => `Le plan de ${name} n’est pas encore publié. Il s’ajoutera ici dès sa sortie.`,
     region: (name: string) => `Carte : ${name}`,
     floors: 'Étage',
+    shown: 'Repères affichés',
     failed: 'Fond de carte non chargé. Les positions restent justes.',
     credit: 'Carte : ',
     licence: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr',
@@ -297,6 +299,22 @@ export const fr = {
     },
     uncertain: 'Fermée certains raids',
     unlisted: 'Absente du wiki : peut-être retirée du jeu ou trop récente',
+  },
+
+  bosses: {
+    title: 'Boss',
+    chance: (here: number, total?: number) =>
+      (total === undefined ? `Chance : ${percent(here)}` : `Chance ici : ${percent(here)}, sur la carte : ${percent(total)}`),
+    groups: (v: number) => `Jusqu’à ${v} groupes`,
+    guards: (list: Array<{ name: string; min: number; max: number }>) =>
+      `Avec : ${list.map((g) => `${g.name} ×${g.min === g.max ? g.max : `${g.min} à ${g.max}`}`).join(', ')}`,
+    delay: (minutes: number, sooner: boolean) =>
+      `Arrive après ${minutes} min${sooner ? ', ou plus tôt sur un déclencheur (levier, alarme...)' : ''}`,
+    triggered: 'Arrive après un événement du raid (levier, alarme...)',
+    night: 'La nuit seulement, de 22 h à 7 h',
+    wanders: 'Change de carte toutes les quelques heures',
+    roaming: (list: Array<{ name: string; chance: number }>) =>
+      `Boss sans lieu fixe connu : ${list.map((b) => `${b.name} (${percent(b.chance)})`).join(', ')}.`,
   },
 
   raid: {

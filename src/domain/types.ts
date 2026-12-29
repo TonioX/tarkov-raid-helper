@@ -12,11 +12,38 @@ export interface GameMap {
   /** New map: nobody has published its drawing yet. */
   undrawn?: true
   /** Bosses and guards worth knowing about, most likely first. */
-  bosses: Array<{ name: string; chance: number; image: string }>
+  bosses: Array<{ name: string; chance: number; image: string; /** Not tied to any place we know of. */ roams?: true }>
+  /** Empty until the map is drawn. */
+  bossZones: BossZone[]
   /** Items needed to enter. */
   accessKeys: string[]
   /** Empty until the map is drawn. */
   exits: Exit[]
+}
+
+export interface ZoneBoss {
+  name: string
+  image: string
+  /** To appear in this zone. */
+  chance: number
+  /** To appear on the map, when other zones share it. */
+  total?: number
+  /** Several separate groups may appear here. */
+  groups?: number
+  guards?: Array<{ name: string; min: number; max: number }>
+  /** Minutes after the start of the raid. */
+  delay?: number
+  /** Appears when something happens: switch, alarm... With a delay, whichever comes first. */
+  triggered?: true
+  night?: true
+  /** Present on one map at a time. */
+  wanders?: true
+}
+/** Places where the same bosses may appear, most likely boss first. */
+export interface BossZone {
+  name?: string
+  places: Array<[x: number, y: number, z: number]>
+  bosses: ZoneBoss[]
 }
 
 /** Conditions of an extract, as told by the wiki. */

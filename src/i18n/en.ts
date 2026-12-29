@@ -2,6 +2,7 @@ import type { Messages } from './fr.ts'
 
 const format = new Intl.NumberFormat('en-GB')
 const n = (value: number) => format.format(value)
+const percent = (share: number) => `${Math.round(share * 100)}%`
 const count = (value: number, one: string, many = `${one}s`) => `${n(value)} ${value === 1 ? one : many}`
 
 const duration = (seconds: number) => {
@@ -261,6 +262,7 @@ export const en: Messages = {
     noBackground: (name) => `The drawing of ${name} is not published yet. It will show up here once it is out.`,
     region: (name) => `Map: ${name}`,
     floors: 'Floor',
+    shown: 'Markers shown',
     failed: 'Map background not loaded. Positions are still accurate.',
     credit: 'Map: ',
     licence: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
@@ -288,6 +290,18 @@ export const en: Messages = {
     },
     uncertain: 'Closed in some raids',
     unlisted: 'Not on the wiki: maybe removed from the game or too recent',
+  },
+
+  bosses: {
+    title: 'Bosses',
+    chance: (here, total) => (total === undefined ? `Chance: ${percent(here)}` : `Chance here: ${percent(here)}, on the map: ${percent(total)}`),
+    groups: (v) => `Up to ${v} groups`,
+    guards: (list) => `With: ${list.map((g) => `${g.name} ×${g.min === g.max ? g.max : `${g.min} to ${g.max}`}`).join(', ')}`,
+    delay: (minutes, sooner) => `Comes after ${minutes} min${sooner ? ', or sooner when triggered (lever, alarm...)' : ''}`,
+    triggered: 'Comes after something happens in the raid (lever, alarm...)',
+    night: 'At night only, from 22:00 to 7:00',
+    wanders: 'Changes maps every few hours',
+    roaming: (list) => `Bosses without a known fixed place: ${list.map((b) => `${b.name} (${percent(b.chance)})`).join(', ')}.`,
   },
 
   raid: {

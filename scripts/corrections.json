@@ -1082,7 +1082,7 @@
         {
           "id": "wiki:no-one-walks-away-from-this-business:5",
           "type": "shoot",
-          "description": "Eliminate 10 Scavs at the cottage village on Shoreline",
+          "description": "Eliminate 10 Scavs on Shoreline",
           "maps": [
             "5704e554d2720bac5b8b456e"
           ],
@@ -1319,7 +1319,7 @@
     {
       "quest": "Fuel Shortage",
       "source": "3 : Hand over the found in raid items from the Flammable materials category",
-      "wiki": "Hand over 5 items from the Flammable materials category with the Found in raid status"
+      "wiki": "Hand over 5 items from the flammable materials category with the Found in raid status"
     },
     {
       "quest": "New Beginning",

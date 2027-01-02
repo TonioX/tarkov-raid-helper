@@ -1268,18 +1268,6 @@
         "5704e3c2d2720bac5b8b4567"
       ]
     },
-    "67a0967c003a9986cb0f5ac1": {
-      "objectives": {
-        "67dc393c6089aa48050efa02": {
-          "maps": [
-            "5704e3c2d2720bac5b8b4567",
-            "5704e4dad2720bb55b8b4567",
-            "5714dc692459777137212e12"
-          ],
-          "text": "Go to Woods, Lighthouse or Streets of Tarkov"
-        }
-      }
-    },
     "67a096ed77dd677f600804ba": {
       "maps": [
         "5714dc692459777137212e12",
@@ -1330,11 +1318,6 @@
       "quest": "The Huntsman Path - Angry Watchman",
       "source": "3 : Eliminate PMC operatives in the Dorms area on Customs",
       "wiki": "Eliminate 5 PMCs in the Dorms area on Customs"
-    },
-    {
-      "quest": "Trouble in the Big City",
-      "source": "50 : Eliminate PMC operatives on Streets of Tarkov",
-      "wiki": "Eliminate 10 PMC operatives on Streets of Tarkov"
     },
     {
       "quest": "Vacate the Premises",

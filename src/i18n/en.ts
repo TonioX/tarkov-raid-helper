@@ -5,6 +5,8 @@ const n = (value: number) => format.format(value)
 const percent = (share: number) => `${Math.round(share * 100)}%`
 const count = (value: number, one: string, many = `${one}s`) => `${n(value)} ${value === 1 ? one : many}`
 
+const either = (names: string[]) => [names.slice(0, -1).join(', '), names.at(-1)].filter(Boolean).join(' or ')
+
 const duration = (seconds: number) => {
   const minutes = Math.round(seconds / 60)
   return [[Math.floor(minutes / 1440), 'd'], [Math.floor(minutes / 60) % 24, 'h'], [minutes % 60, 'min']]
@@ -21,7 +23,7 @@ export const en: Messages = {
   faction: 'Faction',
   allFactions: 'All',
   viewsLabel: 'Views',
-  views: { quests: 'Quests', tree: 'Tree', maps: 'Maps', raid: 'Raid', gear: 'Gear', weapon: 'Weapon', items: 'Items' },
+  views: { quests: 'Quests', story: 'Story', tree: 'Tree', maps: 'Maps', raid: 'Raid', gear: 'Gear', weapon: 'Weapon', items: 'Items' },
   footer: (quests) => `${count(quests, 'PvE quest')}, data from `,
   footerDate: (date) => `, ${date}. Not affiliated with Battlestate Games.`,
   loading: 'Loading…',
@@ -44,8 +46,8 @@ export const en: Messages = {
     open: 'Backup',
     title: 'Back up my progress',
     current: 'Right now:',
-    summary: (done, active, level, faction, hideout, stock) =>
-      `${count(done, 'quest')} completed, ${n(active)} in progress, level ${level}${faction ? `, ${faction}` : ''}${hideout === null ? '' : `, ${count(hideout, 'hideout level')}`}${stock === null ? '' : `, ${count(stock, 'item')} in stock`}.`,
+    summary: (done, active, level, faction, hideout, stock, story) =>
+      `${count(done, 'quest')} completed, ${n(active)} in progress, level ${level}${faction ? `, ${faction}` : ''}${hideout === null ? '' : `, ${count(hideout, 'hideout level')}`}${stock === null ? '' : `, ${count(stock, 'item')} in stock`}${story === null ? '' : `, ${count(story, 'story step')}`}.`,
     help: 'Your progress stays in this browser. Export it to keep it or to continue on another device.',
     export: 'Export',
     import: 'Import a file',
@@ -54,6 +56,7 @@ export const en: Messages = {
     replaceWarning: 'Your current data will be replaced by the content of the file.',
     keepsHideout: 'It has no hideout: yours is kept.',
     keepsStock: 'It has no items in stock: yours are kept.',
+    keepsStory: 'It has no story: yours is kept.',
     replace: 'Replace',
     cancel: 'Cancel',
     imported: 'Progress imported.',
@@ -156,6 +159,7 @@ export const en: Messages = {
   compare: { min: 'min.', max: 'max.' },
   prereq: { complete: 'completed', active: 'in progress', failed: 'failed' },
   or: ' or ',
+  colon: ': ',
 
   objective: {
     visit: 'Locate',
@@ -205,9 +209,10 @@ export const en: Messages = {
     sortQuantity: 'Quantity',
     sortName: 'Name',
     source: 'Needed for',
-    sources: { all: 'All', quests: 'Quests', hideout: 'Hideout' },
+    sources: { all: 'All', quests: 'Quests', story: 'Story', hideout: 'Hideout' },
     scopes: {
-      all: 'for quests not completed and hideout levels left to build.',
+      all: 'for quests not completed, the story and hideout levels left to build.',
+      story: 'for the story steps left. A branch only counts once started.',
       quests: 'for quests not completed, optional objectives excluded.',
       hideout: 'for hideout levels left to build.',
     },
@@ -302,6 +307,51 @@ export const en: Messages = {
     night: 'At night only, from 22:00 to 7:00',
     wanders: 'Changes maps every few hours',
     roaming: (list) => `Bosses without a known fixed place: ${list.map((b) => `${b.name} (${percent(b.chance)})`).join(', ')}.`,
+  },
+
+  access: {
+    open: 'Open',
+    closed: 'Map closed',
+    byStep: 'Not open yet in your story. To do in',
+    byQuest: 'Direct choice of the map after the quest',
+    untracked: '(missing from this site)',
+    transitOnly: (from) => `Only reached by transit${from.length ? `, from ${either(from)}` : ''}.`,
+    meanwhile: (from) => `Before that, by transit from ${either(from)}`,
+    afterQuest: 'after the quest',
+    afterChapter: 'during the chapter',
+  },
+
+  story: {
+    title: 'Story',
+    chapters: 'Chapters',
+    chapter: (name) => `Story, ${name}`,
+    unknown: 'Unknown chapter',
+    start: 'How to start it',
+    after: 'Follows',
+    follow: 'I am on this chapter',
+    unfollow: 'Stop following',
+    followHelp: 'The next steps of a followed chapter appear in Maps and Raid.',
+    notFollowed: 'Not followed yet',
+    progress: (done, total) => `${n(done)} of ${count(total, 'step')}`,
+    finished: 'Chapter completed',
+    auto: 'Done during the tutorial',
+    markStep: (step) => `Step done: ${step}`,
+    upTo: (v) => `Tick everything up to here (${n(v)})`,
+    ticked: (v) => `${count(v, 'step')} ticked.`,
+    opens: (names) => `Opens: ${names.join(', ')}`,
+    maps: 'My maps',
+    mapsHelp: 'Is a map already open in the game? “I have it” ticks what it took to get it.',
+    mapsUnknown: 'Say which maps you already have. As long as nothing is ticked, the site treats them all as open.',
+    have: 'I have it',
+    haveMap: (map) => `I already have ${map}`,
+    aside: 'Only counts if this is your case: tick a step to follow this branch.',
+    aim: 'Ending I aim for',
+    noAim: 'Not chosen yet',
+    endings: { savior: 'Savior', debtor: 'Debtor', survivor: 'Survivor', fallen: 'Fallen' },
+    leadsTo: (endings) => `${endings.length > 1 ? 'Endings' : 'Ending'}: ${endings.join(', ')}`,
+    discarded: (v) => (v < 2 ? '1 branch hidden: it leads to another ending.' : `${n(v)} branches hidden: they lead to another ending.`),
+    untracked: 'Tick your steps in Story for the site to take it into account.',
+    uncheckable: 'To check in the game.',
   },
 
   raid: {

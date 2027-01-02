@@ -1,8 +1,10 @@
 import { lazy, Suspense, useMemo } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { Kit, PackTile } from '../components/Kit.tsx'
+import { MapAccessNote, RailMap } from '../components/MapAccess.tsx'
 import { ObjectiveCount, QuestLink, QuestTags } from '../components/QuestBits.tsx'
 import { Segmented } from '../components/Segmented.tsx'
+import { StepToggle } from '../components/StepToggle.tsx'
 import { isLocked } from '../domain/availability.ts'
 import { ANY_MAP, forFaction, statusOf } from '../domain/filter.ts'
 import { luggageOf } from '../domain/luggage.ts'
@@ -11,7 +13,7 @@ import { planRaid, suggestQuests, type Budget, type Entry } from '../domain/raid
 import { isAnywhere, objectivesOn, spotsOn } from '../domain/spots.ts'
 import type { Quest } from '../domain/types.ts'
 import { useI18n } from '../i18n/index.tsx'
-import { useSituation } from '../state/available.ts'
+import { useSituation, useStoryQuests } from '../state/available.ts'
 import { useData } from '../state/data.tsx'
 import { useGear } from '../state/gear.ts'
 import { useParam, useQuestHref } from '../state/params.ts'
@@ -37,8 +39,9 @@ export default function RaidView() {
   const budget: Budget = get('budget') === 'eco' ? 'cheap' : 'best'
   const picked = get('quetes')
 
-  const open = useMemo(() => forFaction(quests, faction)
-    .filter((q) => statusOf(progress, q) !== 'done' && !isLocked(now, q)), [quests, faction, progress, now])
+  const chapters = useStoryQuests()
+  const open = useMemo(() => [...chapters, ...forFaction(quests, faction)
+    .filter((q) => statusOf(progress, q) !== 'done' && !isLocked(now, q))], [chapters, quests, faction, progress, now])
   const entries = useMemo<Entry[]>(() => open
     .map((quest) => ({
       quest,
@@ -86,14 +89,15 @@ export default function RaidView() {
             <div>
               <p className="map-quest-head">
                 <QuestLink quest={quest} /> <QuestTags quest={quest} />
-                <span className="muted">{traderBySlug.get(quest.trader)?.name}</span>
+                <span className="muted">{quest.chapter ? t.story.title : traderBySlug.get(quest.trader)?.name}</span>
               </p>
               {selected.has(quest.slug) && (
                 <ul className="raid-objectives">
                   {objectives.map((o) => (
-                    <li key={o.id}>
-                      {o.text} <ObjectiveCount objective={o} />
-                      {o.optional && <span className="muted"> {t.mapsView.optional}</span>}
+                    <li key={o.id} className={quest.chapter && 'has-toggle'}>
+                      {quest.chapter && <StepToggle step={o} />}
+                      <span>{o.text} {!quest.chapter && <ObjectiveCount objective={o} />}
+                      {o.optional && <span className="muted"> {t.mapsView.optional}</span>}</span>
                     </li>
                   ))}
                 </ul>
@@ -119,7 +123,7 @@ export default function RaidView() {
           return (
             <Link key={m.slug} to={{ pathname: `/raid/${m.slug}`, search: keep.toString() }}
               aria-current={m.slug === current ? 'page' : undefined}>
-              <span className="rail-name">{m.name}</span>
+              <RailMap map={m} />
               <span className="rail-count">{open.filter((q) => objectivesOn(q, m.slug).length).length}</span>
             </Link>
           )
@@ -127,6 +131,7 @@ export default function RaidView() {
       </nav>
       <div className="content">
         <h1>{t.raid.heading(map.name)}</h1>
+        <MapAccessNote map={map} />
         <ul className="briefing">
           <li><b>{t.raid.duration(map.duration)}</b></li>
           {plan?.hours && <li className="is-timed"><b>{t.condition.hours(...plan.hours)}</b></li>}

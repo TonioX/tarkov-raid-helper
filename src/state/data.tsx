@@ -38,7 +38,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const data = useMemo<Data | null>(() => dataset && {
     ...dataset,
-    hideout: dataset.hideout ?? [], // A cached file may predate the hideout.
+    hideout: dataset.hideout ?? [], // A cached file may predate the hideout,
+    story: dataset.story ?? [], // or the story.
     graph: buildGraph(dataset.quests),
     traderBySlug: new Map(dataset.traders.map((t) => [t.slug, t])),
     mapBySlug: new Map(dataset.maps.map((m) => [m.slug, m])),

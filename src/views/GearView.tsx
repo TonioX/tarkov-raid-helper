@@ -19,7 +19,7 @@ import {
   type Loadout, type Reel as ReelName, type Stowed, type Style,
 } from '../domain/roll.ts'
 import { useI18n } from '../i18n/index.tsx'
-import { useSituation } from '../state/available.ts'
+import { useSituation, useStoryQuests } from '../state/available.ts'
 import { useData } from '../state/data.tsx'
 import { useGear } from '../state/gear.ts'
 import { useParam } from '../state/params.ts'
@@ -118,7 +118,8 @@ function Machine({ gear }: { gear: GearData }) {
   const offer = (item: GearItem) => (everything ? cheapest(item) : bestOffer(now, item))
   const map = mapBySlug.get(get('raid'))
   const selection = get('quetes')
-  const entries = useMemo(() => (map ? selection.split(',').flatMap((slug) => graph.bySlug.get(slug) ?? [])
+  const chapters = useStoryQuests()
+  const entries = useMemo(() => (map ? selection.split(',').flatMap((slug) => graph.bySlug.get(slug) ?? chapters.find((q) => q.slug === slug) ?? [])
     .map((quest) => ({ quest, objectives: [...objectivesOn(quest, map.slug), ...objectivesOn(quest, ANY_MAP)] })) : []),
   [map, selection, graph])
   const plan = useMemo(() => (map ? planRaid(entries, gear, now, 'best') : null), [map, entries, gear, now])

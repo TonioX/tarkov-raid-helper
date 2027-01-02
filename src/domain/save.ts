@@ -2,6 +2,7 @@ import { MAX_LEVEL, type Profile } from './availability.ts'
 import type { FactionChoice, Progress } from './filter.ts'
 import type { HideoutLevels } from './hideout.ts'
 import { MAX_HELD, type Stock } from './stock.ts'
+import type { StoryMarks } from './story.ts'
 
 export interface Saved {
   progress: Progress
@@ -10,10 +11,11 @@ export interface Saved {
   availableOnly: boolean
   hideout: HideoutLevels
   stock: Stock
+  story: StoryMarks
 }
 
 /** What a backup file holds. Older ones lack the last parts. */
-export type Backup = Pick<Saved, 'progress' | 'faction' | 'profile'> & Partial<Pick<Saved, 'hideout' | 'stock'>>
+export type Backup = Pick<Saved, 'progress' | 'faction' | 'profile'> & Partial<Pick<Saved, 'hideout' | 'stock' | 'story'>>
 
 const APP = 'tarkov-raid-helper'
 const VERSION = 1
@@ -50,11 +52,12 @@ export function sanitize(raw: unknown): Saved {
     availableOnly: saved.availableOnly === true,
     hideout: numbers(saved.hideout),
     stock: stockOf(saved.stock),
+    story: Object.fromEntries(entries(saved.story).filter((e): e is [string, true] => e[1] === true)),
   }
 }
 
-export const toFile = ({ progress, faction, profile, hideout, stock }: Saved, now: Date): string =>
-  JSON.stringify({ app: APP, version: VERSION, exportedAt: now.toISOString(), progress, faction, profile, hideout, stock }, null, 2)
+export const toFile = ({ progress, faction, profile, hideout, stock, story }: Saved, now: Date): string =>
+  JSON.stringify({ app: APP, version: VERSION, exportedAt: now.toISOString(), progress, faction, profile, hideout, stock, story }, null, 2)
 
 export type ImportError = 'unreadable' | 'foreign' | 'newer'
 
@@ -75,7 +78,7 @@ export function fromFile(text: string, knownIds: ReadonlySet<string>): Import | 
   const file = Object.fromEntries(entries(raw))
   if (file.app !== APP || typeof file.version !== 'number' || !file.progress) return 'foreign'
   if (file.version > VERSION) return 'newer'
-  const { progress, faction, profile, hideout, stock } = sanitize(file)
+  const { progress, faction, profile, hideout, stock, story } = sanitize(file)
   const all = Object.entries(progress)
   const known = all.filter(([id]) => knownIds.has(id))
   const date = typeof file.exportedAt === 'string' ? new Date(file.exportedAt) : null
@@ -84,6 +87,7 @@ export function fromFile(text: string, knownIds: ReadonlySet<string>): Import | 
       progress: Object.fromEntries(known), faction, profile,
       ...(file.hideout !== undefined && { hideout }),
       ...(file.stock !== undefined && { stock }),
+      ...(file.story !== undefined && { story }),
     },
     exportedAt: date && !Number.isNaN(date.getTime()) ? date : null,
     unknown: all.length - known.length,

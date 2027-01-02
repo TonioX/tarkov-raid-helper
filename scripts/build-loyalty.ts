@@ -6,7 +6,7 @@
    Last, the source keeps quests that were removed from the game: the wiki tells
    which ones. */
 import { readFile, writeFile } from 'node:fs/promises'
-import { API, GAME_MODE, LOYALTY_FILE, MAX_RETIRED } from './config.ts'
+import { API, GAME_MODE, LOYALTY_FILE, MAX_RETIRED, QUEST_COUNT_TYPES } from './config.ts'
 import { field, getJson, isHistorical, listedTitles, pageTitle, wikiPages } from './wiki.ts'
 
 const [{ data: { tasks } }, { data: traders }] = await Promise.all([
@@ -15,7 +15,7 @@ const [{ data: { tasks } }, { data: traders }] = await Promise.all([
 
 const wanted = Object.values<any>(tasks).flatMap((task) =>
   (task.otherRequirements ?? [])
-    .filter((r: any) => r.type === 'globalVariable' && task.wikiLink)
+    .filter((r: any) => QUEST_COUNT_TYPES.has(r.type) && task.wikiLink)
     .map((r: any) => ({
       variable: r.variableId as string,
       count: r.value as number,

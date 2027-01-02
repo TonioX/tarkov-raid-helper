@@ -13,6 +13,8 @@ interface ProgressState extends Saved {
   setAvailableOnly: (on: boolean) => void
   setStation: (slug: string, level: number) => void
   setHeld: (item: string, change: Partial<Held>) => void
+  /** Ticks or unticks story steps, and the other marks of the story. */
+  setStory: (ids: string[], on: boolean) => void
   /** Replaces what the backup holds, and keeps the rest. */
   restore: (backup: Backup) => void
 }
@@ -76,6 +78,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setAvailableOnly: (availableOnly) => update((s) => ({ ...s, availableOnly })),
     setStation: (slug, level) => update((s) => ({ ...s, hideout: { ...s.hideout, [slug]: level } })),
     setHeld: (item, change) => update((s) => ({ ...s, stock: withHeld(s.stock, item, change) })),
+    setStory: (ids, on) => update((s) => {
+      const story = { ...s.story }
+      for (const id of ids) {
+        if (on) story[id] = true
+        else delete story[id]
+      }
+      return { ...s, story }
+    }),
     restore: (backup) => update((s) => ({ ...s, ...backup })),
   }), [saved, update])
 

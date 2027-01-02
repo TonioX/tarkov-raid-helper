@@ -1,8 +1,10 @@
 import { bossZonesOf } from './bosses.ts'
 import { exitsOf, type ExitContext, type WikiExits } from './exits.ts'
 import type { Bounds } from '../src/domain/geometry.ts'
-import type { Dataset, Item, Objective, PrereqStatus, Quest, Spot, Station } from '../src/domain/types.ts'
-import { MAP_VARIANTS, ORDINARY_MOBS, MAX_LISTED_ITEMS, TRADER_ORDER } from './config.ts'
+import type { RawStep, Story } from './story.ts'
+import { pageTitle } from './wiki.ts'
+import type { Chapter, Dataset, Item, MapAccess, Objective, PrereqStatus, Quest, Spot, Station, StoryStep } from '../src/domain/types.ts'
+import { MAP_VARIANTS, ORDINARY_MOBS, MAX_LISTED_ITEMS, QUEST_COUNT_TYPES, TRADER_ORDER } from './config.ts'
 
 /* The source is external and loosely shaped: it is read as `any` here, and only here. */
 type Raw = any
@@ -23,6 +25,11 @@ export interface Source {
   /** Drawn maps, by slug. */
   geometry: Record<string, { bounds: Bounds }>
   exits: WikiExits
+  story: Story
+  /** English sentence of the story -> its translation. Absent in English. */
+  storyTexts?: Strings
+  /** Chapter names in the other language. */
+  storyAlt?: Strings
   tr: { tasks: Strings; tasksAlt: Strings; traders: Strings; maps: Strings; items: Strings; hideout: Strings; mapsEn: Strings; itemsEn: Strings }
 }
 
@@ -34,6 +41,12 @@ export function hideVariants(slugs: string[]): string[] {
 /** A new map reaches the quests before anyone has drawn it: its spots wait for the drawing. */
 export function placeable(spots: Spot[], maps: string[], drawn: Set<string>): Spot[] | undefined {
   const kept = spots.filter((s) => maps.includes(s.map) && drawn.has(s.map))
+  return kept.length ? kept : undefined
+}
+
+/** A condition the site now checks by itself is no longer a mere note. */
+const notesOf = (notes: string[] | undefined, waits: { step?: string; text: string } | undefined): string[] | undefined => {
+  const kept = (notes ?? []).filter((n) => !waits || !n.startsWith(waits.text))
   return kept.length ? kept : undefined
 }
 
@@ -168,7 +181,10 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
     return tr.items[skill?.name] ?? id
   }
 
+  const storyText = (text: string) => src.storyTexts?.[text] ?? text
+  const bySource = new Map(rawTasks.map((t) => [pageTitle(t) ?? tr.tasks[t.name], t]))
   const quests = rawTasks.map((t): Quest => {
+    const waits = src.story.quests[pageTitle(t) ?? '']
     const objectives: Objective[] = t.objectives.map(toObjective)
     const fromObjectives = objectives.flatMap((o) => o.maps)
     const fallback = t.maps?.length ? t.maps : t.map ? [typeof t.map === 'string' ? t.map : t.map.id] : []
@@ -176,9 +192,13 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
     const failedBy: string[] = t.failConditions
       .filter((f: Raw) => f.type === 'taskStatus' && f.status?.includes('complete'))
       .map((f: Raw) => taskSlug(f.task))
-    const variables: Raw[] = (t.otherRequirements ?? []).filter((q: Raw) => q.type === 'globalVariable')
+    const variables: Raw[] = (t.otherRequirements ?? []).filter((q: Raw) => QUEST_COUNT_TYPES.has(q.type))
     const counts = variables.filter((q) => src.loyalty.variables[q.variableId])
-      .map((q) => ({ ...src.loyalty.variables[q.variableId]!, count: q.value as number }))
+      .map((q) => ({
+        ...src.loyalty.variables[q.variableId]!,
+        count: q.value as number,
+        ...(q.quests && { among: q.quests.filter((id: string) => src.tasks.tasks[id]).map(taskSlug) as string[] }),
+      }))
     const traderReqs: Quest['traderReqs'] = t.traderRequirements.map((q: Raw) => ({
       trader: traderSlug(q.trader),
       kind: q.requirementType,
@@ -213,7 +233,8 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
       traderReqs,
       questCounts: counts.length ? counts : undefined,
       hiddenCondition: counts.length < variables.length || undefined,
-      notes: t.notes?.length ? t.notes : undefined,
+      notes: notesOf(t.notes, waits),
+      story: waits && { ...waits, text: storyText(waits.text) },
       objectives,
       failedBy: failedBy.length ? failedBy : undefined,
       fails: t.failConditions.map((f: Raw) => tr.tasks[f.description] ?? f.description),
@@ -235,6 +256,62 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
       },
     }
   })
+
+  const exists = (id: string) => Boolean(src.items.items[id] ?? src.tasks.questItems[id])
+  const mapSlug = (id: string): string => src.maps.maps[id].normalizedName
+  const toStep = ({ text, parent, auto, opens, before, items: list, questItem, requiredKeys, ...o }: RawStep): StoryStep => ({
+    ...toObjective({
+      ...o,
+      description: text,
+      items: list?.filter(exists).length ? list.filter(exists) : undefined,
+      questItem: questItem && exists(questItem) ? questItem : undefined,
+      requiredKeys: requiredKeys?.map((any) => any.filter(exists)).filter((any) => any.length),
+    }),
+    text: storyText(text),
+    ...(src.storyTexts && !src.storyTexts[text] && { foreign: true as const }),
+    parent,
+    auto,
+    opens: opens && { maps: opens.maps.map(mapSlug), traders: opens.traders.map(traderSlug) },
+    before,
+  })
+  const story = src.story.chapters.map((c): Chapter => ({
+    slug: c.slug,
+    name: storyText(c.name),
+    altName: meta.lang === 'en' ? src.storyAlt?.[c.name] ?? c.name : c.name,
+    wiki: c.wiki,
+    start: c.start.map(storyText),
+    after: c.after.filter((slug) => src.story.chapters.some((x) => x.slug === slug)),
+    groups: c.groups.map((g) => ({
+      ...g,
+      title: g.title && storyText(g.title),
+      condition: g.condition && storyText(g.condition),
+      steps: g.steps.map(toStep),
+    })),
+  }))
+
+  const openers = new Map(src.story.chapters.flatMap((c) => c.groups.flatMap((g) => g.steps)
+    .filter((s) => s.opens && !s.auto)
+    .flatMap((s) => s.opens!.maps.map((id) => [mapSlug(id), { chapter: c.slug, id: s.id }] as const))))
+  const questRef = (title: string | undefined) => {
+    const task = bySource.get(title ?? '')
+    return title ? { name: task ? tr.tasks[task.name] ?? task.name : title, ...(task && { slug: task.normalizedName as string }) } : undefined
+  }
+  /** What holds a map back, if anything. */
+  const accessOf = (map: Raw): MapAccess | undefined => {
+    const how = src.story.access[map.normalizedName]
+    // Night Factory opens with Factory.
+    const step = openers.get(map.normalizedName) ?? openers.get(MAP_VARIANTS[map.normalizedName] ?? '')
+    if (!how && !step) return undefined
+    return {
+      step,
+      quest: questRef(how?.quest),
+      transitQuest: questRef(how?.transitQuest),
+      transitChapter: how?.transitChapter,
+      transitOnly: how?.transitOnly,
+      from: hideVariants(Object.values<Raw>(src.maps.maps)
+        .filter((m) => m.transits?.some((t: Raw) => t.map === map.id)).map((m) => m.normalizedName)),
+    }
+  }
 
   const stationSlug = (id: string): string => {
     const station = src.hideout[id]
@@ -314,7 +391,10 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
     itemByName: (english) => optionalItem(itemIds.get(english)),
   }
 
-  const usedMaps = new Set(quests.flatMap((q) => [...q.maps, ...q.objectives.flatMap((o) => o.maps)]))
+  const usedMaps = new Set([
+    ...quests.flatMap((q) => [...q.maps, ...q.objectives.flatMap((o) => o.maps)]),
+    ...story.flatMap((c) => c.groups.flatMap((g) => g.steps.flatMap((s) => s.maps))),
+  ])
   const maps = Object.values<Raw>(src.maps.maps)
     .filter((m) => usedMaps.has(m.normalizedName))
     .map((m) => {
@@ -332,6 +412,7 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
         ...(!drawn.has(m.normalizedName) && { undrawn: true as const }),
         bosses: bossesOf(m).map((b) => ({ ...b, ...(drawn.has(m.normalizedName) && !placed.has(b.name) && { roams: true as const }) })),
         bossZones,
+        access: accessOf(m),
         accessKeys: (m.accessKeys ?? []).map(useItem),
         exits: exitsOf(m, exitContext),
       }
@@ -344,5 +425,5 @@ export function transform(src: Source, meta: Dataset['meta']): Dataset {
     || a.level - b.level
     || a.name.localeCompare(b.name, meta.lang, { numeric: true }))
 
-  return { meta, traders, maps, items, quests, hideout }
+  return { meta, traders, maps, items, quests, hideout, story }
 }

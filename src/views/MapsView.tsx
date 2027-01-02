@@ -1,6 +1,8 @@
 import { lazy, Suspense, useMemo } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { ItemChoice } from '../components/ItemRef.tsx'
+import { MapAccessNote, RailMap } from '../components/MapAccess.tsx'
+import { StepToggle } from '../components/StepToggle.tsx'
 import { DoneToggle, ObjectiveCount, QuestLink, QuestTags } from '../components/QuestBits.tsx'
 import { ParamSelect, SearchBox, StatusSelect, useStatusFilter } from '../components/Toolbar.tsx'
 import { ANY_MAP, filterQuests } from '../domain/filter.ts'
@@ -8,7 +10,8 @@ import { objectiveLabel } from '../domain/labels.ts'
 import { keyNeeds, questNeeds, sumNeeds } from '../domain/needs.ts'
 import { objectivesOn, spotsOn, type PlacedSpot } from '../domain/spots.ts'
 import { useI18n } from '../i18n/index.tsx'
-import { useMyQuests } from '../state/available.ts'
+import { asQuest, stepsOf } from '../domain/story.ts'
+import { useMyQuests, useStoryQuests } from '../state/available.ts'
 import { useData } from '../state/data.tsx'
 import { useMapHref, useParam, useQuestHref } from '../state/params.ts'
 import { useProgress } from '../state/progress.tsx'
@@ -22,15 +25,17 @@ const withoutObjective = (search: string) => {
 }
 
 export function MapsView() {
-  const { quests, maps, traders, traderBySlug, graph } = useData()
+  const { quests, maps, traders, traderBySlug, graph, story } = useData()
   const { progress } = useProgress()
   const mine = useMyQuests()
+  const chapters = useStoryQuests()
   const { t } = useI18n()
   const { search: query, state, key } = useLocation()
   const { get } = useParam()
   const search = get('q')
   const trader = get('marchand')
   const objectiveId = get('objectif')
+  const openQuest = get('quete')
   const navigate = useNavigate()
   const questHref = useQuestHref()
   const mapHref = useMapHref()
@@ -38,8 +43,8 @@ export function MapsView() {
   const current = useParams().carte ?? maps[0]!.slug
 
   const candidates = useMemo(
-    () => filterQuests(mine, { status, search, trader }, progress),
-    [mine, status, search, trader, progress],
+    () => filterQuests([...chapters, ...mine], { status, search, trader }, progress),
+    [chapters, mine, status, search, trader, progress],
   )
   const rail = [...maps, { slug: ANY_MAP, name: t.mapsView.anyMap }]
   const map = rail.find((m) => m.slug === current)
@@ -52,11 +57,17 @@ export function MapsView() {
     [candidates, current],
   )
   // The open quest stays on the map even when the filters hide it from the list.
-  const focused = graph.bySlug.get(get('quete'))
-    ?? (objectiveId ? quests.find((q) => q.objectives.some((o) => o.id === objectiveId)) : undefined)
+  const focused = useMemo(() => {
+    const asked = graph.bySlug.get(openQuest)
+    if (asked || !objectiveId) return asked
+    const step = story.flatMap(stepsOf).find((s) => s.id === objectiveId)
+    return [...chapters, ...quests].find((q) => q.objectives.some((o) => o.id === objectiveId))
+      // A step further on than the next ones.
+      ?? (step && asQuest(story.find((c) => stepsOf(c).includes(step))!, [step]))
+  }, [graph, openQuest, objectiveId, chapters, quests, story])
   const spots = useMemo<PlacedSpot[]>(() => {
     const shown = entries.map((e) => e.quest)
-    if (focused && !shown.includes(focused)) shown.push(focused)
+    if (focused && !shown.some((q) => q.slug === focused.slug)) shown.push(focused)
     return spotsOn(shown, current, progress)
   }, [entries, focused, current, progress])
   const unplaced = entries.flatMap((e) => e.objectives)
@@ -75,13 +86,14 @@ export function MapsView() {
             to={{ pathname: `/cartes/${m.slug}`, search: withoutObjective(query) }}
             aria-current={m.slug === current ? 'page' : undefined}
           >
-            <span className="rail-name">{m.name}</span>
+            <RailMap map={m} />
             <span className="rail-count">{candidates.filter((q) => objectivesOn(q, m.slug).length).length}</span>
           </Link>
         ))}
       </nav>
       <div className="content">
         <h1>{map?.name ?? t.mapsView.unknown}</h1>
+        {map && 'exits' in map && <MapAccessNote map={map} />}
         <div className="toolbar">
           <SearchBox placeholder={t.filters.searchQuest} />
           <ParamSelect label={t.filters.trader} param="marchand" options={[
@@ -151,19 +163,19 @@ export function MapsView() {
         <ul className="map-quests">
           {entries.map(({ quest, objectives }) => (
             <li key={quest.id}>
-              <DoneToggle quest={quest} />
+              {quest.chapter ? <span /> : <DoneToggle quest={quest} />}
               <div>
                 <p className="map-quest-head">
                   <QuestLink quest={quest} /> <QuestTags quest={quest} />
-                  <span className="muted">{traderBySlug.get(quest.trader)?.name}</span>
+                  <span className="muted">{quest.chapter ? t.story.title : traderBySlug.get(quest.trader)?.name}</span>
                 </p>
                 <ul className="map-objectives">
                   {objectives.map((o) => (
                     <li key={o.id}>
-                      <span className="objective-type">{objectiveLabel(t, o.type)}</span>
-                      <span>{o.text} <ObjectiveCount objective={o} />{o.optional && <span className="muted"> {t.mapsView.optional}</span>}
+                      {quest.chapter ? <StepToggle step={o} /> : <span className="objective-type">{objectiveLabel(t, o.type)}</span>}
+                      <span>{o.text} {!quest.chapter && <ObjectiveCount objective={o} />}{o.optional && <span className="muted"> {t.mapsView.optional}</span>}
                         {o.spots?.some((s) => s.map === current) && <>
-                          {' '}<Link className="on-map" {...mapHref(quest.slug, o, current)}>{t.sheet.onMap}</Link>
+                          {' '}<Link className="on-map" {...mapHref(quest.chapter ? null : quest.slug, o, current)}>{t.sheet.onMap}</Link>
                         </>}
                       </span>
                     </li>

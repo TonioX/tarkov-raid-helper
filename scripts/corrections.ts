@@ -91,6 +91,29 @@ export interface Index {
   item: (title: string) => { ids: string[]; quest: boolean } | undefined
 }
 
+type Found = { ids: string[]; quest: boolean }
+
+/** Items and quest items by English name, else by wiki page. */
+export function itemIndex(items: Raw, itemNames: Record<string, string>, questItems: Raw, questNames: Record<string, string>): Index['item'] {
+  const [byName, byPage] = [new Map<string, Found>(), new Map<string, Found>()]
+  const register = (into: Map<string, Found>, key: string | null | undefined, id: string, quest: boolean) => {
+    if (!key) return
+    const found = into.get(key)
+    if (!found) into.set(key, { ids: [id], quest })
+    else if (found.quest === quest) found.ids.push(id)
+  }
+  for (const [list, names, quest] of [[items, itemNames, false], [questItems, questNames, true]] as const) {
+    for (const i of Object.values<Raw>(list)) {
+      if (i.types?.includes('preset')) continue
+      register(byName, names[i.name], i.id, quest)
+      register(byPage, pageTitle(i), i.id, quest)
+    }
+  }
+  // The source's order changes from one download to the next.
+  for (const found of [...byName.values(), ...byPage.values()]) found.ids.sort()
+  return (title) => byName.get(title) ?? byPage.get(title)
+}
+
 /** Maps named by a text, leaving out the ones it only points to ("the Woods transit on Reserve"). */
 export function mapsIn(text: string, maps: Index['maps']): string[] {
   let rest = plain(text).replace(/(\bto) (?=[A-Z])[^(,]*(?=\(|,|$)/, (all) => (/\btransit from\b/i.test(text) ? '' : all))
@@ -117,7 +140,7 @@ export function likeness(a: string, b: string, maps: Index['maps']): number {
 }
 
 /** Best pairs first, each line and each objective used once. */
-function pairs<A, B>(left: A[], right: B[], score: (a: A, b: B) => number, least: number): Map<A, B> {
+export function pairs<A, B>(left: A[], right: B[], score: (a: A, b: B) => number, least: number): Map<A, B> {
   const all = left.flatMap((a) => right.map((b) => ({ a, b, s: score(a, b) }))).filter((p) => p.s >= least)
     .sort((p, q) => q.s - p.s)
   const out = new Map<A, B>()
@@ -184,7 +207,7 @@ export function outdatedTwins(twins: Raw[], page: string, en: Record<string, str
   return twins.some(agrees) ? twins.filter((t) => !agrees(t)).map((t) => t.id) : []
 }
 
-const typeOf = (text: string, item?: { quest: boolean }): string => {
+export const typeOf = (text: string, item?: { quest: boolean }): string => {
   if (/^(Eliminate|Locate and neutralize)\b/.test(text)) return 'shoot'
   if (/^Hand over\b/.test(text)) return item?.quest ? 'giveQuestItem' : 'giveItem'
   if (/^(Find|Obtain)\b/.test(text)) return item?.quest ? 'findQuestItem' : 'findItem'

@@ -11,6 +11,7 @@
     "layouts": "node scripts/build-layouts.ts",
     "loyalty": "node scripts/build-loyalty.ts",
     "maps": "node scripts/build-maps.ts",
+    "story": "node scripts/build-story.ts",
     "test": "node scripts/test.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",

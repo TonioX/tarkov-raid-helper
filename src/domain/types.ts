@@ -15,6 +15,8 @@ export interface GameMap {
   bosses: Array<{ name: string; chance: number; image: string; /** Not tied to any place we know of. */ roams?: true }>
   /** Empty until the map is drawn. */
   bossZones: BossZone[]
+  /** Absent when it is open from the start. */
+  access?: MapAccess
   /** Items needed to enter. */
   accessKeys: string[]
   /** Empty until the map is drawn. */
@@ -146,11 +148,15 @@ export interface Quest {
   requires: Array<{ quest: string; status: PrereqStatus[] }>
   traderReqs: Array<{ trader: string; kind: string; op: string; value: number }>
   /** Quests to complete first among those a trader gives at one loyalty level. */
-  questCounts?: Array<{ trader: string; level: number; count: number }>
+  questCounts?: Array<{ trader: string; level: number; count: number; /** The quests that count, when the source lists them. */ among?: string[] }>
   /** The game checks an internal variable that could not be identified. */
   hiddenCondition?: true
   /** Conditions only known as a sentence, in English. */
   notes?: string[]
+  /** Story step to reach first. Without `step`, the site cannot check it. */
+  story?: { chapter: string; step?: string; text: string }
+  /** Slug of the story chapter this stands for, with the steps at hand. */
+  chapter?: string
   objectives: Objective[]
   /** Quests whose completion makes this one fail. */
   failedBy?: string[]
@@ -176,6 +182,59 @@ export interface Station {
   levels: StationLevel[]
 }
 
+export type Ending = 'savior' | 'debtor' | 'survivor' | 'fallen'
+
+/** One step of the story. */
+export interface StoryStep extends Objective {
+  /** The step this one details. A step with mandatory details is done when they are. */
+  parent?: string
+  /** Done by every player during the tutorial. */
+  auto?: true
+  /** What it unlocks: maps of the location screen, traders. */
+  opens?: { maps: string[]; traders: string[] }
+  /** Steps that necessarily come before, for the ones that unlock something. */
+  before?: string[]
+  /** Text only known in English. */
+  foreign?: true
+}
+export interface StoryGroup {
+  title?: string
+  condition?: string
+  /** Only for the players who made that choice. */
+  branch?: true
+  /** Endings it leads to. Absent: all of them. */
+  endings?: Ending[]
+  steps: StoryStep[]
+}
+export interface Chapter {
+  slug: string
+  name: string
+  altName: string
+  wiki: string
+  /** How to start it. */
+  start: string[]
+  /** Chapters to finish first. */
+  after: string[]
+  groups: StoryGroup[]
+}
+
+export interface QuestRef { name: string; slug?: string }
+
+/** How a map is reached when the story or a quest holds it back. */
+export interface MapAccess {
+  /** Story step that adds it to the location screen. */
+  step?: { chapter: string; id: string }
+  /** Quest that does. `slug` is absent when the site does not have it. */
+  quest?: QuestRef
+  /** What opens the transit, before that. */
+  transitQuest?: QuestRef
+  transitChapter?: string
+  /** Never in the location screen. */
+  transitOnly?: true
+  /** Maps with a transit to this one. */
+  from: string[]
+}
+
 export interface Dataset {
   meta: { gameMode: string; lang: string; sourceUpdatedAt: string | null; generatedAt: string }
   traders: Trader[]
@@ -185,4 +244,6 @@ export interface Dataset {
   quests: Quest[]
   /** Hideout stations, by name. */
   hideout: Station[]
+  /** Story chapters, in order. */
+  story: Chapter[]
 }

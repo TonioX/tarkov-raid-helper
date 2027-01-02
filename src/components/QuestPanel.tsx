@@ -1,10 +1,11 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { hasCount, hasLevel, hasMet, hasQuest, hasTrader, isExcluded, isLocked } from '../domain/availability.ts'
+import { hasCount, hasLevel, hasMet, hasQuest, hasStory, hasTrader, isExcluded, isLocked, isMapOpen } from '../domain/availability.ts'
 import { statusOf, type Status } from '../domain/filter.ts'
 import { requiredCompletions } from '../domain/graph.ts'
 import { compare, objectiveLabel, prereqLabel, statLabel } from '../domain/labels.ts'
 import { keyNeeds } from '../domain/needs.ts'
+import { chapterState, stepsOf } from '../domain/story.ts'
 import type { Objective, Quest } from '../domain/types.ts'
 import { useI18n, type Messages } from '../i18n/index.tsx'
 import { useSituation } from '../state/available.ts'
@@ -12,6 +13,7 @@ import { useData } from '../state/data.tsx'
 import { useMapHref, useQuestHref } from '../state/params.ts'
 import { useProgress } from '../state/progress.tsx'
 import { ItemChoice, ItemIcon, ItemName } from './ItemRef.tsx'
+import { MapAccessNote } from './MapAccess.tsx'
 import { EnglishName, MapNames, ObjectiveCount, QuestLink, QuestTags } from './QuestBits.tsx'
 import { Segmented } from './Segmented.tsx'
 
@@ -105,15 +107,20 @@ function Availability({ quest }: { quest: Quest }) {
 }
 
 function Prerequisites({ quest }: { quest: Quest }) {
-  const { graph, traderBySlug } = useData()
+  const { graph, traderBySlug, story } = useData()
   const { t } = useI18n()
-  const { progress, setStatus } = useProgress()
+  const { progress, setStatus, story: marks } = useProgress()
   const now = useSituation()
+  // Only worth a line while the story still hides the trader.
+  const host = now.story.traders.has(quest.trader)
+    ? story.find((c) => stepsOf(c).some((s) => s.opens?.traders.includes(quest.trader))) : undefined
+  const waited = quest.story && story.find((c) => c.slug === quest.story!.chapter)
+  const followed = waited && chapterState(waited, marks).followed
   const missing = [...requiredCompletions(graph, quest.slug)]
     .map((slug) => graph.bySlug.get(slug)!)
     .filter((q) => statusOf(progress, q) !== 'done')
   const unlockers = graph.traderUnlocks.get(quest.trader) ?? []
-  const free = !unlockers.length && !quest.requires.length && !quest.traderReqs.length && !quest.hiddenCondition && !quest.notes && !quest.level
+  const free = !unlockers.length && !quest.requires.length && !quest.traderReqs.length && !quest.hiddenCondition && !quest.notes && !quest.level && !host && !waited
   return (
     <Section title={t.sheet.prerequisites}>
       {free && <p className="muted">{t.sheet.noPrerequisite}</p>}
@@ -122,6 +129,16 @@ function Prerequisites({ quest }: { quest: Quest }) {
           <Requirement met={hasMet(now, quest.trader)}>
             {t.sheet.unlockedBy(traderBySlug.get(quest.trader)?.name ?? quest.trader)}{' '}
             {unlockers.map((q, i) => <span key={q.id}>{i > 0 && t.or}<QuestLink quest={q} /></span>)}
+          </Requirement>
+        )}
+        {host && (
+          <Requirement met={hasMet(now, quest.trader)}>
+            {t.sheet.unlockedBy(traderBySlug.get(quest.trader)?.name ?? quest.trader)} <Link to={`/histoire/${host.slug}`}>{t.story.chapter(host.name)}</Link>
+          </Requirement>
+        )}
+        {waited && quest.story!.step && followed && (
+          <Requirement met={hasStory(now, quest)}>
+            <Link to={`/histoire/${waited.slug}`}>{t.story.chapter(waited.name)}</Link>{t.colon}{quest.story!.text}
           </Requirement>
         )}
         {quest.level > 0 && <Requirement met={hasLevel(now, quest)}>{t.levelTitle(quest.level)}</Requirement>}
@@ -145,6 +162,11 @@ function Prerequisites({ quest }: { quest: Quest }) {
           )
         })}
       </ul>
+      {waited && !(quest.story!.step && followed) && (
+        <p className="hint">
+          <Link to={`/histoire/${waited.slug}`}>{t.story.chapter(waited.name)}</Link>{t.colon}{quest.story!.text}. {quest.story!.step ? t.story.untracked : t.story.uncheckable}
+        </p>
+      )}
       {quest.notes && (
         <div className="warning">
           {t.sheet.notes}
@@ -203,7 +225,8 @@ function RewardList({ quest }: { quest: Quest }) {
 }
 
 export function QuestPanel({ slug }: { slug: string }) {
-  const { graph, traderBySlug } = useData()
+  const { graph, traderBySlug, mapBySlug } = useData()
+  const now = useSituation()
   const { t } = useI18n()
   const { progress, setStatus } = useProgress()
   const href = useQuestHref()
@@ -240,6 +263,7 @@ export function QuestPanel({ slug }: { slug: string }) {
 
   const keys = keyNeeds([{ quest, objectives: quest.objectives }])
   const unlocks = graph.unlocks.get(slug) ?? []
+  const closed = statusOf(progress, quest) === 'done' ? [] : quest.maps.flatMap((m) => mapBySlug.get(m) ?? []).filter((m) => !isMapOpen(now, m))
 
   return (
     <aside className="panel" ref={panel} tabIndex={-1} aria-label={`${t.sheet.label}, ${quest.name}`}>
@@ -261,6 +285,7 @@ export function QuestPanel({ slug }: { slug: string }) {
         {' · '}<MapNames slugs={quest.maps} /> <QuestTags quest={quest} />
       </p>
       <Availability quest={quest} />
+      {closed.map((m) => <MapAccessNote key={m.slug} map={m} named />)}
       <p className="panel-links">
         <Link to={{ pathname: '/arbre', search: `chaine=${slug}&quete=${slug}` }}>{t.sheet.chain}</Link>
         {quest.wiki && <a href={quest.wiki} target="_blank" rel="noreferrer">{t.sheet.wiki}</a>}

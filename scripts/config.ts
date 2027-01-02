@@ -10,11 +10,19 @@ export const gearOutputFor = (lang: string) => `public/data/gear.${lang}.json`
 /** Meaning of the source's opaque variables, written by build-loyalty.ts. */
 export const LOYALTY_FILE = 'scripts/loyalty.json'
 
+/** Both names the source has used for "so many quests completed among these". The second one lists them. */
+export const QUEST_COUNT_TYPES = new Set(['globalVariable', 'questPool'])
+
 /** Our corrections of the source, written by build-corrections.ts. */
 export const CORRECTIONS_FILE = 'scripts/corrections.json'
 /** TarkovTracker's public data: its own repository, then the last public copy (MIT). */
 export const TRACKER_URLS = ['tarkovtracker-org/tarkov-data-overlay', 'miwidot/stammtisch-tracker-overlay']
   .map((repo) => `https://raw.githubusercontent.com/${repo}/main/dist/overlay.json`)
+
+/** Story chapters, written by build-story.ts. */
+export const STORY_FILE = 'scripts/story.json'
+/** Their French texts, written by hand: no source has them. English sentence -> French. */
+export const STORY_FR_FILE = 'scripts/story.fr.json'
 
 /** Drawings of the maps and where they lie, written by build-maps.ts. */
 export const GEOMETRY_FILE = 'src/data/map-geometry.json'

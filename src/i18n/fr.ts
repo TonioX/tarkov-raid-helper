@@ -1,11 +1,13 @@
 import type { Slot } from '../domain/gear.ts'
 import type { HideoutUse, NeedKind } from '../domain/needs.ts'
-import type { PrereqStatus } from '../domain/types.ts'
+import type { Ending, PrereqStatus } from '../domain/types.ts'
 
 const format = new Intl.NumberFormat('fr-FR')
 const n = (value: number) => format.format(value)
 const percent = (share: number) => `${Math.round(share * 100)} %`
 const count = (value: number, one: string, many = `${one}s`) => `${n(value)} ${value < 2 ? one : many}`
+
+const either = (names: string[]) => [names.slice(0, -1).join(', '), names.at(-1)].filter(Boolean).join(' ou ')
 
 const duration = (seconds: number) => {
   const minutes = Math.round(seconds / 60)
@@ -24,7 +26,7 @@ export const fr = {
   faction: 'Faction',
   allFactions: 'Toutes',
   viewsLabel: 'Vues',
-  views: { quests: 'Quêtes', tree: 'Arbre', maps: 'Cartes', raid: 'Raid', gear: 'Équipement', weapon: 'Arme', items: 'Objets' },
+  views: { quests: 'Quêtes', story: 'Histoire', tree: 'Arbre', maps: 'Cartes', raid: 'Raid', gear: 'Équipement', weapon: 'Arme', items: 'Objets' },
   footer: (quests: number) => `${count(quests, 'quête')} PvE, données `,
   footerDate: (date: string) => ` du ${date}. Site non affilié à Battlestate Games.`,
   loading: 'Chargement…',
@@ -47,8 +49,8 @@ export const fr = {
     open: 'Sauvegarde',
     title: 'Sauvegarder ma progression',
     current: 'Actuellement :',
-    summary: (done: number, active: number, level: number, faction: string | null, hideout: number | null, stock: number | null) =>
-      `${count(done, 'quête terminée', 'quêtes terminées')}, ${n(active)} en cours, niveau ${level}${faction ? `, ${faction}` : ''}${hideout === null ? '' : `, ${count(hideout, 'niveau', 'niveaux')} de planque`}${stock === null ? '' : `, ${count(stock, 'objet')} en stock`}.`,
+    summary: (done: number, active: number, level: number, faction: string | null, hideout: number | null, stock: number | null, story: number | null) =>
+      `${count(done, 'quête terminée', 'quêtes terminées')}, ${n(active)} en cours, niveau ${level}${faction ? `, ${faction}` : ''}${hideout === null ? '' : `, ${count(hideout, 'niveau', 'niveaux')} de planque`}${stock === null ? '' : `, ${count(stock, 'objet')} en stock`}${story === null ? '' : `, ${count(story, 'étape')} d’histoire`}.`,
     help: 'Ta progression reste dans ce navigateur. Exporte-la pour la garder ou la reprendre sur un autre appareil.',
     export: 'Exporter',
     import: 'Importer un fichier',
@@ -57,6 +59,7 @@ export const fr = {
     replaceWarning: 'Tes données actuelles seront remplacées par celles du fichier.',
     keepsHideout: 'Il ne contient pas la planque : la tienne est gardée.',
     keepsStock: 'Il ne contient pas les objets en stock : les tiens sont gardés.',
+    keepsStory: 'Il ne contient pas l’histoire : la tienne est gardée.',
     replace: 'Remplacer',
     cancel: 'Annuler',
     imported: 'Progression importée.',
@@ -160,6 +163,7 @@ export const fr = {
   compare: { min: 'min.', max: 'max.' },
   prereq: { complete: 'terminée', active: 'en cours', failed: 'échouée' } as Record<PrereqStatus, string>,
   or: ' ou ',
+  colon: ' : ',
 
   objective: {
     visit: 'Repérer',
@@ -213,9 +217,10 @@ export const fr = {
     sortQuantity: 'Quantité',
     sortName: 'Nom',
     source: 'Besoins',
-    sources: { all: 'Tout', quests: 'Quêtes', hideout: 'Planque' },
+    sources: { all: 'Tout', quests: 'Quêtes', story: 'Histoire', hideout: 'Planque' },
     scopes: {
-      all: 'pour les quêtes non terminées et les niveaux de planque à construire.',
+      all: 'pour les quêtes non terminées, l’histoire et les niveaux de planque à construire.',
+      story: 'pour les étapes d’histoire restantes. Une branche ne compte qu’une fois commencée.',
       quests: 'pour les quêtes non terminées, objectifs facultatifs exclus.',
       hideout: 'pour les niveaux de planque à construire.',
     },
@@ -315,6 +320,51 @@ export const fr = {
     wanders: 'Change de carte toutes les quelques heures',
     roaming: (list: Array<{ name: string; chance: number }>) =>
       `Boss sans lieu fixe connu : ${list.map((b) => `${b.name} (${percent(b.chance)})`).join(', ')}.`,
+  },
+
+  access: {
+    open: 'Ouverte',
+    closed: 'Carte fermée',
+    byStep: 'Pas encore ouverte dans ton histoire. À faire dans',
+    byQuest: 'Choix direct de la carte après la quête',
+    untracked: '(absente du site)',
+    transitOnly: (from: string[]) => `Accessible seulement par transit${from.length ? `, depuis ${either(from)}` : ''}.`,
+    meanwhile: (from: string[]) => `Avant cela, par transit depuis ${either(from)}`,
+    afterQuest: 'après la quête',
+    afterChapter: 'pendant le chapitre',
+  },
+
+  story: {
+    title: 'Histoire',
+    chapters: 'Chapitres',
+    chapter: (name: string) => `Histoire, ${name}`,
+    unknown: 'Chapitre inconnu',
+    start: 'Comment le démarrer',
+    after: 'Fait suite à',
+    follow: 'Je suis sur ce chapitre',
+    unfollow: 'Ne plus suivre',
+    followHelp: 'Les prochaines étapes d’un chapitre suivi apparaissent dans Cartes et Raid.',
+    notFollowed: 'Pas encore suivi',
+    progress: (done: number, total: number) => `${n(done)} sur ${count(total, 'étape')}`,
+    finished: 'Chapitre terminé',
+    auto: 'Fait pendant le tutoriel',
+    markStep: (step: string) => `Étape faite : ${step}`,
+    upTo: (v: number) => `Tout cocher jusqu’ici (${n(v)})`,
+    ticked: (v: number) => `${count(v, 'étape cochée', 'étapes cochées')}.`,
+    opens: (names: string[]) => `Ouvre : ${names.join(', ')}`,
+    maps: 'Mes cartes',
+    mapsHelp: 'Une carte déjà ouverte en jeu ? « Je l’ai » coche ce qu’il fallait faire pour l’obtenir.',
+    mapsUnknown: 'Indique les cartes que tu as déjà. Tant que rien n’est coché, le site les considère toutes ouvertes.',
+    have: 'Je l’ai',
+    haveMap: (map: string) => `J’ai déjà ${map}`,
+    aside: 'Ne compte que si c’est ton cas : coche une étape pour suivre cette branche.',
+    aim: 'Fin visée',
+    noAim: 'Pas encore choisie',
+    endings: { savior: 'Sauveur', debtor: 'Débiteur', survivor: 'Survivant', fallen: 'Déchu' } as Record<Ending, string>,
+    leadsTo: (endings: string[]) => `${endings.length > 1 ? 'Fins' : 'Fin'} : ${endings.join(', ')}`,
+    discarded: (v: number) => (v < 2 ? '1 branche masquée : elle mène à une autre fin.' : `${n(v)} branches masquées : elles mènent à une autre fin.`),
+    untracked: 'Coche tes étapes dans Histoire pour que le site en tienne compte.',
+    uncheckable: 'À vérifier en jeu.',
   },
 
   raid: {

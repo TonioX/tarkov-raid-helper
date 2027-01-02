@@ -659,19 +659,20 @@ describe('backup', () => {
     availableOnly: true,
     hideout: { vents: 2 },
     stock: { x: { raid: 1, other: 4 } },
+    story: { s1: true },
   }
   const now = new Date('2026-12-24T12:00:00Z')
 
   it('restores what was exported', () => {
     expect(fromFile(toFile(saved, now), new Set(['a', 'b']))).toEqual({
-      saved: { progress: saved.progress, faction: 'USEC', profile: saved.profile, hideout: { vents: 2 }, stock: saved.stock }, exportedAt: now, unknown: 0,
+      saved: { progress: saved.progress, faction: 'USEC', profile: saved.profile, hideout: { vents: 2 }, stock: saved.stock, story: { s1: true } }, exportedAt: now, unknown: 0,
     })
   })
-  it('accepts a file made before the hideout and the stock, without wiping them', () => {
-    const { hideout: _, stock: __, ...old } = JSON.parse(toFile(saved, now))
+  it('accepts a file made before the hideout, the stock and the story, without wiping them', () => {
+    const { hideout: _, stock: __, story: ___, ...old } = JSON.parse(toFile(saved, now))
     const read = fromFile(JSON.stringify(old), new Set(['a', 'b']))
     expect(read).toMatchObject({ saved: { faction: 'USEC' } })
-    expect(typeof read === 'object' && ('hideout' in read.saved || 'stock' in read.saved)).toBe(false)
+    expect(typeof read === 'object' && ('hideout' in read.saved || 'stock' in read.saved || 'story' in read.saved)).toBe(false)
   })
   it('skips and counts quests that no longer exist', () => {
     expect(fromFile(toFile(saved, now), new Set(['a']))).toMatchObject({ saved: { progress: { a: 'done' } }, unknown: 1 })
@@ -685,7 +686,7 @@ describe('backup', () => {
   it('cleans damaged values', () => {
     expect(sanitize({ progress: { a: 'done', b: 'hacked', c: 1 }, faction: 'X', profile: { level: 999, loyalty: { p: '4', q: 2 } } }))
       .toEqual({
-        progress: { a: 'done' }, faction: 'all', profile: { level: 1, loyalty: { q: 2 }, reputation: {} }, availableOnly: false, hideout: {}, stock: {},
+        progress: { a: 'done' }, faction: 'all', profile: { level: 1, loyalty: { q: 2 }, reputation: {} }, availableOnly: false, hideout: {}, stock: {}, story: {},
       })
   })
 })

@@ -5,7 +5,7 @@
    Run it before build-data.ts, which applies the file. */
 import { readFile, writeFile } from 'node:fs/promises'
 import { API, CORRECTIONS_FILE, GAME_MODE, LOYALTY_FILE, MAX_ADDED, TRACKER_URLS } from './config.ts'
-import { compare, NO_CORRECTIONS, outdatedTwins, questsFromWiki, type Corrections, type Index } from './corrections.ts'
+import { compare, itemIndex, NO_CORRECTIONS, outdatedTwins, questsFromWiki, type Corrections, type Index } from './corrections.ts'
 import { field, getJson, isHistorical, linksOf, listedTitles, pageTitle, section, wikiPages } from './wiki.ts'
 
 type Raw = any
@@ -55,24 +55,7 @@ const isMissing = (title: string): boolean => {
 const missing = [...listed].filter(isMissing).map((title) => ({ title: pages.get(title)!.title, page: pages.get(title)!.text }))
 if (missing.length > MAX_ADDED) throw new Error(`${missing.length} quêtes manquantes selon le wiki : trop pour être vrai, fichier non modifié.`)
 
-type Found = { ids: string[]; quest: boolean }
-const [byItemName, byItemPage] = [new Map<string, Found>(), new Map<string, Found>()]
-const register = (into: Map<string, Found>, key: string | null | undefined, id: string, quest: boolean) => {
-  if (!key) return
-  const found = into.get(key)
-  if (!found) into.set(key, { ids: [id], quest })
-  else if (found.quest === quest) found.ids.push(id)
-}
-for (const [list, names, quest] of [[items.items, enItems, false], [source.questItems, en, true]] as const) {
-  for (const i of Object.values<Raw>(list)) {
-    if (i.types?.includes('preset')) continue
-    register(byItemName, names[i.name], i.id, quest)
-    register(byItemPage, pageTitle(i), i.id, quest)
-  }
-}
-// The source's order changes from one download to the next.
-for (const found of [...byItemName.values(), ...byItemPage.values()]) found.ids.sort()
-const itemOf = (title: string) => byItemName.get(title) ?? byItemPage.get(title)
+const itemOf = itemIndex(items.items, enItems, source.questItems, en)
 // The wiki links some items by an older name.
 const links = missing.flatMap(({ page }) => [...section(page, 'Objectives'), ...section(page, 'Rewards')].flatMap(linksOf))
 const renamed = await wikiPages(links.filter((l) => !itemOf(l)))

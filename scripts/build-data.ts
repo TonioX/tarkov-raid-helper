@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { findCycle } from '../src/domain/graph.ts'
-import { API, ARSENAL_OUTPUT, arsenalNamesFor, CORRECTIONS_FILE, EXITS_FILE, GAME_MODE, GEOMETRY_FILE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_STATIONS, MIN_WEAPONS, outputFor, PLACES_FILE } from './config.ts'
+import { API, ARSENAL_OUTPUT, arsenalNamesFor, CORRECTIONS_FILE, EXITS_FILE, GAME_MODE, GEOMETRY_FILE, gearOutputFor, LANGS, LAYOUTS_FILE, LOYALTY_FILE, MIN_GEAR, MIN_QUESTS, MIN_STATIONS, MIN_WEAPONS, outputFor, PLACES_FILE, STORY_FILE, STORY_FR_FILE } from './config.ts'
 import { arsenalData } from './arsenal.ts'
 import { withCorrections } from './corrections.ts'
 import { gearData } from './gear.ts'
@@ -44,6 +44,8 @@ const { tasks, items } = withoutRetired(
 const layouts = JSON.parse(await readFile(LAYOUTS_FILE, 'utf8'))
 const geometry = JSON.parse(await readFile(GEOMETRY_FILE, 'utf8'))
 const exits = JSON.parse(await readFile(EXITS_FILE, 'utf8'))
+const story = JSON.parse(await readFile(STORY_FILE, 'utf8'))
+const french = JSON.parse(await readFile(STORY_FR_FILE, 'utf8'))
 const [, , mapsEn, itemsEn] = byLang.get('en')!
 const generatedAt = new Date().toISOString()
 
@@ -51,7 +53,8 @@ const datasets = LANGS.map(({ lang, alt }) => {
   const [trTasks, trTraders, trMaps, trItems, trHideout] = byLang.get(lang)!
   return transform(
     {
-      tasks, traders, maps, items, hideout, loyalty, geometry, exits,
+      tasks, traders, maps, items, hideout, loyalty, geometry, exits, story,
+      ...(lang === 'fr' ? { storyTexts: french } : { storyAlt: french }),
       tr: { tasks: trTasks, tasksAlt: byLang.get(alt)![0], traders: trTraders, maps: trMaps, items: trItems, hideout: trHideout, mapsEn, itemsEn },
     },
     { gameMode: GAME_MODE, lang, sourceUpdatedAt, generatedAt },
@@ -100,7 +103,7 @@ if (arsenal.weapons.length < MIN_WEAPONS) {
 
 for (const dataset of datasets) {
   await save(outputFor(dataset.meta.lang), dataset,
-    `${dataset.quests.length} quêtes, ${dataset.maps.length} cartes, ${dataset.hideout.length} installations, ${Object.keys(dataset.items).length} objets`)
+    `${dataset.quests.length} quêtes, ${dataset.maps.length} cartes, ${dataset.hideout.length} installations, ${Object.keys(dataset.items).length} objets, ${dataset.story.length} chapitres`)
 }
 for (const { lang, gear } of stocks) {
   await save(gearOutputFor(lang), gear, `${gear.items.length} équipements en vente`)
@@ -116,6 +119,9 @@ const allPlaces = `${JSON.stringify(places)}\n`
 if (knownPlaces.trim() !== allPlaces.trim()) await writeFile(PLACES_FILE, allPlaces)
 const given = countPlaces(rememberPlaces({}, allTasks.tasks))
 console.log(`Emplacements d’objets de quête : ${countPlaces(places)} connus, ${given} donnés par la source aujourd’hui`)
+
+const foreign = new Set(datasets[0]!.story.flatMap((c) => c.groups.flatMap((g) => g.steps.filter((s) => s.foreign).map((s) => s.text))))
+if (foreign.size) console.warn(`${foreign.size} étapes de l’histoire sans texte français, à ajouter dans ${STORY_FR_FILE} :\n  ${[...foreign].join('\n  ')}`)
 
 const unexplained = datasets[0]!.quests.filter((q) => q.hiddenCondition).length
 if (unexplained) console.warn(`${unexplained} quêtes ont une condition inexpliquée : lance "npm run loyalty", puis "npm run data".`)

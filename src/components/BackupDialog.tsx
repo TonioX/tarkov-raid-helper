@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { countProgress, fromFile, toFile, type Backup, type Import, type ImportError } from '../domain/save.ts'
 import { countLevels } from '../domain/hideout.ts'
+import { countStory } from '../domain/story.ts'
 import { useI18n } from '../i18n/index.tsx'
 import { useData } from '../state/data.tsx'
 import { useProgress } from '../state/progress.tsx'
@@ -10,8 +11,8 @@ type Outcome = { kind: 'error'; error: ImportError } | { kind: 'done' } | null
 export function BackupDialog() {
   const { t } = useI18n()
   const b = t.backup
-  const { quests, hideout: stations } = useData()
-  const { progress, faction, profile, availableOnly, hideout, stock, restore } = useProgress()
+  const { quests, hideout: stations, story: chapters } = useData()
+  const { progress, faction, profile, availableOnly, hideout, stock, story, restore } = useProgress()
   const dialog = useRef<HTMLDialogElement>(null)
   const [pending, setPending] = useState<Import | null>(null)
   const [outcome, setOutcome] = useState<Outcome>(null)
@@ -20,13 +21,14 @@ export function BackupDialog() {
     const { done, active } = countProgress(s.progress)
     return b.summary(done, active, s.profile.level, s.faction === 'all' ? null : s.faction,
       s.hideout ? countLevels(stations, s.hideout).built : null,
-      s.stock ? Object.keys(s.stock).length : null)
+      s.stock ? Object.keys(s.stock).length : null,
+      s.story ? countStory(chapters, s.story) : null)
   }
 
   const save = () => {
     const now = new Date()
     const url = URL.createObjectURL(new Blob(
-      [toFile({ progress, faction, profile, availableOnly, hideout, stock }, now)], { type: 'application/json' },
+      [toFile({ progress, faction, profile, availableOnly, hideout, stock, story }, now)], { type: 'application/json' },
     ))
     const link = document.createElement('a')
     link.href = url
@@ -58,7 +60,7 @@ export function BackupDialog() {
       }}>{b.open}</button>
       <dialog ref={dialog} className="backup" aria-labelledby="backup-title">
         <h2 id="backup-title">{b.title}</h2>
-        <p>{b.current} {summary({ progress, faction, profile, hideout, stock })}</p>
+        <p>{b.current} {summary({ progress, faction, profile, hideout, stock, story })}</p>
 
         {pending ? (
           <div className="backup-confirm" role="alert">
@@ -67,7 +69,7 @@ export function BackupDialog() {
               {summary(pending.saved)}
             </p>
             {pending.unknown > 0 && <p className="hint">{b.unknown(pending.unknown)}</p>}
-            <p className="warning">{b.replaceWarning}{pending.saved.hideout ? '' : ` ${b.keepsHideout}`}{pending.saved.stock ? '' : ` ${b.keepsStock}`}</p>
+            <p className="warning">{b.replaceWarning}{pending.saved.hideout ? '' : ` ${b.keepsHideout}`}{pending.saved.stock ? '' : ` ${b.keepsStock}`}{pending.saved.story ? '' : ` ${b.keepsStory}`}</p>
             <div className="backup-actions">
               <button className="button" onClick={() => setPending(null)}>{b.cancel}</button>
               <button className="button is-primary" onClick={() => {

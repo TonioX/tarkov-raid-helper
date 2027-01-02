@@ -17,7 +17,9 @@ export interface QuestFilter {
 export const normalize = (text: string): string =>
   text.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’]/g, "'").toLowerCase().trim()
 
-export const statusOf = (progress: Progress, quest: Quest): Status => progress[quest.id] ?? 'todo'
+export const statusOf = (progress: Progress, quest: Quest): Status =>
+  // A chapter only shows up as a quest while it is being played.
+  quest.chapter ? 'active' : progress[quest.id] ?? 'todo'
 
 export const forFaction = (quests: Quest[], faction: FactionChoice): Quest[] =>
   faction === 'all' ? quests : quests.filter((q) => q.faction === 'Any' || q.faction === faction)

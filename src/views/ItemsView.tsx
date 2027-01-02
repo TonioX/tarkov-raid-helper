@@ -9,6 +9,7 @@ import { normalize, statusOf } from '../domain/filter.ts'
 import { hideoutNeeds, nextLevel } from '../domain/hideout.ts'
 import { questNeeds, sumNeeds, type HideoutUse, type Need as AnyNeed, type NeedKind, type NeedUse } from '../domain/needs.ts'
 import { heldFor, missingOf } from '../domain/stock.ts'
+import { asQuests, chapterState } from '../domain/story.ts'
 import { useI18n } from '../i18n/index.tsx'
 import { useMyQuests, useSituation } from '../state/available.ts'
 import { useData } from '../state/data.tsx'
@@ -21,7 +22,7 @@ const USES_SHOWN = 5
 
 type Need = AnyNeed<NeedUse | HideoutUse>
 
-const SOURCES = { all: '', quests: 'quetes', hideout: 'planque' } as const
+const SOURCES = { all: '', quests: 'quetes', story: 'histoire', hideout: 'planque' } as const
 type Source = keyof typeof SOURCES
 
 /** Quests and hideout levels asking for the item. */
@@ -66,35 +67,40 @@ function NeedRow({ need }: { need: Need }) {
 }
 
 export function ItemsView() {
-  const { items, traders, hideout: stations } = useData()
-  const { progress, faction, hideout, availableOnly, stock } = useProgress()
+  const { items, traders, hideout: stations, story: chapters } = useData()
+  const { progress, faction, hideout, availableOnly, stock, story } = useProgress()
   const now = useSituation()
   const mine = useMyQuests()
   const { lang, t } = useI18n()
   const { get, set } = useParam()
   const search = get('q')
   const asked = get('pour')
-  const source: Source = asked === SOURCES.quests ? 'quests' : asked === SOURCES.hideout ? 'hideout' : 'all'
+  const source = (Object.keys(SOURCES) as Source[]).find((s) => SOURCES[s] === asked) ?? 'all'
+  const givenByTraders = source === 'all' || source === 'quests'
   // These two only make sense for quests.
-  const kind = source === 'hideout' ? '' : get('usage') as NeedKind | ''
-  const trader = source === 'hideout' ? '' : get('marchand')
+  const kind = givenByTraders ? get('usage') as NeedKind | '' : ''
+  const trader = givenByTraders ? get('marchand') : ''
   const fir = get('raid') === 'oui'
   const sort = get('tri')
   const missingOnly = get('stock') === 'manque'
 
   const needs = useMemo(() => {
     const words = normalize(search).split(/\s+/).filter(Boolean)
-    const forQuests = source === 'hideout' ? [] : mine
+    const forQuests = !givenByTraders ? [] : mine
       .filter((q) => statusOf(progress, q) !== 'done' && (!trader || q.trader === trader))
       .flatMap(questNeeds)
       .filter((n) => !kind || n.kind === kind)
-    const forHideout = source === 'quests' || kind || trader ? [] : stations.flatMap((s) => {
+    // What the story asks to find in a raid is read or handed over at once: only the rest is worth keeping.
+    const states = chapters.map((c) => chapterState(c, story)).filter((s) => !s.finished && (s.followed || !availableOnly))
+    const forStory = source === 'quests' || source === 'hideout' || trader ? [] : asQuests(states, 'left')
+      .flatMap(questNeeds).filter((n) => n.kind !== 'find' && (!kind || n.kind === kind))
+    const forHideout = source === 'quests' || source === 'story' || kind || trader ? [] : stations.flatMap((s) => {
       const left = hideoutNeeds(s, hideout)
       if (!availableOnly) return left
       const next = nextLevel(s, stations, hideout, now)
       return next?.ready ? left.filter((u) => u.level === next.level) : []
     })
-    const uses = [...forQuests, ...forHideout].filter((n) => !fir || n.foundInRaid)
+    const uses = [...forQuests, ...forStory, ...forHideout].filter((n) => !fir || n.foundInRaid)
     const name = (n: Need) => items[n.items[0]!]!.name
     return sumNeeds(uses)
       .filter((n) => !words.length || n.items.some((id) => {
@@ -103,7 +109,7 @@ export function ItemsView() {
       }))
       .sort((a, b) => (sort === 'nom' ? 0 : sort === 'quantite' ? b.total - a.total : askers(b) - askers(a))
         || name(a).localeCompare(name(b), lang))
-  }, [mine, items, progress, stations, hideout, availableOnly, now, source, search, kind, trader, fir, sort, lang])
+  }, [mine, items, progress, stations, hideout, chapters, story, givenByTraders, availableOnly, now, source, search, kind, trader, fir, sort, lang])
 
   const shown = missingOnly ? needs.filter((n) => missingOf(n, heldFor(n, stock))) : needs
   const single = shown.filter((n) => n.items.length === 1)
@@ -118,10 +124,10 @@ export function ItemsView() {
         value={source}
         onChange={(s) => set({ pour: SOURCES[s] || null })}
       />
-      {source !== 'quests' && <Hideout key={source} open={source === 'hideout'} />}
+      {(source === 'all' || source === 'hideout') && <Hideout key={source} open={source === 'hideout'} />}
       <div className="toolbar">
         <SearchBox placeholder={t.filters.searchItem} />
-        {source !== 'hideout' && <>
+        {givenByTraders && <>
         <ParamSelect label={t.itemsView.usage} param="usage" options={[
           ['', t.filters.allMasculine], ...KINDS.map((k): [string, string] => [k, t.itemsView.usages[k]]),
         ]} />
@@ -137,9 +143,9 @@ export function ItemsView() {
       </div>
       <p className="result-count" role="status">
         {t.needs(shown.length)} {t.itemsView.scopes[source]}
-        {availableOnly && source !== 'quests' && ` ${t.itemsView.scopeAvailable}`}
+        {availableOnly && (source === 'all' || source === 'hideout') && ` ${t.itemsView.scopeAvailable}`}
       </p>
-      {faction === 'all' && source !== 'hideout' && (
+      {faction === 'all' && givenByTraders && (
         <p className="warning">
           {t.itemsView.factionWarning}
         </p>

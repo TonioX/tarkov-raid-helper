@@ -1,5 +1,6 @@
 import { hasMet, type Situation } from './availability.ts'
 import { clash as conflict, type GearData, type GearItem, type Offer, type Slot } from './gear.ts'
+import { statusOf } from './filter.ts'
 import { descendants } from './graph.ts'
 import type { Objective, Quest } from './types.ts'
 
@@ -250,7 +251,7 @@ export const SUGGESTED = 5
 export function suggestQuests(entries: Entry[], map: string, data: GearData, s: Situation): Quest[] {
   const score = ({ quest, objectives }: Entry) => {
     const inRaid = quest.objectives.filter((o) => !o.optional && o.maps.length)
-    return (s.progress[quest.id] === 'active' ? 1000 : 0)
+    return (statusOf(s.progress, quest) === 'active' ? 1000 : 0)
       + (objectives.some((o) => o.maps.length) ? 100 : 0)
       + (inRaid.length && inRaid.every((o) => o.maps.includes(map)) ? 30 : 0)
       + Math.min(descendants(s.graph, quest.slug).size, 20)

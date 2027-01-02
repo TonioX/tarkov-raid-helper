@@ -5,6 +5,7 @@ import { QuestPanel } from './components/QuestPanel.tsx'
 import { Segmented } from './components/Segmented.tsx'
 import type { FactionChoice } from './domain/filter.ts'
 import { LANG_OPTIONS, useI18n } from './i18n/index.tsx'
+import { SituationProvider } from './state/available.ts'
 import { DataProvider, useData } from './state/data.tsx'
 import { useParam } from './state/params.ts'
 import { ProgressProvider, useProgress } from './state/progress.tsx'
@@ -71,7 +72,7 @@ export function App() {
   return (
     <ProgressProvider>
       <Header />
-      <DataProvider><Shell /></DataProvider>
+      <DataProvider><SituationProvider><Shell /></SituationProvider></DataProvider>
     </ProgressProvider>
   )
 }

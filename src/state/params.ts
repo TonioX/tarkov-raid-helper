@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
+import { CHAPTER } from '../domain/story.ts'
 import type { Objective } from '../domain/types.ts'
 
 type Changes = Record<string, string | null | undefined>
@@ -25,20 +26,21 @@ const NARROW = '(max-width: 1000px)'
 /** Link target that shows an objective on its map, next to the sheet when it fits. */
 export function useMapHref() {
   const { pathname, search } = useLocation()
-  return (quest: string, objective: Objective, map = objective.spots?.[0]?.map) => {
+  return (quest: string | null, objective: Objective, map = objective.spots?.[0]?.map) => {
     const to = `/cartes/${map}`
     const params = new URLSearchParams(pathname === to ? search : '')
     params.set('objectif', objective.id)
-    if (matchMedia(NARROW).matches) params.delete('quete')
+    if (!quest || matchMedia(NARROW).matches) params.delete('quete')
     else params.set('quete', quest)
     return { to: { pathname: to, search: params.toString() }, state: { focus: true } }
   }
 }
 
-/** Link target that opens a quest over the current view. */
+/** Link target that opens a quest over the current view. A story chapter has its own page. */
 export function useQuestHref() {
   const { pathname, search } = useLocation()
   return (slug: string | null) => {
+    if (slug?.startsWith(CHAPTER)) return { pathname: `/histoire/${slug.slice(CHAPTER.length)}`, search: '' }
     const params = new URLSearchParams(search)
     if (slug) params.set('quete', slug)
     else params.delete('quete')

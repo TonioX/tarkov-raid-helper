@@ -1,0 +1,6015 @@
+{
+ "chapters": [
+  {
+   "slug": "tour",
+   "name": "Tour",
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Tour",
+   "start": [
+    "This chapter gets automatically added to the quest list upon starting the game."
+   ],
+   "after": [],
+   "groups": [
+    {
+     "steps": [
+      {
+       "id": "6895bc04162304804bdc056e",
+       "text": "Escape Ground Zero",
+       "type": "visit",
+       "maps": [
+        "653e6760052c01c1c805532f"
+       ],
+       "auto": true,
+       "opens": {
+        "maps": [
+         "5714dbc024597771384a510d"
+        ],
+        "traders": [
+         "54cb57776803fa99248b456e",
+         "5ac3b934156ae10c4430e83c"
+        ]
+       },
+       "before": []
+      },
+      {
+       "id": "68c81d6e82b7593afaa638e0",
+       "text": "Talk to Therapist",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68c6a8ea578cb34230742497",
+       "text": "Ensure access to the Streets of Tarkov",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12"
+       ]
+      },
+      {
+       "id": "6895c24ec097ed522295a05d",
+       "text": "Hand over 250,000 RUB to Therapist",
+       "type": "giveItem",
+       "count": 250000,
+       "items": [
+        "5449016a4bdc2d6f028b456f"
+       ],
+       "maps": [],
+       "parent": "68c6a8ea578cb34230742497",
+       "opens": {
+        "maps": [
+         "5714dc692459777137212e12"
+        ],
+        "traders": []
+       },
+       "before": [
+        "68c81d6e82b7593afaa638e0"
+       ]
+      },
+      {
+       "id": "68ccffb395ec3bc6eddfc3e3",
+       "text": "Collect the required 250,000 Roubles",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68c6a8ea578cb34230742497"
+      },
+      {
+       "id": "68c15e129c0090b717977bd4",
+       "text": "Talk to Ragman",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69bd6bcb78ea678bd3d84907",
+       "text": "Survive and extract from Interchange or visit Interchange 3 times",
+       "type": "extract",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ]
+      },
+      {
+       "id": "68cc123af7f4373ce2365213",
+       "text": "Tell Ragman what you found during the recon",
+       "type": "dialogue",
+       "maps": [],
+       "opens": {
+        "maps": [
+         "56f40101d2720b2a4d8b45d6"
+        ],
+        "traders": [
+         "58330581ace78e27b8b10cee"
+        ]
+       },
+       "before": [
+        "68c15e129c0090b717977bd4",
+        "69bd6bcb78ea678bd3d84907"
+       ]
+      },
+      {
+       "id": "68c2c0907a45d1fc06b150a2",
+       "text": "Talk to Skier",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69bd7ff06c31a244742b1775",
+       "text": "Survive and extract from Customs or visit Customs 3 times",
+       "type": "extract",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ]
+      },
+      {
+       "id": "6895c4a6b9a96237b73e15a1",
+       "text": "Hand over any 5 found in raid building materials items to Skier",
+       "type": "giveItem",
+       "count": 5,
+       "foundInRaid": true,
+       "maps": [],
+       "opens": {
+        "maps": [
+         "55f2d3fd4bdc2d5f408b4567"
+        ],
+        "traders": [
+         "5a7c2eca46aef81a7ca2145d"
+        ]
+       },
+       "before": [
+        "68c15e129c0090b717977bd4",
+        "69bd6bcb78ea678bd3d84907",
+        "68cc123af7f4373ce2365213",
+        "68c2c0907a45d1fc06b150a2",
+        "69bd7ff06c31a244742b1775"
+       ]
+      },
+      {
+       "id": "68cd000e66cfbf075021bbb4",
+       "text": "Find any 5 items in raid from the building materials category",
+       "type": "findItem",
+       "optional": true,
+       "count": 5,
+       "foundInRaid": true,
+       "maps": [],
+       "parent": "6895c4a6b9a96237b73e15a1"
+      },
+      {
+       "id": "68c41dde2ddd4581cfc7531c",
+       "text": "Talk to Mechanic",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69bd8255791d79ab057be056",
+       "text": "Survive and extract from Factory or visit Factory 3 times",
+       "type": "extract",
+       "maps": [
+        "55f2d3fd4bdc2d5f408b4567"
+       ]
+      },
+      {
+       "id": "6895daa6f935f3dbe1de0a9d",
+       "text": "Hand over any 2 found in raid weapons to Mechanic",
+       "type": "giveItem",
+       "count": 2,
+       "foundInRaid": true,
+       "maps": [],
+       "opens": {
+        "maps": [
+         "5704e3c2d2720bac5b8b4567"
+        ],
+        "traders": [
+         "54cb50c76803fa8b248b4571"
+        ]
+       },
+       "before": [
+        "68c15e129c0090b717977bd4",
+        "69bd6bcb78ea678bd3d84907",
+        "68cc123af7f4373ce2365213",
+        "68c2c0907a45d1fc06b150a2",
+        "69bd7ff06c31a244742b1775",
+        "6895c4a6b9a96237b73e15a1",
+        "68c41dde2ddd4581cfc7531c",
+        "69bd8255791d79ab057be056"
+       ]
+      },
+      {
+       "id": "68cd03317ad9451d1d306448",
+       "text": "Find any 2 weapons in raid",
+       "type": "findItem",
+       "optional": true,
+       "count": 2,
+       "foundInRaid": true,
+       "maps": [],
+       "parent": "6895daa6f935f3dbe1de0a9d"
+      },
+      {
+       "id": "68c427c12529fc8fe8d2ded6",
+       "text": "Talk to Skier",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68c42742aba9a345346af424",
+       "text": "Eliminate any 3 targets on Woods",
+       "type": "shoot",
+       "count": 3,
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ]
+      },
+      {
+       "id": "69bd84d0e08ef0a8d3a85950",
+       "text": "Survive and extract from Woods or visit Woods 3 times",
+       "type": "extract",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "opens": {
+        "maps": [
+         "5704e554d2720bac5b8b456e"
+        ],
+        "traders": [
+         "5935c25fb3acc3127c3d8cd9"
+        ]
+       },
+       "before": [
+        "68c15e129c0090b717977bd4",
+        "69bd6bcb78ea678bd3d84907",
+        "68cc123af7f4373ce2365213",
+        "68c2c0907a45d1fc06b150a2",
+        "69bd7ff06c31a244742b1775",
+        "6895c4a6b9a96237b73e15a1",
+        "68c41dde2ddd4581cfc7531c",
+        "69bd8255791d79ab057be056",
+        "6895daa6f935f3dbe1de0a9d",
+        "68c427c12529fc8fe8d2ded6",
+        "68c42742aba9a345346af424"
+       ]
+      },
+      {
+       "id": "68c6a5ed545269faf1c4b157",
+       "text": "Locate the entrance to the port Terminal",
+       "type": "visit",
+       "maps": [
+        "65cc8f81a9aac3e77d0cfd3e"
+       ]
+      },
+      {
+       "id": "68dd032d41e6616f5303a146",
+       "text": "Find a way to contact the soldiers at the Terminal",
+       "type": "findItem",
+       "maps": [
+        "65cc8f81a9aac3e77d0cfd3e"
+       ]
+      },
+      {
+       "id": "68de73eb5084448b61a168df",
+       "text": "Use the intercom to contact the port garrison",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "6903530e3e35f80b678161fc",
+       "text": "Learn how to escape Tarkov",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68c6a97215db207712d81624",
+       "text": "Ensure access to Reserve",
+       "type": "visit",
+       "maps": [
+        "5704e5fad2720bc05b8b4567"
+       ]
+      },
+      {
+       "id": "69bd8757c588aa8f204f8ef8",
+       "text": "Survive and extract from Shoreline or visit Shoreline 3 times",
+       "type": "extract",
+       "maps": [
+        "5704e554d2720bac5b8b456e"
+       ],
+       "parent": "68c6a97215db207712d81624"
+      },
+      {
+       "id": "6896020e3af3adc94b263d60",
+       "text": "Hand over 5 PMC dogtags to Prapor",
+       "type": "giveItem",
+       "count": 5,
+       "items": [
+        "59f32bb586f774757e1e8442",
+        "59f32c3b86f77472a31742f0",
+        "6662e9aca7e0b43baa3d5f74",
+        "6662e9cda7e0b43baa3d5f76",
+        "6662e9f37fa79a6d83730fa0",
+        "6662ea05f6259762c56f3189",
+        "675dc9d37ae1a8792107ca96",
+        "675dcb0545b1a2d108011b2b",
+        "6764202ae307804338014c1a",
+        "6764207f2fa5e32733055c4a",
+        "68418091b5b0c9e4c60f0e7a",
+        "684180bc51bf8645f7067bc8",
+        "684180ee9b6d80d840042e8a",
+        "684181208d035f60230f63f9",
+        "68df9908972cf1e1ec07256a",
+        "68df991142e96f583d042b8a",
+        "68df991dbeba86572e097ceb",
+        "68df9927a38a5e37d80df6c9",
+        "68df99975d4e135b130392ca",
+        "68df99a614ca2428b2017cd8",
+        "68df99b2f716906506098308",
+        "68df99c05d4e135b130392cc",
+        "68f0f60a121d878a2303eedb",
+        "68f0f63c645c14a02104142a",
+        "68f0f64f183146ea530330aa",
+        "68f0f662859ebec8d501b76a",
+        "68f153aa7da590b6df0515da",
+        "68f15cf222c8979ee308f495",
+        "68f15dbab2b53abd200b9378",
+        "68f15e26f1aa7e100a0ca208",
+        "68f15e53103c5d9d4f022c78",
+        "68fb41120760c7891606613c",
+        "68fb412b0760c7891606613e",
+        "68fb4143a854bc7ae80fad3e",
+        "68fb4157b280c103230e3b3c",
+        "6a3548e72a963bcdd8098649",
+        "6a3549435288a3fe6e085224",
+        "6a354a077e4ccdbe95005266",
+        "6a354a30652075cf460944c6",
+        "6a354a6240e6797a930312e5",
+        "6a354a6f8d465a55c70065c8",
+        "6a354a7e6632508bd10476d8",
+        "6a354a9a9cd7a91b45027a89",
+        "6a354aa56632508bd10476dc",
+        "6a354abe73339990030ca469",
+        "6aa2d537cfc9b36b300da067",
+        "6aa2d55e0b4e81daf20cd212",
+        "6aa2d585cfc9b36b300da06a",
+        "6aa2d5af0b4e81daf20cd215",
+        "6aa2d5d3667ebebca605d8f6",
+        "6aa2d5ee11d6c6361804dd57",
+        "6ab2d6031c7d617b290dd2b0",
+        "6ab2d68819b981e6870f35d3",
+        "6ab60a252bc101093f05029f",
+        "6ab60a4d5c0779ba1e0aabad",
+        "6ab60a57615ae75bdd0e39ce",
+        "6ab60a62d60e0dec3e04ff2c"
+       ],
+       "maps": [],
+       "parent": "68c6a97215db207712d81624",
+       "opens": {
+        "maps": [
+         "5704e5fad2720bc05b8b4567"
+        ],
+        "traders": []
+       },
+       "before": [
+        "68c15e129c0090b717977bd4",
+        "69bd6bcb78ea678bd3d84907",
+        "68cc123af7f4373ce2365213",
+        "68c2c0907a45d1fc06b150a2",
+        "69bd7ff06c31a244742b1775",
+        "6895c4a6b9a96237b73e15a1",
+        "68c41dde2ddd4581cfc7531c",
+        "69bd8255791d79ab057be056",
+        "6895daa6f935f3dbe1de0a9d",
+        "68c427c12529fc8fe8d2ded6",
+        "68c42742aba9a345346af424",
+        "69bd84d0e08ef0a8d3a85950",
+        "69bd8757c588aa8f204f8ef8"
+       ]
+      },
+      {
+       "id": "68cd008705dec39938e316d1",
+       "text": "Find 5 PMC dogtags in raid",
+       "type": "findItem",
+       "optional": true,
+       "count": 5,
+       "items": [
+        "59f32bb586f774757e1e8442",
+        "59f32c3b86f77472a31742f0",
+        "6662e9aca7e0b43baa3d5f74",
+        "6662e9cda7e0b43baa3d5f76",
+        "6662e9f37fa79a6d83730fa0",
+        "6662ea05f6259762c56f3189",
+        "675dc9d37ae1a8792107ca96",
+        "675dcb0545b1a2d108011b2b",
+        "6764202ae307804338014c1a",
+        "6764207f2fa5e32733055c4a",
+        "68418091b5b0c9e4c60f0e7a",
+        "684180bc51bf8645f7067bc8",
+        "684180ee9b6d80d840042e8a",
+        "684181208d035f60230f63f9",
+        "68df9908972cf1e1ec07256a",
+        "68df991142e96f583d042b8a",
+        "68df991dbeba86572e097ceb",
+        "68df9927a38a5e37d80df6c9",
+        "68df99975d4e135b130392ca",
+        "68df99a614ca2428b2017cd8",
+        "68df99b2f716906506098308",
+        "68df99c05d4e135b130392cc",
+        "68f0f60a121d878a2303eedb",
+        "68f0f63c645c14a02104142a",
+        "68f0f64f183146ea530330aa",
+        "68f0f662859ebec8d501b76a",
+        "68f153aa7da590b6df0515da",
+        "68f15cf222c8979ee308f495",
+        "68f15dbab2b53abd200b9378",
+        "68f15e26f1aa7e100a0ca208",
+        "68f15e53103c5d9d4f022c78",
+        "68fb41120760c7891606613c",
+        "68fb412b0760c7891606613e",
+        "68fb4143a854bc7ae80fad3e",
+        "68fb4157b280c103230e3b3c",
+        "6a3548e72a963bcdd8098649",
+        "6a3549435288a3fe6e085224",
+        "6a354a077e4ccdbe95005266",
+        "6a354a30652075cf460944c6",
+        "6a354a6240e6797a930312e5",
+        "6a354a6f8d465a55c70065c8",
+        "6a354a7e6632508bd10476d8",
+        "6a354a9a9cd7a91b45027a89",
+        "6a354aa56632508bd10476dc",
+        "6a354abe73339990030ca469",
+        "6aa2d537cfc9b36b300da067",
+        "6aa2d55e0b4e81daf20cd212",
+        "6aa2d585cfc9b36b300da06a",
+        "6aa2d5af0b4e81daf20cd215",
+        "6aa2d5d3667ebebca605d8f6",
+        "6aa2d5ee11d6c6361804dd57",
+        "6ab2d6031c7d617b290dd2b0",
+        "6ab2d68819b981e6870f35d3",
+        "6ab60a252bc101093f05029f",
+        "6ab60a4d5c0779ba1e0aabad",
+        "6ab60a57615ae75bdd0e39ce",
+        "6ab60a62d60e0dec3e04ff2c"
+       ],
+       "foundInRaid": true,
+       "maps": [],
+       "parent": "68c6a97215db207712d81624"
+      },
+      {
+       "id": "68c6a969f7d6765264b9c44f",
+       "text": "Ensure access to Lighthouse",
+       "type": "visit",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ]
+      },
+      {
+       "id": "6895d2d18f186d19d54d102c",
+       "text": "Hand over 8,000 USD to Mechanic",
+       "type": "giveItem",
+       "count": 8000,
+       "items": [
+        "5696686a4bdc2da3298b456a"
+       ],
+       "maps": [],
+       "parent": "68c6a969f7d6765264b9c44f",
+       "opens": {
+        "maps": [
+         "5704e4dad2720bb55b8b4567"
+        ],
+        "traders": []
+       },
+       "before": [
+        "68c15e129c0090b717977bd4",
+        "69bd6bcb78ea678bd3d84907",
+        "68cc123af7f4373ce2365213",
+        "68c2c0907a45d1fc06b150a2",
+        "69bd7ff06c31a244742b1775",
+        "6895c4a6b9a96237b73e15a1"
+       ]
+      },
+      {
+       "id": "68cd005720baf6092be731c8",
+       "text": "Collect the required 8,000 USD",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68c6a969f7d6765264b9c44f"
+      },
+      {
+       "id": "68c6b0a3cb1c5c519963e7af",
+       "text": "Ensure access to The Lab",
+       "type": "visit",
+       "maps": [
+        "5b0fc42d86f7744a585f9105"
+       ]
+      },
+      {
+       "id": "68c6afd2e48214ee402ccc2a",
+       "text": "Access the secret TerraGroup facility",
+       "type": "visit",
+       "maps": [],
+       "parent": "68c6b0a3cb1c5c519963e7af"
+      },
+      {
+       "id": "68c6aaba5deca7d908404c63",
+       "text": "Obtain a keycard or access codes to enter the facility",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "5c94bbff86f7747ee735c08f"
+       ],
+       "maps": [],
+       "parent": "68c6b0a3cb1c5c519963e7af"
+      },
+      {
+       "id": "68c7e87321acda56046a7f4f",
+       "text": "Locate the entrance to the facility on Factory",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "55f2d3fd4bdc2d5f408b4567"
+       ],
+       "parent": "68c6b0a3cb1c5c519963e7af"
+      },
+      {
+       "id": "68c7e86ff945792cfd97edfe",
+       "text": "Locate the entrance to the facility on Streets of Tarkov",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "parent": "68c6b0a3cb1c5c519963e7af"
+      },
+      {
+       "id": "68c6aa469b0217ce22d6fb0b",
+       "text": "Search the top management offices in The Lab",
+       "type": "visit",
+       "maps": [
+        "5b0fc42d86f7744a585f9105"
+       ],
+       "parent": "68c6b0a3cb1c5c519963e7af"
+      },
+      {
+       "id": "68c6aa43498b4da977128b3c",
+       "text": "Search the server room in The Lab",
+       "type": "visit",
+       "maps": [
+        "5b0fc42d86f7744a585f9105"
+       ],
+       "parent": "68c6b0a3cb1c5c519963e7af"
+      },
+      {
+       "id": "68c6aa4040bb6d7ff66c0abb",
+       "text": "Locate the escape path through the drainage system in The Lab",
+       "type": "visit",
+       "maps": [
+        "5b0fc42d86f7744a585f9105"
+       ],
+       "parent": "68c6b0a3cb1c5c519963e7af",
+       "opens": {
+        "maps": [
+         "5b0fc42d86f7744a585f9105"
+        ],
+        "traders": []
+       },
+       "before": [
+        "68c6afd2e48214ee402ccc2a",
+        "68c6aa469b0217ce22d6fb0b",
+        "68c6aa43498b4da977128b3c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "falling-skies",
+   "name": "Falling Skies",
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Falling_Skies",
+   "start": [
+    "Ask Mechanic about the downed plane while progressing through the story chapter Tour."
+   ],
+   "after": [],
+   "groups": [
+    {
+     "steps": [
+      {
+       "id": "68dfa85efdedf14d640a6ee2",
+       "text": "Locate the fallen plane",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f3e4d558b556716299f8de",
+       "text": "Reach Loyalty Level 2 with Prapor",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68c01c6c954650cf2b48bbea",
+       "text": "Ask the traders about the fallen plane",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68b83ecbe7204965a7265865",
+       "text": "Hand over 2,000 USD to Therapist to learn details about the right G-Wagon SUV",
+       "type": "giveItem",
+       "optional": true,
+       "count": 2000,
+       "items": [
+        "5696686a4bdc2da3298b456a"
+       ],
+       "maps": []
+      },
+      {
+       "id": "678f6eae2ed26c2110cb9909",
+       "text": "Retrieve the flash drive from one of the G-Wagon SUVs",
+       "type": "visit",
+       "maps": [
+        "5704e554d2720bac5b8b456e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e554d2720bac5b8b456e",
+         "positions": [
+          {
+           "x": 336.641,
+           "y": -59.253796,
+           "z": 317.1171
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "678f6ec00199b227bbf61473",
+       "text": "Hand over the flash drive to Prapor",
+       "type": "giveQuestItem",
+       "questItem": "67bde1dc5678472f2a0e6167",
+       "maps": []
+      },
+      {
+       "id": "68bdb2dca55fc9decb4551a2",
+       "text": "Wait for information from Prapor",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "678fa00a09dd512f7d493bd0",
+       "text": "Retrieve the plane's flight recorder",
+       "type": "visit",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": -254.771,
+           "y": 10.369,
+           "z": -32.96701
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "678fa01c06932e11d6741b80",
+       "text": "Leave the flight recorder in the specified spot",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68d5be85d12284307b081760",
+       "text": "Visit Prapor",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "678fa3bd675748f2b6d98c7e",
+       "text": "Hand over 3 found in raid Rechargeable batteries",
+       "type": "giveItem",
+       "count": 3,
+       "items": [
+        "590a358486f77429692b2790"
+       ],
+       "foundInRaid": true,
+       "maps": []
+      },
+      {
+       "id": "678fa3a6a65842dba9d420f8",
+       "text": "Hand over 5 found in raid Printed circuit boards",
+       "type": "giveItem",
+       "count": 5,
+       "items": [
+        "590a3b0486f7743954552bdb"
+       ],
+       "foundInRaid": true,
+       "maps": []
+      },
+      {
+       "id": "678fa38cc5377951addd369f",
+       "text": "Hand over 2 found in raid Toolsets",
+       "type": "giveItem",
+       "count": 2,
+       "items": [
+        "590c2e1186f77425357b6124"
+       ],
+       "foundInRaid": true,
+       "maps": []
+      },
+      {
+       "id": "68bdb3b00deb8afba70216bf",
+       "text": "Wait for information from Prapor",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69017129b491f9fe2c6d2d8f",
+       "text": "Hand over the flight crew's transcript to Prapor",
+       "type": "giveQuestItem",
+       "questItem": "689b4d39987b304021088e8d",
+       "maps": []
+      },
+      {
+       "id": "679cde277d312130eefb88e7",
+       "text": "Hand over Elektronik's secure flash drive to Prapor",
+       "type": "giveQuestItem",
+       "questItem": "67bde548cf0cc29475092192",
+       "maps": []
+      },
+      {
+       "id": "68cc07e96a6359b02109da1a",
+       "text": "Wait for information from Prapor",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "679cdee4ce3a208fee0ad65a",
+       "text": "Retrieve the armored case",
+       "type": "visit",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": -248.90295,
+           "y": 12.005,
+           "z": -23.860992
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68fbbc8ea9ece72415bf5223",
+       "text": "Find any additional clues",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "689b4ed2987b304021088e8f"
+       ],
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": -247.89246,
+           "y": 12.0086,
+           "z": -23.612396
+          }
+         ]
+        }
+       ],
+       "parent": "679cdee4ce3a208fee0ad65a"
+      },
+      {
+       "id": "679cdee4ce3a208fee0ad65b",
+       "text": "Keep the armored case for yourself or hand it over to Prapor",
+       "type": "visit",
+       "maps": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "batya",
+   "name": "Batya",
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Batya",
+   "start": [
+    "Visit one of the following locations:",
+    "Mattress below the \"жопа\" writing on the second floor of the Scav base on Customs",
+    "Radome on top of the white queen radar station building on Reserve",
+    "Bunker north of the health resort on Shoreline",
+    "Mattresses on top of the big rock at the USEC camp on Woods"
+   ],
+   "after": [],
+   "groups": [
+    {
+     "steps": [
+      {
+       "id": "68dea804e88b45b0ecefa10d",
+       "text": "Locate the traces of the BEAR special squad",
+       "type": "visit",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6",
+        "5704e3c2d2720bac5b8b4567",
+        "5704e4dad2720bb55b8b4567",
+        "5704e5fad2720bc05b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 500.3034,
+           "y": 15.617701,
+           "z": 90.53766
+          }
+         ]
+        },
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": 195.07996,
+           "y": 11.189,
+           "z": -603.867
+          }
+         ]
+        },
+        {
+         "map": "5704e4dad2720bb55b8b4567",
+         "positions": [
+          {
+           "x": -61.2256,
+           "y": 39.3823,
+           "z": 450.4611
+          }
+         ]
+        },
+        {
+         "map": "5704e5fad2720bc05b8b4567",
+         "positions": [
+          {
+           "x": -63.763,
+           "y": 2.7927,
+           "z": 9.183014
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68cad2c2abcd16d97906a2d2",
+       "text": "Locate and obtain the Bogatyr squad patch",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "68dbc04cd700686fbf0d77bd",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6",
+        "5704e3c2d2720bac5b8b4567",
+        "5704e4dad2720bb55b8b4567",
+        "5704e5fad2720bc05b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 500.3034,
+           "y": 15.617701,
+           "z": 90.53766
+          }
+         ]
+        },
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": 195.07996,
+           "y": 11.189,
+           "z": -603.867
+          }
+         ]
+        },
+        {
+         "map": "5704e4dad2720bb55b8b4567",
+         "positions": [
+          {
+           "x": -61.2256,
+           "y": 39.3823,
+           "z": 450.4611
+          }
+         ]
+        },
+        {
+         "map": "5704e5fad2720bc05b8b4567",
+         "positions": [
+          {
+           "x": -63.763,
+           "y": 2.7927,
+           "z": 9.183014
+          }
+         ]
+        }
+       ],
+       "parent": "68dea804e88b45b0ecefa10d"
+      },
+      {
+       "id": "68d97067104f263eefaff823",
+       "text": "Learn more about the Bogatyr squad from the traders",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68cd75f985759834cdb8077e",
+       "text": "Locate the Ryabina outpost",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68dbe472fc1cbb19989a792e",
+       "text": "Find more information about the Bogatyr squad",
+       "type": "findItem",
+       "items": [
+        "68d3037c91c2fa84e2044a0d"
+       ],
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": 41.795044,
+           "y": 36.077,
+           "z": -331.564
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68cad2e086e6f96ff175b95d",
+       "text": "Locate and obtain a keepsake of one of the Bogatyrs",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "68da4fe6f0e86677fe06bfe4",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": 69.34095,
+           "y": 27.114,
+           "z": -297.7966
+          }
+         ]
+        }
+       ],
+       "parent": "68dbe472fc1cbb19989a792e"
+      },
+      {
+       "id": "68cd76423e506353c08a0b71",
+       "text": "Locate the Carousel outpost",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f9eed31dbc7a9f81001a49",
+       "text": "Find the Bogatyr squad's personal notes",
+       "type": "findItem",
+       "items": [
+        "68d2f85af63f06b7590ce310"
+       ],
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": 87.353,
+           "y": 32.593,
+           "z": -285.476
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68f9ef8a1dbc7a9f81001a94",
+       "text": "Learn more about Strelets",
+       "type": "visit",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": 86.2054,
+           "y": 32.6955,
+           "z": -286.7695
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68f9ef8a1dbc7a9f81001a92",
+       "text": "Learn more about Taran",
+       "type": "visit",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": 67.921,
+           "y": 27.2419,
+           "z": -298.1457
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68cad2ddd5ccb3a7be444363",
+       "text": "Locate and obtain a personal item of one of the Bogatyrs",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "68da51d8f0e86677fe06c9b7",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": 29.26892,
+           "y": 33.6259,
+           "z": -343.5484
+          }
+         ]
+        }
+       ],
+       "parent": "68f9ef8a1dbc7a9f81001a92"
+      },
+      {
+       "id": "68f9eed31dbc7a9f81001a43",
+       "text": "Learn more about Voevoda",
+       "type": "visit",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": 72.153,
+           "y": 33.094,
+           "z": -302.388
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68f9ef8a1dbc7a9f81001a98",
+       "text": "Find Voevoda's personal belongings",
+       "type": "findItem",
+       "items": [
+        "6888965ac122cae7a20765fa"
+       ],
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": 62.1,
+           "y": 28.1191,
+           "z": -302.994
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68cad2e142b4aa16844f4544",
+       "text": "Locate and obtain the squad commander's recorder",
+       "type": "findItem",
+       "optional": true,
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": 62.36171,
+           "y": 27.9891,
+           "z": -303.0113
+          }
+         ]
+        }
+       ],
+       "parent": "68f9ef8a1dbc7a9f81001a98"
+      },
+      {
+       "id": "68cd423a99a8769285aa4a30",
+       "text": "Locate the Gnezdo outpost",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "6915bb41efc107ce960110e5",
+       "text": "Search the Gnezdo outpost",
+       "type": "visit",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": -357.484,
+           "y": 23.91,
+           "z": -35.97
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "6915bb41efc107ce960110de",
+       "text": "Figure out what happened to the Bogatyr squad",
+       "type": "visit",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": -347.67465,
+           "y": 23.4571,
+           "z": -42.61618
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "6915bb41efc107ce960110e3",
+       "text": "Figure out where the Bogatyr squad got ambushed",
+       "type": "visit",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": -354.526,
+           "y": 23.207,
+           "z": -48.093
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "6915bb52dff93d50490eaf58",
+       "text": "Learn more about the Bogatyr squad's activities",
+       "type": "visit",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": -356.909,
+           "y": 23.497,
+           "z": -46.201
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "6915bb52dff93d50490eaf5b",
+       "text": "Learn more about the Bogatyr squad's members",
+       "type": "visit",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": -339.841,
+           "y": 23.411,
+           "z": -50.146
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68cd71414bff4d23910fa1f7",
+       "text": "Locate the ambush spot",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68dbcd695ac7893559edefe7",
+       "text": "Obtain more information about the Bogatyr squad",
+       "type": "findItem",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": -440.13306,
+           "y": 16.321,
+           "z": -35.924988
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68dbcd420aca9f0b68a4141a",
+       "text": "Inspect Moreman's body",
+       "type": "visit",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": -440.1548,
+           "y": 15.7821,
+           "z": -34.463593
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68cd72da971ca7fba504335a",
+       "text": "Locate and obtain Moreman's phone",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "68d271fc17de6a40270d5657",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": -440.13306,
+           "y": 16.321,
+           "z": -35.924988
+          }
+         ]
+        }
+       ],
+       "parent": "68dbcd420aca9f0b68a4141a"
+      },
+      {
+       "id": "68cad2d7ab591bad52125950",
+       "text": "Locate and obtain a dogtag of one of the Bogatyrs",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "68da4fa81ddecb1cc0077aee",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": -440.4347,
+           "y": 16.5146,
+           "z": -36.341705
+          }
+         ]
+        }
+       ],
+       "parent": "68dbcd420aca9f0b68a4141a"
+      },
+      {
+       "id": "68f81b2cf92d7f60dac72678",
+       "text": "Retrieve more information about the ambush from Moreman's phone",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "wiki:batya:obtain-intelligence-center-level-3",
+       "text": "Obtain Intelligence Center level 3",
+       "type": "findItem",
+       "maps": []
+      },
+      {
+       "id": "68d52f63e94e3689328fc3b0",
+       "text": "Contact the Bogatyr squad",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "692eb9b4ad4cf9794040bc68",
+       "text": "Gain access to Lightkeeper",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68fab1c73754850d130f5c64",
+       "text": "Stay on good terms with Lightkeeper",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69245fe39a65440680728ddb",
+       "text": "Bring all the Bogatyr squad's items to Lightkeeper",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68fad1e0f087f82f93824b35",
+       "text": "Wait for Voevoda to reach out",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68d9bb18684533741de6f4a8",
+       "text": "Reach the Light Machine Guns skill level 5",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68d9bb3da9b281416f1d9607",
+       "text": "Reach the Assault Rifles skill level 10",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68d9baf8d2d4717fd0369c4b",
+       "text": "Reach the Stress Resistance skill level 10",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68d9bad30abd4969c2005181",
+       "text": "Reach the Strength skill level 15",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68d9bbce89faeea65cedb507",
+       "text": "Eliminate any 15 targets without dying",
+       "type": "shoot",
+       "count": 15,
+       "maps": []
+      },
+      {
+       "id": "68d9bb9ad5c5839176775f2a",
+       "text": "Eliminate 4 PMC operatives without dying",
+       "type": "shoot",
+       "count": 4,
+       "maps": []
+      },
+      {
+       "id": "68d9c053a87814d2dc35da82",
+       "text": "Contact Voevoda",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68dbece16a1143e91934617f",
+       "text": "Locate the traces of the traitors",
+       "type": "visit",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e4dad2720bb55b8b4567",
+         "positions": [
+          {
+           "x": -59.3835,
+           "y": 39.7745,
+           "z": 458.6492
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68dbed2b5268b9d311f2d2d2",
+       "text": "Investigate the command bunker on Reserve",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "5704e5fad2720bc05b8b4567"
+       ],
+       "parent": "68dbece16a1143e91934617f"
+      },
+      {
+       "id": "68dbed28d01c49f4ed397cea",
+       "text": "Investigate the BEAR camp on Lighthouse",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ],
+       "parent": "68dbece16a1143e91934617f"
+      },
+      {
+       "id": "68dbed24038b894e38a30aa1",
+       "text": "Investigate the BEAR camp east of the Ultra mall on Interchange",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "parent": "68dbece16a1143e91934617f"
+      },
+      {
+       "id": "68dbff1b2281dcf3bf2ea214",
+       "text": "Interrogate Prapor",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68dbfc3fa283629c9270d9be",
+       "text": "Figure out how the cultists are connected to the General",
+       "type": "visit",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6",
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 182.85265,
+           "y": 6.4049997,
+           "z": 185.0715
+          }
+         ]
+        },
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": 192.96704,
+           "y": 0.3119,
+           "z": -7.100006
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68faaab4615a04b8ee0be802",
+       "text": "Talk to Lightkeeper",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69125acb48ae3fe668fd2910",
+       "text": "Wait for Lightkeeper to prepare the documents on The Unheard",
+       "type": "dialogue",
+       "maps": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-unheard",
+   "name": "The Unheard",
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/The_Unheard",
+   "start": [
+    "Pick up and read Note with ramblings about the Purification from one of the following locations:",
+    "In the surveillance room inside the TerraGroup security post building on Streets of Tarkov",
+    "In the TerraGroup office on Streets of Tarkov",
+    "In office no. 4 on the second floor of the TerraGroup main building on Ground Zero (Level 21+). TerraGroup science office key required."
+   ],
+   "after": [],
+   "groups": [
+    {
+     "steps": [
+      {
+       "id": "68ec51edb0e734a60d7544bd",
+       "text": "Learn more about The Unheard",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12",
+        "65b8d6f5cdde2479cb2a3125"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": -32.2846,
+           "y": 7.49,
+           "z": -118.62691
+          },
+          {
+           "x": 59.0498,
+           "y": 0.9265995,
+           "z": -72.7917
+          }
+         ]
+        },
+        {
+         "map": "65b8d6f5cdde2479cb2a3125",
+         "positions": [
+          {
+           "x": -12.059028,
+           "y": 30.693,
+           "z": 49.785
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68ec56e7fdf6af65ee217461",
+       "text": "Learn more about TerraGroup's activities",
+       "type": "visit",
+       "maps": [
+        "5b0fc42d86f7744a585f9105",
+        "6a294a5b5eb5f9a1700417b7"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5b0fc42d86f7744a585f9105",
+         "positions": [
+          {
+           "x": -158.096,
+           "y": 0.858,
+           "z": -376.678
+          }
+         ]
+        },
+        {
+         "map": "6a294a5b5eb5f9a1700417b7",
+         "positions": [
+          {
+           "x": -158.096,
+           "y": 0.858,
+           "z": -376.678
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68ec571087d1dcf9407e2439",
+       "text": "Learn more about the \"fuel\" mentioned in the note",
+       "type": "visit",
+       "maps": [
+        "5b0fc42d86f7744a585f9105",
+        "6a294a5b5eb5f9a1700417b7"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5b0fc42d86f7744a585f9105",
+         "positions": [
+          {
+           "x": -141.278,
+           "y": 4.6622,
+           "z": -404.12
+          }
+         ]
+        },
+        {
+         "map": "6a294a5b5eb5f9a1700417b7",
+         "positions": [
+          {
+           "x": -141.278,
+           "y": 4.6622,
+           "z": -404.12
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68ec579e6fee9c2b91240914",
+       "text": "Find more information about the special catalyst shipment",
+       "type": "findItem",
+       "items": [
+        "689b514c886e9848a4085915"
+       ],
+       "maps": [
+        "55f2d3fd4bdc2d5f408b4567",
+        "59fc81d786f774390775787e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "55f2d3fd4bdc2d5f408b4567",
+         "positions": [
+          {
+           "x": -4.7786007,
+           "y": 0.8344,
+           "z": -16.535301
+          }
+         ]
+        },
+        {
+         "map": "59fc81d786f774390775787e",
+         "positions": [
+          {
+           "x": -4.7786007,
+           "y": 0.8344,
+           "z": -16.535301
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "67e560b517db48126aa3489b",
+       "text": "Locate Rzhevsky's service vehicle and obtain his personal belongings",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68ec65d9ea92f36f080dca1f",
+       "text": "Retrieve the data from the hard drive in Rzhevsky's car",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68ec65ba33a343f819b00bb5",
+       "text": "Read the transcript of Rzhevsky's conversation",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68ec664b7c14902b2619508d",
+       "text": "Locate and obtain the documents on the Blue Ice fuel catalyst research",
+       "type": "findItem",
+       "items": [
+        "689b5187665c386d9c007a43"
+       ],
+       "maps": [
+        "55f2d3fd4bdc2d5f408b4567",
+        "59fc81d786f774390775787e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "55f2d3fd4bdc2d5f408b4567",
+         "positions": [
+          {
+           "x": -24.003004,
+           "y": -1.811,
+           "z": 46.435005
+          },
+          {
+           "x": -21.835234,
+           "y": -1.7129999,
+           "z": 44.37488
+          }
+         ]
+        },
+        {
+         "map": "59fc81d786f774390775787e",
+         "positions": [
+          {
+           "x": -24.003004,
+           "y": -1.811,
+           "z": 46.435005
+          },
+          {
+           "x": -21.835234,
+           "y": -1.7129999,
+           "z": 44.37488
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68ec665bcd1c8c1d5fa37586",
+       "text": "Find as much information as possible about the plans of The Unheard",
+       "type": "findItem",
+       "items": [
+        "689b51de2c175da5bf083b9f"
+       ],
+       "maps": [
+        "55f2d3fd4bdc2d5f408b4567",
+        "59fc81d786f774390775787e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "55f2d3fd4bdc2d5f408b4567",
+         "positions": [
+          {
+           "x": -23.227406,
+           "y": -1.851,
+           "z": 45.164528
+          },
+          {
+           "x": -19.689466,
+           "y": -1.907,
+           "z": 48.838123
+          }
+         ]
+        },
+        {
+         "map": "59fc81d786f774390775787e",
+         "positions": [
+          {
+           "x": -23.227406,
+           "y": -1.851,
+           "z": 45.164528
+          },
+          {
+           "x": -19.689466,
+           "y": -1.907,
+           "z": 48.838123
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68ec672d4ef38889a15a14df",
+       "text": "Learn more about A.P.'s activities",
+       "type": "visit",
+       "maps": [
+        "5b0fc42d86f7744a585f9105",
+        "6a294a5b5eb5f9a1700417b7"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5b0fc42d86f7744a585f9105",
+         "positions": [
+          {
+           "x": -214.6199,
+           "y": 0.3823,
+           "z": -311.0731
+          }
+         ]
+        },
+        {
+         "map": "6a294a5b5eb5f9a1700417b7",
+         "positions": [
+          {
+           "x": -214.6199,
+           "y": 0.3823,
+           "z": -311.0731
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68ec673ae7240106cfdb33ce",
+       "text": "Learn more about A.P.'s role",
+       "type": "visit",
+       "maps": [
+        "5b0fc42d86f7744a585f9105",
+        "6a294a5b5eb5f9a1700417b7"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5b0fc42d86f7744a585f9105",
+         "positions": [
+          {
+           "x": -210.2018,
+           "y": 1.4261,
+           "z": -307.1745
+          }
+         ]
+        },
+        {
+         "map": "6a294a5b5eb5f9a1700417b7",
+         "positions": [
+          {
+           "x": -210.2018,
+           "y": 1.4261,
+           "z": -307.1745
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68ec674cb90b000b931f25c6",
+       "text": "Search for any mention of A.P. in The Lab",
+       "type": "visit",
+       "maps": [
+        "5b0fc42d86f7744a585f9105"
+       ]
+      },
+      {
+       "id": "67e561c8975a2620b00b388f",
+       "text": "Locate A.P.'s room in the Health Resort",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68ec687577b0c308f98a95d6",
+       "text": "Find out which room A.P. was assigned to",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "689b51b2987b304021088e93"
+       ],
+       "maps": [
+        "5704e554d2720bac5b8b456e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e554d2720bac5b8b456e",
+         "positions": [
+          {
+           "x": -195.54102,
+           "y": -2.9655952,
+           "z": -77.316986
+          }
+         ]
+        }
+       ],
+       "parent": "67e561c8975a2620b00b388f"
+      },
+      {
+       "id": "68ec68e1137e88d6f94cf1fa",
+       "text": "Obtain A.P.'s personal belongings",
+       "type": "findItem",
+       "items": [
+        "67ee7680562d5057e60ccc3a"
+       ],
+       "maps": []
+      },
+      {
+       "id": "68ec690864eb5ad29037c8ca",
+       "text": "Obtain A.P.'s data storage device",
+       "type": "findQuestItem",
+       "questItem": "67ee77389fcc485cf10615f3",
+       "maps": [
+        "5704e554d2720bac5b8b456e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e554d2720bac5b8b456e",
+         "positions": [
+          {
+           "x": -283.71912,
+           "y": 2.8676033,
+           "z": -88.14191
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68ec69606665411e26746c35",
+       "text": "Decrypt the flash drive from A.P.'s room",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68feaf8caa7a8463b8e873a6",
+       "text": "Ask Mechanic for help",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68ec69e3234c86444b09d2f2",
+       "text": "Hand over 5,000,000 Roubles to Mechanic",
+       "type": "giveItem",
+       "count": 5000000,
+       "items": [
+        "5449016a4bdc2d6f028b456f"
+       ],
+       "maps": []
+      },
+      {
+       "id": "68ec6a093473fe8fe28b8543",
+       "text": "Hand over the A.P. flash drive to Mechanic",
+       "type": "giveQuestItem",
+       "questItem": "68e7d1be6656898e78015bd9",
+       "maps": []
+      },
+      {
+       "id": "68eef29ea45d3ca8ff926f44",
+       "text": "Wait for the news from Elektronik",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68ef9d464d1064a1491ca10f",
+       "text": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "68c14b734a7e0bada00f8fd4"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "67e562960f167ed6145e0c93",
+       "text": "Access A.P.'s corporate apartment",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "67ee7680562d5057e60ccc3a"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "68efb271fd3876d3ce82595e",
+       "text": "Investigate A.P.'s apartment",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "67ee7680562d5057e60ccc3a"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "67e56349cefdf8b088f2edc9",
+       "text": "Access the hidden room in A.P.'s apartment",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "68c14b734a7e0bada00f8fd4"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "68efb30da8559201e9692841",
+       "text": "Study the TerraGroup documentation in A.P.'s office",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": 143.24998,
+           "y": 3.2059999,
+           "z": -34.91011
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68efb3141b50f578fd8ce68e",
+       "text": "Study the role of the Blue Ice catalyst in The Unheard's protocol",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": 140.93707,
+           "y": 3.9409995,
+           "z": -34.406044
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68efb34a34386cb7350e552a",
+       "text": "Learn more about The Unheard's protocol",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": -87.287994,
+           "y": 2.3659992,
+           "z": 239.539
+          },
+          {
+           "x": 141.73799,
+           "y": 3.389,
+           "z": -34.775
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68efb3512b07b367450de5fc",
+       "text": "Figure out how The Unheard are connected to Tarkov",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": 143.302,
+           "y": 3.955,
+           "z": -32.906998
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "blue-fire",
+   "name": "Blue Fire",
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Blue_Fire",
+   "start": [
+    "Pick up and read EMERCOM leaflet or Note by Item #1156 from one of the following locations:",
+    "Inside a green shipping container at the Scav base/EMERCOM camp on Woods",
+    "On a tent west of the highway in the area near the \"Path to River\" extraction on Interchange",
+    "On a tent at the highway on Interchange",
+    "At the EMERCOM medical unit on the first floor of the ULTRA shopping mall on Interchange",
+    "On a table in the prototype weapon area inside The Labyrinth"
+   ],
+   "after": [],
+   "groups": [
+    {
+     "steps": [
+      {
+       "id": "68e79075869625375c90c382",
+       "text": "Talk to Mechanic about the EMP blast",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68e7909afdbe5686163f0808",
+       "text": "Gain access to Mechanic",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68e79075869625375c90c382"
+      },
+      {
+       "id": "67dbffc1b68b82b75762d7f9",
+       "text": "Locate and obtain the device fragment",
+       "type": "findItem",
+       "items": [
+        "68e6394e658d876c930977b1"
+       ],
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": 65.651,
+           "y": 8.205,
+           "z": 317.266
+          },
+          {
+           "x": 190.6231,
+           "y": 0.1277,
+           "z": 228.5146
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "67dbffd3805e26244091af8e",
+       "text": "Hand over the device fragment to Mechanic",
+       "type": "giveItem",
+       "items": [
+        "68e6394e658d876c930977b1"
+       ],
+       "maps": []
+      },
+      {
+       "id": "67dc0086b21e6bd940578ced",
+       "text": "Plant the hacking device in the server room in the Lab",
+       "type": "plantItem",
+       "items": [
+        "68e63a53371639e1e4004b6e"
+       ],
+       "maps": [
+        "5b0fc42d86f7744a585f9105"
+       ]
+      },
+      {
+       "id": "wiki:blue-fire:talk-to-mechanic",
+       "text": "Talk to Mechanic",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "67dc00dfbb13159031c752a6",
+       "text": "Keep the fragment of Item 1156 for yourself or hand it over to Mechanic",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68e8d7b563fa6ade0f6327e5",
+       "text": "Find a lead on Item 1156",
+       "type": "findItem",
+       "items": [
+        "6877c2dcda2a05d0cb04f983"
+       ],
+       "maps": [
+        "5704e4dad2720bb55b8b4567",
+        "5b0fc42d86f7744a585f9105",
+        "65b8d6f5cdde2479cb2a3125",
+        "6a294a5b5eb5f9a1700417b7"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e4dad2720bb55b8b4567",
+         "positions": [
+          {
+           "x": -81.425,
+           "y": 19.59,
+           "z": -77.676
+          }
+         ]
+        },
+        {
+         "map": "5b0fc42d86f7744a585f9105",
+         "positions": [
+          {
+           "x": -195.7232,
+           "y": 4.95687,
+           "z": -401.0529
+          }
+         ]
+        },
+        {
+         "map": "65b8d6f5cdde2479cb2a3125",
+         "positions": [
+          {
+           "x": -19.5214,
+           "y": 30.5539,
+           "z": 46.3186
+          }
+         ]
+        },
+        {
+         "map": "6a294a5b5eb5f9a1700417b7",
+         "positions": [
+          {
+           "x": -195.7232,
+           "y": 4.95687,
+           "z": -401.0529
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68e8d86c4164b921197ef0af",
+       "text": "Investigate the Rus Post office",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": 51.335,
+           "y": 1.941,
+           "z": 113.432
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68e8d8c79a957773413b115f",
+       "text": "Locate the Rus Post Car",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "68e63b56ad8cba49190ea529"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "68e8da01fdb6719b81d22ab9",
+       "text": "Obtain the blueprint for Item 1156",
+       "type": "findItem",
+       "items": [
+        "689b52d6886e9848a4085917"
+       ],
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": 23.383,
+           "y": 1.271,
+           "z": 106.101
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "they-are-already-here",
+   "name": "They Are Already Here",
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/They_Are_Already_Here",
+   "start": [
+    "Pick up and read Note about the Eye of the World from one of the following locations:",
+    "In the \"marked room\" at the three-story dorms on Customs",
+    "In the \"marked rooms\" RB-BK, RB-VO and RB-PKPM on Reserve",
+    "At the marked circle in the dilapidated village in the north of Woods",
+    "In the house on the island on Shoreline"
+   ],
+   "after": [],
+   "groups": [
+    {
+     "steps": [
+      {
+       "id": "68e79e9c013734664b218cb3",
+       "text": "Learn more about the hooded men/Learn more about the people leaving strange symbols in Tarkov",
+       "type": "visit",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6",
+        "5704e3c2d2720bac5b8b4567",
+        "5704e554d2720bac5b8b456e",
+        "5704e5fad2720bc05b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 183.114,
+           "y": 5.9715,
+           "z": 182.225
+          }
+         ]
+        },
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": -90.47095,
+           "y": 12.579,
+           "z": -716.927
+          }
+         ]
+        },
+        {
+         "map": "5704e554d2720bac5b8b456e",
+         "positions": [
+          {
+           "x": 243.23439,
+           "y": -63.480495,
+           "z": 438.24542
+          },
+          {
+           "x": 245.37697,
+           "y": -63.594597,
+           "z": 435.81012
+          }
+         ]
+        },
+        {
+         "map": "5704e5fad2720bc05b8b4567",
+         "positions": [
+          {
+           "x": -154.682,
+           "y": -8.4762,
+           "z": 71.16101
+          },
+          {
+           "x": -123.26599,
+           "y": -13.687,
+           "z": 30.791016
+          },
+          {
+           "x": 191.30103,
+           "y": -6.058,
+           "z": -227.43498
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68bc19ad0be47ffe301db8a0",
+       "text": "Locate a place connected to the Eye of the World",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68e2f12bed4961f3b619381d",
+       "text": "Learn more about the cultist's victim from the torture room",
+       "type": "visit",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e4dad2720bb55b8b4567",
+         "positions": [
+          {
+           "x": -301.8365,
+           "y": 0.5618,
+           "z": -315.2741
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68bc344f639c10be50558d6a",
+       "text": "Locate the cult victim's apartment",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "68e96180901b9b10270f1eed"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "68bc4228fb3735a6fc5897dc",
+       "text": "Obtain the key to the apartment",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "68e96180901b9b10270f1eed"
+       ],
+       "maps": [],
+       "parent": "68bc344f639c10be50558d6a"
+      },
+      {
+       "id": "68e2f41bf02c52291042a3aa",
+       "text": "Investigate the victim's apartment",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": -55.5792,
+           "y": 10.0641,
+           "z": -155.3683
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68e2f43f658e1944967717d6",
+       "text": "Obtain the victim's first audio tape",
+       "type": "findItem",
+       "items": [
+        "6811e9119b009e592c07a59e"
+       ],
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": -55.169,
+           "y": 10.0618,
+           "z": -155.056
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68e2f412da3da7800550bcca",
+       "text": "Obtain and read the book that the cultists planted with Igor",
+       "type": "findItem",
+       "items": [
+        "689b53222c175da5bf083ba3"
+       ],
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": -56.9195,
+           "y": 10.5607,
+           "z": -152.9323
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68bc47ec6de448aac12c22e9",
+       "text": "Ask Mechanic about the Eye of the World",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68fe53f12b2bbb7f94334484",
+       "text": "Gain access to Mechanic",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68bc47ec6de448aac12c22e9"
+      },
+      {
+       "id": "68589307a77e480f775134e1",
+       "text": "Locate and neutralize a Cultist priest",
+       "type": "shoot",
+       "maps": []
+      },
+      {
+       "id": "68e3b6156e7f1964549c75d4",
+       "text": "Obtain more information about the Eye of the World",
+       "type": "findItem",
+       "items": [
+        "68ea9b43b8469178710c158e"
+       ],
+       "maps": [
+        "56f40101d2720b2a4d8b45d6",
+        "5704e5fad2720bc05b8b4567",
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 183.263,
+           "y": 5.976,
+           "z": 184.846
+          }
+         ]
+        },
+        {
+         "map": "5704e5fad2720bc05b8b4567",
+         "positions": [
+          {
+           "x": -154.96997,
+           "y": -8.594122,
+           "z": 76.86499
+          },
+          {
+           "x": -121.526,
+           "y": -13.651,
+           "z": 25.575012
+          },
+          {
+           "x": 189.42358,
+           "y": -6.2035,
+           "z": -227.17848
+          }
+         ]
+        },
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": -132.5416,
+           "y": 8.7219,
+           "z": 269.8944
+          },
+          {
+           "x": 186.3054,
+           "y": 1.154,
+           "z": 226.2638
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68bc6bb66bdc2ed0e15d1762",
+       "text": "Locate the place marked with the Eye of the World on Lighthouse",
+       "type": "visit",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ]
+      },
+      {
+       "id": "68e3cfb56d2dff9ad6b618a4",
+       "text": "Investigate the ransacked cultist room in the chalet",
+       "type": "visit",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e4dad2720bb55b8b4567",
+         "positions": [
+          {
+           "x": -74.4043,
+           "y": 21.962,
+           "z": -67.7018
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68bc6cda0fd9f69c1c860815",
+       "text": "Locate the victim's belongings",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68e3cfb56d2dff9ad6b618a4"
+      },
+      {
+       "id": "68bc6e5e79239e9ac6b14897",
+       "text": "Locate and obtain the key mentioned in the victim's note",
+       "type": "findQuestItem",
+       "questItem": "68c721ef980898142c0b3c5a",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e4dad2720bb55b8b4567",
+         "positions": [
+          {
+           "x": -94.951,
+           "y": 18.599,
+           "z": -16.103
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68bc683e2e2cb4ecf0c534e8",
+       "text": "Locate the place marked with the Eye of the World on Woods",
+       "type": "visit",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ]
+      },
+      {
+       "id": "68e3bbd3c0923a97a98a163c",
+       "text": "Investigate the cultists' house marked with the Eye of the World",
+       "type": "visit",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e3c2d2720bac5b8b4567",
+         "positions": [
+          {
+           "x": -135.30298,
+           "y": 10.874,
+           "z": -684.219
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68bc4e7c6152f6fbaa4f1201",
+       "text": "Locate the place marked with the Eye of the World on Shoreline",
+       "type": "visit",
+       "maps": [
+        "5704e554d2720bac5b8b456e"
+       ]
+      },
+      {
+       "id": "68e3bb8a6e6d760057339232",
+       "text": "Investigate the area around the Sordi communications tower",
+       "type": "visit",
+       "maps": [
+        "5704e554d2720bac5b8b456e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e554d2720bac5b8b456e",
+         "positions": [
+          {
+           "x": -710.00305,
+           "y": -29.730698,
+           "z": 106.805
+          },
+          {
+           "x": 293.81525,
+           "y": -56.215897,
+           "z": 121.8376
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68bc5954ea85c1ca2df2c19c",
+       "text": "Repair the Sordi tower",
+       "type": "plantItem",
+       "items": [
+        "590c2e1186f77425357b6124"
+       ],
+       "maps": []
+      },
+      {
+       "id": "690413d50750895a590a3bbf",
+       "text": "Restore Arshavin's keycard",
+       "type": "plantQuestItem",
+       "questItem": "68c721ef980898142c0b3c5a",
+       "maps": []
+      },
+      {
+       "id": "68bc7db61eac78aabb22522c",
+       "text": "Gain access to NGO Cobalt's secret facility",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "68cc09872bdcc15c010c2668"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "68e67b3b562f8478deb450af",
+       "text": "Restore power at the station",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68bea19153b3d0eb64d2003a",
+       "text": "Turn on the cooling system in the server room",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68e57f11020d1274f717efaf",
+       "text": "Install a flash drive to download the data",
+       "type": "plantItem",
+       "items": [
+        "590c621186f774138d11ea29"
+       ],
+       "maps": []
+      },
+      {
+       "id": "68e5976a0a045554d26a7d8c",
+       "text": "Investigate ARRS Station 14-4 KORD thoroughly",
+       "type": "visit",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": -204.1462,
+           "y": 18.517,
+           "z": -356.9037
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68bc7f690038ec4d99ec7a77",
+       "text": "Survive and extract from Interchange",
+       "type": "extract",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ]
+      },
+      {
+       "id": "690420e9f34c0074532b1aa2",
+       "text": "Find a way to disconnect the station from external agents",
+       "type": "findQuestItem",
+       "questItem": "6877c84d020406d3ea060551",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": -208.9501,
+           "y": 18.3181,
+           "z": -356.9626
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "690a15748850c7c2ccc34e38",
+       "text": "Restore the ARRS station to backup settings",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "690a144cb3bb1e6f6cb9b95d",
+       "text": "Check that the station power is turned on",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "690a15748850c7c2ccc34e38"
+      },
+      {
+       "id": "6914d59b1bd36f988e0d95be",
+       "text": "Collect the flash drive from the ARRS station",
+       "type": "visit",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dbc024597771384a510d",
+         "positions": [
+          {
+           "x": -204.2706,
+           "y": 17.9604,
+           "z": -363.6267
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "691509592ce11cbec81adf13",
+       "text": "Survive and extract from Interchange",
+       "type": "extract",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ]
+      },
+      {
+       "id": "68bc802a6df67927e13893a7",
+       "text": "Hand over the flash drive with data to Mechanic",
+       "type": "giveQuestItem",
+       "questItem": "68c725b516027530a50f0d4b",
+       "maps": []
+      },
+      {
+       "id": "69041d636437f226275b55a0",
+       "text": "Read the ARRS station specifications",
+       "type": "visit",
+       "maps": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "accidental-witness",
+   "name": "Accidental Witness",
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Accidental_Witness",
+   "start": [
+    "Locate the white scribbled-on car in the courtyard of the dormitories on Customs."
+   ],
+   "after": [],
+   "groups": [
+    {
+     "steps": [
+      {
+       "id": "68f0f7d9a3fa68269236e047",
+       "text": "Figure out where Kozlov lived",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f0f88d1684e5a7eecbac40",
+       "text": "Read the note on Kozlov's door",
+       "type": "visit",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 231.3822,
+           "y": 1.3087,
+           "z": 160.72774
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68f10c6d450cc4e461d7d95b",
+       "text": "Find out what Kozlov was involved in",
+       "type": "findItem",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 227.4276,
+           "y": 0.7783,
+           "z": 160.0569
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68f0ff6bb0c5f1c1e59ee772",
+       "text": "Access Kozlov's room",
+       "type": "visit",
+       "optional": true,
+       "requiredKeys": [
+        [
+         "59136e1e86f774432f15d133"
+        ]
+       ],
+       "maps": [],
+       "parent": "68f10c6d450cc4e461d7d95b"
+      },
+      {
+       "id": "68f1003a16005381985a06e5",
+       "text": "Figure out where to get Kozlov's key",
+       "type": "visit",
+       "optional": true,
+       "requiredKeys": [
+        [
+         "59136e1e86f774432f15d133"
+        ]
+       ],
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 230.1071,
+           "y": 0.894052,
+           "z": 154.58746
+          }
+         ]
+        }
+       ],
+       "parent": "68f10c6d450cc4e461d7d95b"
+      },
+      {
+       "id": "68f10ca30e1534718d91279f",
+       "text": "Investigate Kozlov's room",
+       "type": "visit",
+       "optional": true,
+       "requiredKeys": [
+        [
+         "59136e1e86f774432f15d133"
+        ]
+       ],
+       "maps": [],
+       "parent": "68f10c6d450cc4e461d7d95b"
+      },
+      {
+       "id": "68f115c333e89b83374fe8c9",
+       "text": "Ask the traders about Anastasia",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68f117d2c52671056c769396",
+       "text": "Access Skier's accomplice's apartment",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "68e960db934bf7b02d005dab"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "68f118992b0bc88a2b4f1f61",
+       "text": "Find the key to the apartment",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "68e960db934bf7b02d005dab"
+       ],
+       "maps": [],
+       "parent": "68f117d2c52671056c769396"
+      },
+      {
+       "id": "68f1191a5344aa2765f03322",
+       "text": "Learn more about Skier's accomplice",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": 99.92601,
+           "y": 0.93600273,
+           "z": 138.12097
+          },
+          {
+           "x": 100.66301,
+           "y": 1.0850029,
+           "z": 134.97427
+          },
+          {
+           "x": 102.812,
+           "y": 1.1290026,
+           "z": 140.20598
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "6907e6e7dfe4440eca8e7c4b",
+       "text": "Investigate the apartment",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": 99.309006,
+           "y": 1.5800028,
+           "z": 138.68698
+          },
+          {
+           "x": 103.003006,
+           "y": 1.5840025,
+           "z": 134.82298
+          }
+         ]
+        }
+       ],
+       "parent": "68f1191a5344aa2765f03322"
+      },
+      {
+       "id": "68f11ad800eefa59290cede0",
+       "text": "Read the documents in Skier's accomplice's apartment",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": 98.7619,
+           "y": 1.4140029,
+           "z": 137.49818
+          },
+          {
+           "x": 100.26201,
+           "y": 0.99900293,
+           "z": 135.49698
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68f11af4fdaaf4ef0473e514",
+       "text": "Survive and extract from Streets of Tarkov",
+       "type": "extract",
+       "maps": [
+        "5714dc692459777137212e12"
+       ]
+      },
+      {
+       "id": "68f3b826eece50a3d96ebb71",
+       "text": "Report to Skier",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68f3c0757ce65108fed2f60d",
+       "text": "Talk to Ragman",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68f3c0bd71c8131919a831b9",
+       "text": "Locate Anastasia's apartment",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f3c10b376fa4425ce02422",
+       "text": "Learn more about Anastasia",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": 226.78,
+           "y": 2.6019998,
+           "z": 223.432
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68f3c0fa5c45556144c8ae24",
+       "text": "Investigate the entrance of Anastasia's building",
+       "type": "visit",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5714dc692459777137212e12",
+         "positions": [
+          {
+           "x": 226.8019,
+           "y": 2.658001,
+           "z": 223.5899
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68f3c1a2c82e41734e534113",
+       "text": "Locate courier Pasha",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f3c1cc71168ddd4c1889bc",
+       "text": "Search the ambush spot",
+       "type": "visit",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 280.046,
+           "y": 2.281,
+           "z": 135.0892
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68f3c383821de27bfba5655d",
+       "text": "Talk to Skier",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68f3c3b9840a2e65ebc7fee1",
+       "text": "Locate Reshala's stash",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "68e95f4fa4a577e907015787"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "68f3c51a829dc8fbee1f3651",
+       "text": "Locate and neutralize Reshala",
+       "type": "shoot",
+       "optional": true,
+       "maps": [],
+       "parent": "68f3c3b9840a2e65ebc7fee1"
+      },
+      {
+       "id": "68f3c46286136e291b3decea",
+       "text": "Obtain the key to Reshala's stash",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "68e95f4fa4a577e907015787"
+       ],
+       "maps": [],
+       "parent": "68f3c3b9840a2e65ebc7fee1"
+      },
+      {
+       "id": "68f3c48fd6712209faa7b385",
+       "text": "Investigate Reshala's bunkhouse",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "68e95f4fa4a577e907015787"
+        ]
+       ],
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 85.7413,
+           "y": 2.2573,
+           "z": -102.5802
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68f3c4a12ae2a7bb9c6a7c8a",
+       "text": "Obtain Reshala's work notes",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "68d2f302be7c1493b90cd3f5"
+       ],
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 84.0841,
+           "y": 2.824,
+           "z": -105.86
+          }
+         ]
+        }
+       ],
+       "parent": "68f3c48fd6712209faa7b385"
+      },
+      {
+       "id": "6907f9955766c2f7c917f84e",
+       "text": "Obtain courier Pasha's belongings",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "68d2f4fc17b59ead010894b6"
+       ],
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ],
+       "possibleLocations": [
+        {
+         "map": "56f40101d2720b2a4d8b45d6",
+         "positions": [
+          {
+           "x": 83.9509,
+           "y": 1.9557,
+           "z": -104.0642
+          }
+         ]
+        }
+       ],
+       "parent": "68f3c48fd6712209faa7b385"
+      },
+      {
+       "id": "68f3c5703dba2961fcf0fa76",
+       "text": "Locate Kozlov's hideout",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f3c5983d4d0d0bb462815c",
+       "text": "Locate and obtain Kozlov's evidence",
+       "type": "findItem",
+       "items": [
+        "688897e094cca0a80b070aed"
+       ],
+       "maps": [
+        "5704e554d2720bac5b8b456e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e554d2720bac5b8b456e",
+         "positions": [
+          {
+           "x": 302.37354,
+           "y": -55.817696,
+           "z": 118.79
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-labyrinth",
+   "name": "The Labyrinth",
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/The_Labyrinth_(story_chapter)",
+   "start": [
+    "Locate the The Labyrinth transit on Shoreline. The transit is located in the basement of the health resort west wing and requires the Knossos LLC facility key."
+   ],
+   "after": [],
+   "groups": [
+    {
+     "steps": [
+      {
+       "id": "68e3aa759490da153915d7bb",
+       "text": "Ask the traders about the underground facility",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68e3aa7c8d0dd19dc845cbcc",
+       "text": "Ask Therapist how to access the underground facility",
+       "type": "dialogue",
+       "optional": true,
+       "maps": [],
+       "parent": "68e3aa759490da153915d7bb"
+      },
+      {
+       "id": "68e4cf9b9faf030025469bef",
+       "text": "Wait for Jaeger to gather the keycards",
+       "type": "dialogue",
+       "requiredKeys": [
+        [
+         "679b9819a2f2dd4da9023512"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "694a79ac3b98590cfb8423b0",
+       "text": "Figure out what happened to the BEAR squad",
+       "type": "visit",
+       "maps": [
+        "6733700029c367a3d40b02af"
+       ],
+       "possibleLocations": [
+        {
+         "map": "6733700029c367a3d40b02af",
+         "positions": [
+          {
+           "x": 8.548301,
+           "y": 0.0511,
+           "z": 3.1995006
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68e4dc6ce8f4a928b9c97683",
+       "text": "Locate the entrance to the underground facility beneath the Health Resort",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "694a79ac3b98590cfb8423b0"
+      },
+      {
+       "id": "6907cf0a8bade80b86f79c5d",
+       "text": "Access the facility",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "694a79ac3b98590cfb8423b0"
+      },
+      {
+       "id": "68e4e3eca3ce127ce890ec2f",
+       "text": "Locate the traces of the BEAR squad in The Labyrinth",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "6733700029c367a3d40b02af"
+       ],
+       "possibleLocations": [
+        {
+         "map": "6733700029c367a3d40b02af",
+         "positions": [
+          {
+           "x": -12.567916,
+           "y": 0.1175,
+           "z": -22.765644
+          }
+         ]
+        }
+       ],
+       "parent": "694a79ac3b98590cfb8423b0"
+      },
+      {
+       "id": "68e4e506dbb7abb1bc047018",
+       "text": "Investigate the BEAR squad regroup spot at Item 1156",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "694a79ac3b98590cfb8423b0"
+      },
+      {
+       "id": "68e4e5235f8c749cfca48679",
+       "text": "Locate the squad leader",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "694a79ac3b98590cfb8423b0"
+      },
+      {
+       "id": "68e4e546688ec98b13d6350a",
+       "text": "Gather more information about the squad",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "6733700029c367a3d40b02af"
+       ],
+       "possibleLocations": [
+        {
+         "map": "6733700029c367a3d40b02af",
+         "positions": [
+          {
+           "x": 16.563803,
+           "y": 0.0461,
+           "z": 4.6572003
+          }
+         ]
+        }
+       ],
+       "parent": "694a79ac3b98590cfb8423b0"
+      },
+      {
+       "id": "68ffe508dcb52296aa8a4006",
+       "text": "Investigate the 5 lab staff bodies",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "694a79ac3b98590cfb8423b0"
+      },
+      {
+       "id": "68e4e8b45fae2c907a1c4343",
+       "text": "Access the locked office",
+       "type": "visit",
+       "optional": true,
+       "requiredKeys": [
+        [
+         "679baace4e9ca6b3d80586b2"
+        ]
+       ],
+       "maps": [],
+       "parent": "694a79ac3b98590cfb8423b0"
+      },
+      {
+       "id": "68e4e97ed2c83e861e65119c",
+       "text": "Listen to the audio tape from the office",
+       "type": "visit",
+       "maps": [
+        "6733700029c367a3d40b02af"
+       ],
+       "possibleLocations": [
+        {
+         "map": "6733700029c367a3d40b02af",
+         "positions": [
+          {
+           "x": 8.548301,
+           "y": 0.0511,
+           "z": 3.1995006
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68ffe3c1a2925d6e5d85cc40",
+       "text": "Hand over the audio tape to Jaeger",
+       "type": "giveItem",
+       "items": [
+        "688897992f6b5b76380e6af9"
+       ],
+       "maps": []
+      },
+      {
+       "id": "68ffd719b3d6b70b0d469760",
+       "text": "Read the Labyrinth facility research report",
+       "type": "visit",
+       "maps": [
+        "5704e554d2720bac5b8b456e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e554d2720bac5b8b456e",
+         "positions": [
+          {
+           "x": -272.2697,
+           "y": -65.37669,
+           "z": 480.986
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68ffd68b52fa44fe7cb35762",
+       "text": "Locate and obtain the Labyrinth facility research report",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "68d2fdbbf8817df4690db3d5"
+       ],
+       "maps": [
+        "5704e554d2720bac5b8b456e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e554d2720bac5b8b456e",
+         "positions": [
+          {
+           "x": -272.2697,
+           "y": -65.37669,
+           "z": 480.986
+          }
+         ]
+        }
+       ],
+       "parent": "68ffd719b3d6b70b0d469760"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-ticket",
+   "name": "The Ticket",
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/The_Ticket",
+   "start": [
+    "Continue from Falling Skies after obtaining the armored case and start the Mr. Kerman terminal chain."
+   ],
+   "after": [
+    "falling-skies"
+   ],
+   "groups": [
+    {
+     "steps": [
+      {
+       "id": "wiki:the-ticket:obtain-intelligence-center-level-1",
+       "text": "Obtain Intelligence Center level 1",
+       "type": "findItem",
+       "maps": []
+      },
+      {
+       "id": "68d921de0d2f39698f6562c1",
+       "text": "Talk to Mr. Kerman",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68e1a87e4c6b5f9e825bf3a0",
+       "text": "Wait for Mr. Kerman to reach out",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68d9290c4d67043271847892",
+       "text": "Talk to Prapor",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68d9319732ca4fa98b0ca90f",
+       "text": "Talk to Mr. Kerman",
+       "type": "dialogue",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "condition": "If the Armored case was given to Prapor in Falling Skies",
+     "branch": true,
+     "steps": [
+      {
+       "id": "67bc700fbbf2563b14c50abc",
+       "text": "Locate the camp of Prapor's people on Lighthouse",
+       "type": "visit",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ]
+      },
+      {
+       "id": "68d9a1a4b21940c70508506e",
+       "text": "Find any clues about Prapor's people's intentions",
+       "type": "findItem",
+       "items": [
+        "689b5093987b304021088e91"
+       ],
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e4dad2720bb55b8b4567",
+         "positions": [
+          {
+           "x": -57.383842,
+           "y": 39.8674,
+           "z": 456.27435
+          },
+          {
+           "x": -55.57206,
+           "y": 39.5757,
+           "z": 461.51907
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68f4de9df50153689f033322",
+       "text": "Talk to Mr. Kerman",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68dabd4ad16134208310ad64",
+       "text": "Talk to Lightkeeper",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "692eb8a5997e309c890d4ac1",
+       "text": "Gain access to Lightkeeper",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f4dc0c8ea1b5f183d9c25b",
+       "text": "Stay on good terms with Lightkeeper",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "67bc79d9d5807d6fa5b18466",
+       "text": "Obtain 3 TerraGroup \"Blue Folders\" materials",
+       "type": "findItem",
+       "count": 3,
+       "items": [
+        "6389c8c5dbfd5e4b95197e6b"
+       ],
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:bring-the-found-items-to-lightkeeper",
+       "text": "Bring the found items to Lightkeeper",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "67bc7aeb828af7a5f180b291",
+       "text": "Launch a yellow signal flare in front of ULTRA's main entrance on Interchange",
+       "type": "useItem",
+       "maps": [
+        "5714dbc024597771384a510d"
+       ]
+      },
+      {
+       "id": "67bc7afbff2e9e386993ea66",
+       "text": "Eliminate any 15 targets in one raid on Interchange",
+       "type": "shoot",
+       "count": 15,
+       "maps": [
+        "5714dbc024597771384a510d"
+       ]
+      },
+      {
+       "id": "68dacb518adba673600f2536",
+       "text": "Talk to Lightkeeper",
+       "type": "dialogue",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "condition": "Once you have the case",
+     "steps": [
+      {
+       "id": "68e2d8d52a2449612b06ac9d",
+       "text": "Unlock the armored case",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68e2ecfeb88d405a420774f8",
+       "text": "Obtain the \"Ticket\"",
+       "type": "findItem",
+       "items": [
+        "67bdea8667098e658f064695"
+       ],
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:reach-loyalty-level-2-with-mechanic",
+       "text": "Reach Loyalty Level 2 with Mechanic",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68dad4ef477377b3e04d718d",
+       "text": "Ask Mechanic for help",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "67bc885febc1b9a2446146c2",
+       "text": "Obtain the Experimental signal jammer",
+       "type": "findQuestItem",
+       "questItem": "67bdea3ecf0cc29475092196",
+       "maps": [
+        "5b0fc42d86f7744a585f9105",
+        "6a294a5b5eb5f9a1700417b7"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5b0fc42d86f7744a585f9105",
+         "positions": [
+          {
+           "x": -231.465,
+           "y": 4.8372,
+           "z": -340.676
+          },
+          {
+           "x": -213.42912,
+           "y": 1.141,
+           "z": -305.78516
+          },
+          {
+           "x": -101.158,
+           "y": 0.942,
+           "z": -430.9481
+          }
+         ]
+        },
+        {
+         "map": "6a294a5b5eb5f9a1700417b7",
+         "positions": [
+          {
+           "x": -231.465,
+           "y": 4.8372,
+           "z": -340.676
+          },
+          {
+           "x": -213.42912,
+           "y": 1.141,
+           "z": -305.78516
+          },
+          {
+           "x": -101.158,
+           "y": 0.942,
+           "z": -430.9481
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "68e2eb399f73b1a93ded4c47",
+       "text": "Gain access to The Lab",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "5b0fc42d86f7744a585f9105"
+       ],
+       "parent": "67bc885febc1b9a2446146c2"
+      },
+      {
+       "id": "67bc886390e71643f037a60f",
+       "text": "Obtain the TerraGroup Labs access keycard",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "5c94bbff86f7747ee735c08f"
+       ],
+       "maps": [],
+       "parent": "67bc885febc1b9a2446146c2"
+      },
+      {
+       "id": "68e2eb7fd393583cd94c4ea0",
+       "text": "Use the Experimental signal jammer to unlock the case",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68fbdbae729bd58bc80974f4",
+       "text": "Read the instructions from the armored case",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68dc2693e3ba78b216aa93bd",
+       "text": "Contact Mr. Kerman",
+       "type": "dialogue",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "title": "If you accept Mr. Kerman's offer",
+     "endings": [
+      "savior",
+      "debtor",
+      "fallen"
+     ],
+     "branch": true,
+     "steps": [
+      {
+       "id": "68e2e61ba1f1d0daa8d25101",
+       "text": "Accept Mr. Kerman's offer",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "67bc943b38c9039da6e5a284",
+       "text": "Activate the RFID card from the case",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "67bdea8667098e658f064695"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:obtain-solar-power-level-1",
+       "text": "Obtain Solar Power level 1",
+       "type": "findItem",
+       "optional": true,
+       "maps": [],
+       "parent": "67bc943b38c9039da6e5a284"
+      },
+      {
+       "id": "68efcba85c7ddd51e1857a01",
+       "text": "Obtain a Blank RFID keycard",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "67c031b79320f644db06f456"
+       ],
+       "maps": [],
+       "parent": "67bc943b38c9039da6e5a284"
+      },
+      {
+       "id": "67bc9970a23671dbdd023d3a",
+       "text": "Obtain the Laboratory master pass",
+       "type": "findQuestItem",
+       "questItem": "67bdf097600629c8f20322e5",
+       "maps": [
+        "5b0fc42d86f7744a585f9105",
+        "6a294a5b5eb5f9a1700417b7"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5b0fc42d86f7744a585f9105",
+         "positions": [
+          {
+           "x": -269.087,
+           "y": 5.2523,
+           "z": -372.768
+          }
+         ]
+        },
+        {
+         "map": "6a294a5b5eb5f9a1700417b7",
+         "positions": [
+          {
+           "x": -269.087,
+           "y": 5.2523,
+           "z": -372.768
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "67bc9a1bee1bde80279ca7d4",
+       "text": "Use the Laboratory master pass to activate Kruglov's keycard",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "67bdea8667098e658f064695"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "68fe06facd232a319b476a78",
+       "text": "Gain access to The Lab",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "5b0fc42d86f7744a585f9105"
+       ],
+       "parent": "67bc9a1bee1bde80279ca7d4"
+      },
+      {
+       "id": "68fcc20ed1efc371307d4e47",
+       "text": "Obtain an RFID card encryption device",
+       "type": "findQuestItem",
+       "questItem": "67c0324acc87f341720274b6",
+       "maps": []
+      },
+      {
+       "id": "68e6a2c30efb846429f36bf7",
+       "text": "Talk to Mr. Kerman",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68e2eb699fdd17b8c4065264",
+       "text": "Talk to Mechanic",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68e6a6b0a2fae0a7a812325d",
+       "text": "Wait for a response from Mechanic",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "67bc9f527b52304e9e27ee5a",
+       "text": "Hand over 40 Physical Bitcoins to Mechanic",
+       "type": "giveItem",
+       "count": 40,
+       "items": [
+        "59faff1d86f7746c51718c9c"
+       ],
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:obtain-bitcoin-farm-level-1",
+       "text": "Obtain Bitcoin Farm level 1",
+       "type": "findItem",
+       "optional": true,
+       "maps": [],
+       "parent": "67bc9f527b52304e9e27ee5a"
+      },
+      {
+       "id": "68e6aa67ad4bcfc1a03333c9",
+       "text": "Obtain 40 Physical Bitcoins to pay for Elektronik's services",
+       "type": "findItem",
+       "optional": true,
+       "count": 40,
+       "items": [
+        "59faff1d86f7746c51718c9c"
+       ],
+       "maps": [],
+       "parent": "67bc9f527b52304e9e27ee5a"
+      },
+      {
+       "id": "67bca11cf4b9a801e92f1958",
+       "text": "Collect the RFID card encryption device to activate Kruglov's keycard",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "67bdea8667098e658f064695"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "68e3ef54ba6e16b054dc7b42",
+       "text": "Gain access to Streets of Tarkov",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "parent": "67bca11cf4b9a801e92f1958"
+      },
+      {
+       "id": "68e3ef1765d7acb61e859da1",
+       "text": "Access Kruglov's apartment on Streets of Tarkov",
+       "type": "visit",
+       "optional": true,
+       "requiredKeys": [
+        [
+         "68c165f1903341d88b092b2a"
+        ]
+       ],
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "parent": "67bca11cf4b9a801e92f1958"
+      },
+      {
+       "id": "67bdafe5be7a35664013f1ad",
+       "text": "Arrive at the entrance pathway to the port Terminal",
+       "type": "visit",
+       "maps": [
+        "65cc8f81a9aac3e77d0cfd3e"
+       ]
+      },
+      {
+       "id": "68e6b9b1ecabcb4c973b2cf4",
+       "text": "Swipe the keycard at the intercom reader",
+       "type": "visit",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "title": "If you refuse Mr. Kerman's offer",
+     "endings": [
+      "survivor"
+     ],
+     "branch": true,
+     "steps": [
+      {
+       "id": "67bdf920f72ddfffed2b9b8d",
+       "text": "Arrive at the entrance pathway to the port Terminal",
+       "type": "visit",
+       "maps": [
+        "65cc8f81a9aac3e77d0cfd3e"
+       ]
+      },
+      {
+       "id": "68efcc353316ee1b07b4b2ba",
+       "text": "Swipe the keycard at the intercom reader",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "67bdf04d66ca1d79a2024637"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "68e6a2cdfed9106cf6c920d2",
+       "text": "Talk to Prapor",
+       "type": "dialogue",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "title": "If you refuse Mr. Kerman's offer",
+     "endings": [
+      "survivor"
+     ],
+     "condition": "If you gave the Armored case to Prapor in Falling Skies",
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:the-ticket:hand-over-the-cash-to-prapor",
+       "text": "Hand over the cash to Prapor",
+       "type": "giveItem",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:collect-the-required-amount-in-rub-300-000-000",
+       "text": "Collect the required amount in RUB: 300,000,000",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "wiki:the-ticket:hand-over-the-cash-to-prapor"
+      }
+     ]
+    },
+    {
+     "title": "If you refuse Mr. Kerman's offer",
+     "endings": [
+      "survivor"
+     ],
+     "condition": "If you kept the Armored case from Prapor in Falling Skies",
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:the-ticket:hand-over-the-cash-to-prapor-2",
+       "text": "Hand over the cash to Prapor",
+       "type": "giveItem",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:collect-the-required-amount-in-rub-500-000-000",
+       "text": "Collect the required amount in RUB: 500,000,000",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "wiki:the-ticket:hand-over-the-cash-to-prapor-2"
+      },
+      {
+       "id": "wiki:the-ticket:complete-all-prapors-tasks-in-time",
+       "text": "Complete all Prapor's tasks in time",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:convert-the-evidence-folders-to-digital-format-a",
+       "text": "Convert the evidence folders to digital format and save them to an SSD",
+       "type": "visit",
+       "maps": [],
+       "parent": "wiki:the-ticket:complete-all-prapors-tasks-in-time"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-item-folder-with-terragroup-labs-evid",
+       "text": "Obtain the item: Folder with TerraGroup Labs evidence (Reports)",
+       "type": "findItem",
+       "optional": true,
+       "maps": [],
+       "parent": "wiki:the-ticket:convert-the-evidence-folders-to-digital-format-a"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-item-folder-with-terragroup-evidence-",
+       "text": "Obtain the item: Folder with TerraGroup evidence (Staff)",
+       "type": "findItem",
+       "optional": true,
+       "maps": [],
+       "parent": "wiki:the-ticket:convert-the-evidence-folders-to-digital-format-a"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-item-folder-with-terragroup-labs-evid-2",
+       "text": "Obtain the item: Folder with TerraGroup Labs evidence (Developments)",
+       "type": "findItem",
+       "optional": true,
+       "maps": [],
+       "parent": "wiki:the-ticket:convert-the-evidence-folders-to-digital-format-a"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-item-folder-with-terragroup-evidence--2",
+       "text": "Obtain the item: Folder with TerraGroup evidence (Finances)",
+       "type": "findItem",
+       "optional": true,
+       "maps": [],
+       "parent": "wiki:the-ticket:convert-the-evidence-folders-to-digital-format-a"
+      },
+      {
+       "id": "wiki:the-ticket:eliminate-any-50-targets-on-streets-of-tarkov",
+       "text": "Eliminate any 50 targets on Streets of Tarkov",
+       "type": "shoot",
+       "count": 50,
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "parent": "wiki:the-ticket:complete-all-prapors-tasks-in-time"
+      },
+      {
+       "id": "wiki:the-ticket:eliminate-4-pmc-operatives-in-one-raid",
+       "text": "Eliminate 4 PMC operatives in one raid",
+       "type": "shoot",
+       "count": 4,
+       "maps": [],
+       "parent": "wiki:the-ticket:complete-all-prapors-tasks-in-time"
+      },
+      {
+       "id": "wiki:the-ticket:report-to-prapor",
+       "text": "Report to Prapor",
+       "type": "dialogue",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "title": "If you refuse Mr. Kerman's offer",
+     "endings": [
+      "survivor"
+     ],
+     "condition": "Only if you fail to complete Prapor's tasks in time",
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:the-ticket:hand-over-secure-container-kappa-to-prapor",
+       "text": "Hand over Secure container Kappa to Prapor",
+       "type": "giveItem",
+       "items": [
+        "5c093ca986f7740a1867ab12"
+       ],
+       "maps": []
+      }
+     ]
+    },
+    {
+     "title": "If you accept Mr. Kerman's offer and agree to find evidence on TerraGroup",
+     "endings": [
+      "savior",
+      "debtor"
+     ],
+     "branch": true,
+     "steps": [
+      {
+       "id": "68eff999afc78b8a37fb6584",
+       "text": "Talk to Mr. Kerman",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "691e693540966bb93bd1d6a6",
+       "text": "Agree to find dirt on TerraGroup for Mr. Kerman",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:obtain-intelligence-center-level-3",
+       "text": "Obtain Intelligence Center level 3",
+       "type": "findItem",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "title": "If you accept Mr. Kerman's offer and agree to find evidence on TerraGroup",
+     "endings": [
+      "savior",
+      "debtor"
+     ],
+     "condition": "If player failed to obtain the major evidence from They Are Already Here",
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:the-ticket:dont-waste-the-second-chance-from-mr-kerman",
+       "text": "Don't waste the second chance from Mr. Kerman",
+       "type": "visit",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "title": "If you accept Mr. Kerman's offer and agree to find evidence on TerraGroup",
+     "endings": [
+      "savior",
+      "debtor"
+     ],
+     "condition": "If player received the major evidence from They Are Already Here",
+     "branch": true,
+     "steps": [
+      {
+       "id": "68f0154a0066922971815219",
+       "text": "Deliver the 8 major TerraGroup evidence to Mr. Kerman",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f018886f7970e2c2cb4db7",
+       "text": "Deliver the 36 minor TerraGroup evidence to Mr. Kerman",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68f0154a0066922971815219"
+      },
+      {
+       "id": "68f174e12488a7ab54dedeb7",
+       "text": "Negotiate with Mr. Kerman",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68f27802133262374f6aa07e",
+       "text": "Confirm with Mr. Kerman that all the evidence has been delivered",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68e90a73a3d110355b03e3a4",
+       "text": "Wait for Mr. Kerman's trusted contact to get in touch",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68ead7cf17dfeaf7227a5a66",
+       "text": "Talk to Fence",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:reach-4-0-reputation-with-fence",
+       "text": "Reach 4.0 reputation with Fence",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f107ca9efb74c9cf93f699",
+       "text": "Complete Fence's assignment",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f6c3264d2db3fea5ea145b",
+       "text": "Keep the reputation with Fence above 4.0",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69247e3953de0941eff6df58",
+       "text": "Eliminate 5 PMC operatives in one raid on Interchange",
+       "type": "shoot",
+       "count": 5,
+       "maps": [
+        "5714dbc024597771384a510d"
+       ]
+      },
+      {
+       "id": "6924820dbf8cf5498b05dac2",
+       "text": "Eliminate 5 PMC operatives in one raid on Shoreline",
+       "type": "shoot",
+       "count": 5,
+       "maps": [
+        "5704e554d2720bac5b8b456e"
+       ]
+      },
+      {
+       "id": "68f6c4c66b0d110ab742a742",
+       "text": "Tell Fence that the assignment is complete",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "68eadb1dd5f0fec15aecfa7d",
+       "text": "Reach 0.4 reputation with BTR Driver",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:obtain-solar-power-level-1-2",
+       "text": "Obtain Solar Power level 1",
+       "type": "findItem",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "title": "If you accept Mr. Kerman's offer and agree to find evidence on TerraGroup, but refuse to hand in more than 2 major evidence",
+     "endings": [
+      "debtor"
+     ],
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:the-ticket:ask-the-traders-how-to-leave-tarkov",
+       "text": "Ask the traders how to leave Tarkov",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:hand-over-the-military-flash-drive-with-compiled",
+       "text": "Hand over the military flash drive with compiled data to Lightkeeper",
+       "type": "giveQuestItem",
+       "questItem": "67c04b8de7a5da1e070f6dec",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:record-the-compiled-data-to-a-military-flash-dri",
+       "text": "Record the compiled data to a military flash drive",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "wiki:the-ticket:hand-over-the-military-flash-drive-with-compiled"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-topographic-intel-documents-on-lighth",
+       "text": "Obtain the topographic intel documents on Lighthouse",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "67c04b420610e91bea05699c",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ],
+       "parent": "wiki:the-ticket:hand-over-the-military-flash-drive-with-compiled"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-topographic-intel-documents-on-woods",
+       "text": "Obtain the topographic intel documents on Woods",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "67c04b351becc43a45071286",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ],
+       "parent": "wiki:the-ticket:hand-over-the-military-flash-drive-with-compiled"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-topographic-intel-documents-on-custom",
+       "text": "Obtain the topographic intel documents on Customs",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "67c04b286df6ad43b3005fb9",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ],
+       "parent": "wiki:the-ticket:hand-over-the-military-flash-drive-with-compiled"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-topographic-intel-documents-on-ground",
+       "text": "Obtain the topographic intel documents on Ground Zero",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "67c04b15e7a5da1e070f6dea",
+       "maps": [
+        "653e6760052c01c1c805532f"
+       ],
+       "parent": "wiki:the-ticket:hand-over-the-military-flash-drive-with-compiled"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-topographic-intel-documents-on-factor",
+       "text": "Obtain the topographic intel documents on Factory",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "67c04b062669b12ac6034866",
+       "maps": [
+        "55f2d3fd4bdc2d5f408b4567"
+       ],
+       "parent": "wiki:the-ticket:hand-over-the-military-flash-drive-with-compiled"
+      },
+      {
+       "id": "wiki:the-ticket:eliminate-30-pmcs-on-woods",
+       "text": "Eliminate 30 PMCs on Woods",
+       "type": "shoot",
+       "count": 30,
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ]
+      },
+      {
+       "id": "wiki:the-ticket:hand-over-100-pmc-dogtags-to-lightkeeper",
+       "text": "Hand over 100 PMC dogtags to Lightkeeper",
+       "type": "giveItem",
+       "count": 100,
+       "items": [
+        "59f32bb586f774757e1e8442",
+        "59f32c3b86f77472a31742f0",
+        "6662e9aca7e0b43baa3d5f74",
+        "6662e9cda7e0b43baa3d5f76",
+        "6662e9f37fa79a6d83730fa0",
+        "6662ea05f6259762c56f3189",
+        "675dc9d37ae1a8792107ca96",
+        "675dcb0545b1a2d108011b2b",
+        "6764202ae307804338014c1a",
+        "6764207f2fa5e32733055c4a",
+        "68418091b5b0c9e4c60f0e7a",
+        "684180bc51bf8645f7067bc8",
+        "684180ee9b6d80d840042e8a",
+        "684181208d035f60230f63f9",
+        "68df9908972cf1e1ec07256a",
+        "68df991142e96f583d042b8a",
+        "68df991dbeba86572e097ceb",
+        "68df9927a38a5e37d80df6c9",
+        "68df99975d4e135b130392ca",
+        "68df99a614ca2428b2017cd8",
+        "68df99b2f716906506098308",
+        "68df99c05d4e135b130392cc",
+        "68f0f60a121d878a2303eedb",
+        "68f0f63c645c14a02104142a",
+        "68f0f64f183146ea530330aa",
+        "68f0f662859ebec8d501b76a",
+        "68f153aa7da590b6df0515da",
+        "68f15cf222c8979ee308f495",
+        "68f15dbab2b53abd200b9378",
+        "68f15e26f1aa7e100a0ca208",
+        "68f15e53103c5d9d4f022c78",
+        "68fb41120760c7891606613c",
+        "68fb412b0760c7891606613e",
+        "68fb4143a854bc7ae80fad3e",
+        "68fb4157b280c103230e3b3c",
+        "6a3548e72a963bcdd8098649",
+        "6a3549435288a3fe6e085224",
+        "6a354a077e4ccdbe95005266",
+        "6a354a30652075cf460944c6",
+        "6a354a6240e6797a930312e5",
+        "6a354a6f8d465a55c70065c8",
+        "6a354a7e6632508bd10476d8",
+        "6a354a9a9cd7a91b45027a89",
+        "6a354aa56632508bd10476dc",
+        "6a354abe73339990030ca469",
+        "6aa2d537cfc9b36b300da067",
+        "6aa2d55e0b4e81daf20cd212",
+        "6aa2d585cfc9b36b300da06a",
+        "6aa2d5af0b4e81daf20cd215",
+        "6aa2d5d3667ebebca605d8f6",
+        "6aa2d5ee11d6c6361804dd57",
+        "6ab2d6031c7d617b290dd2b0",
+        "6ab2d68819b981e6870f35d3",
+        "6ab60a252bc101093f05029f",
+        "6ab60a4d5c0779ba1e0aabad",
+        "6ab60a57615ae75bdd0e39ce",
+        "6ab60a62d60e0dec3e04ff2c"
+       ],
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:obtain-100-pmc-dogtags",
+       "text": "Obtain 100 PMC dogtags",
+       "type": "findItem",
+       "optional": true,
+       "count": 100,
+       "items": [
+        "59f32bb586f774757e1e8442",
+        "59f32c3b86f77472a31742f0",
+        "6662e9aca7e0b43baa3d5f74",
+        "6662e9cda7e0b43baa3d5f76",
+        "6662e9f37fa79a6d83730fa0",
+        "6662ea05f6259762c56f3189",
+        "675dc9d37ae1a8792107ca96",
+        "675dcb0545b1a2d108011b2b",
+        "6764202ae307804338014c1a",
+        "6764207f2fa5e32733055c4a",
+        "68418091b5b0c9e4c60f0e7a",
+        "684180bc51bf8645f7067bc8",
+        "684180ee9b6d80d840042e8a",
+        "684181208d035f60230f63f9",
+        "68df9908972cf1e1ec07256a",
+        "68df991142e96f583d042b8a",
+        "68df991dbeba86572e097ceb",
+        "68df9927a38a5e37d80df6c9",
+        "68df99975d4e135b130392ca",
+        "68df99a614ca2428b2017cd8",
+        "68df99b2f716906506098308",
+        "68df99c05d4e135b130392cc",
+        "68f0f60a121d878a2303eedb",
+        "68f0f63c645c14a02104142a",
+        "68f0f64f183146ea530330aa",
+        "68f0f662859ebec8d501b76a",
+        "68f153aa7da590b6df0515da",
+        "68f15cf222c8979ee308f495",
+        "68f15dbab2b53abd200b9378",
+        "68f15e26f1aa7e100a0ca208",
+        "68f15e53103c5d9d4f022c78",
+        "68fb41120760c7891606613c",
+        "68fb412b0760c7891606613e",
+        "68fb4143a854bc7ae80fad3e",
+        "68fb4157b280c103230e3b3c",
+        "6a3548e72a963bcdd8098649",
+        "6a3549435288a3fe6e085224",
+        "6a354a077e4ccdbe95005266",
+        "6a354a30652075cf460944c6",
+        "6a354a6240e6797a930312e5",
+        "6a354a6f8d465a55c70065c8",
+        "6a354a7e6632508bd10476d8",
+        "6a354a9a9cd7a91b45027a89",
+        "6a354aa56632508bd10476dc",
+        "6a354abe73339990030ca469",
+        "6aa2d537cfc9b36b300da067",
+        "6aa2d55e0b4e81daf20cd212",
+        "6aa2d585cfc9b36b300da06a",
+        "6aa2d5af0b4e81daf20cd215",
+        "6aa2d5d3667ebebca605d8f6",
+        "6aa2d5ee11d6c6361804dd57",
+        "6ab2d6031c7d617b290dd2b0",
+        "6ab2d68819b981e6870f35d3",
+        "6ab60a252bc101093f05029f",
+        "6ab60a4d5c0779ba1e0aabad",
+        "6ab60a57615ae75bdd0e39ce",
+        "6ab60a62d60e0dec3e04ff2c"
+       ],
+       "maps": [],
+       "parent": "wiki:the-ticket:hand-over-100-pmc-dogtags-to-lightkeeper"
+      },
+      {
+       "id": "wiki:the-ticket:stash-the-first-amulet-in-lightkeepers-stash-roo",
+       "text": "Stash the first amulet in Lightkeeper's stash room on Lighthouse",
+       "type": "plantQuestItem",
+       "questItem": "6908edf0a99bfa6b670f825f",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ]
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-amulet-from-the-marked-room-on-custom",
+       "text": "Obtain the amulet from the marked room on Customs",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "6908edf0a99bfa6b670f825f",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ],
+       "parent": "wiki:the-ticket:stash-the-first-amulet-in-lightkeepers-stash-roo"
+      },
+      {
+       "id": "wiki:the-ticket:stash-the-second-amulet-in-lightkeepers-stash-ro",
+       "text": "Stash the second amulet in Lightkeeper's stash room on Lighthouse",
+       "type": "plantQuestItem",
+       "questItem": "6908ef18d3e8386fcc04ac77",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ]
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-amulet-from-the-first-marked-room-on-",
+       "text": "Obtain the amulet from the first marked room on Streets of Tarkov",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "6908ef18d3e8386fcc04ac77",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "parent": "wiki:the-ticket:stash-the-second-amulet-in-lightkeepers-stash-ro"
+      },
+      {
+       "id": "wiki:the-ticket:stash-the-third-amulet-in-lightkeepers-stash-roo",
+       "text": "Stash the third amulet in Lightkeeper's stash room on Lighthouse",
+       "type": "plantQuestItem",
+       "questItem": "6908ef2267e0b25ac409e8a9",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ]
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-amulet-from-the-second-marked-room-on",
+       "text": "Obtain the amulet from the second marked room on Streets of Tarkov",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "6908ef2267e0b25ac409e8a9",
+       "maps": [
+        "5714dc692459777137212e12"
+       ],
+       "parent": "wiki:the-ticket:stash-the-third-amulet-in-lightkeepers-stash-roo"
+      },
+      {
+       "id": "wiki:the-ticket:stash-the-fourth-amulet-in-lightkeepers-stash-ro",
+       "text": "Stash the fourth amulet in Lightkeeper's stash room on Lighthouse",
+       "type": "plantQuestItem",
+       "questItem": "6908ef28e594d0dd30029936",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ]
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-amulet-from-the-first-marked-room-on--2",
+       "text": "Obtain the amulet from the first marked room on Reserve",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "6908ef28e594d0dd30029936",
+       "maps": [
+        "5704e5fad2720bc05b8b4567"
+       ],
+       "parent": "wiki:the-ticket:stash-the-fourth-amulet-in-lightkeepers-stash-ro"
+      },
+      {
+       "id": "wiki:the-ticket:stash-the-fifth-amulet-in-lightkeepers-stash-roo",
+       "text": "Stash the fifth amulet in Lightkeeper's stash room on Lighthouse",
+       "type": "plantQuestItem",
+       "questItem": "6908ef2f7dbe02178d0c110b",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ]
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-amulet-from-the-second-marked-room-on-2",
+       "text": "Obtain the amulet from the second marked room on Reserve",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "6908ef2f7dbe02178d0c110b",
+       "maps": [
+        "5704e5fad2720bc05b8b4567"
+       ],
+       "parent": "wiki:the-ticket:stash-the-fifth-amulet-in-lightkeepers-stash-roo"
+      },
+      {
+       "id": "wiki:the-ticket:stash-the-sixth-amulet-in-lightkeepers-stash-roo",
+       "text": "Stash the sixth amulet in Lightkeeper's stash room on Lighthouse",
+       "type": "plantQuestItem",
+       "questItem": "6908ef62000c157bfb0a3b85",
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ]
+      },
+      {
+       "id": "wiki:the-ticket:obtain-the-amulet-from-the-third-marked-room-on-",
+       "text": "Obtain the amulet from the third marked room on Reserve",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "6908ef62000c157bfb0a3b85",
+       "maps": [
+        "5704e5fad2720bc05b8b4567"
+       ],
+       "parent": "wiki:the-ticket:stash-the-sixth-amulet-in-lightkeepers-stash-roo"
+      },
+      {
+       "id": "wiki:the-ticket:report-to-lightkeeper",
+       "text": "Report to Lightkeeper",
+       "type": "dialogue",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "title": "If you accept Mr. Kerman's offer and refuse to find evidence on TerraGroup",
+     "endings": [
+      "fallen"
+     ],
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:the-ticket:talk-to-mr-kerman",
+       "text": "Talk to Mr. Kerman",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:ask-the-traders-how-to-leave-tarkov-2",
+       "text": "Ask the traders how to leave Tarkov",
+       "type": "dialogue",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "title": "If you accept Mr. Kerman's offer and refuse to find evidence on TerraGroup",
+     "endings": [
+      "fallen"
+     ],
+     "condition": "If you kept the Armored case from Prapor in Falling Skies",
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:the-ticket:complete-prapors-tasks",
+       "text": "Complete Prapor's tasks",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:hand-over-any-military-or-advanced-electronics-t",
+       "text": "Hand over any military or advanced electronics to Prapor",
+       "type": "giveItem",
+       "maps": [],
+       "parent": "wiki:the-ticket:complete-prapors-tasks"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-any-50-military-or-advanced-electronics",
+       "text": "Obtain any 50 military or advanced electronics",
+       "type": "findItem",
+       "optional": true,
+       "count": 50,
+       "maps": [],
+       "parent": "wiki:the-ticket:hand-over-any-military-or-advanced-electronics-t"
+      },
+      {
+       "id": "wiki:the-ticket:hand-over-secure-container-theta-epsilon-or-kapp",
+       "text": "Hand over Secure container Theta, Epsilon or Kappa to Prapor",
+       "type": "giveItem",
+       "items": [
+        "664a55d84a90fc2c8a6305c9"
+       ],
+       "maps": [],
+       "parent": "wiki:the-ticket:complete-prapors-tasks"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-secure-container-kappa",
+       "text": "Obtain Secure container Kappa",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "5c093ca986f7740a1867ab12"
+       ],
+       "maps": [],
+       "parent": "wiki:the-ticket:hand-over-secure-container-theta-epsilon-or-kapp"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-secure-container-epsilon",
+       "text": "Obtain Secure container Epsilon",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "59db794186f77448bc595262"
+       ],
+       "maps": [],
+       "parent": "wiki:the-ticket:hand-over-secure-container-theta-epsilon-or-kapp"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-secure-container-theta",
+       "text": "Obtain Secure container Theta",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "664a55d84a90fc2c8a6305c9"
+       ],
+       "maps": [],
+       "parent": "wiki:the-ticket:hand-over-secure-container-theta-epsilon-or-kapp"
+      },
+      {
+       "id": "wiki:the-ticket:hand-over-40-weapon-and-armor-repair-kits-to-pra",
+       "text": "Hand over 40 weapon and armor repair kits to Prapor",
+       "type": "giveItem",
+       "count": 40,
+       "maps": [],
+       "parent": "wiki:the-ticket:complete-prapors-tasks"
+      },
+      {
+       "id": "wiki:the-ticket:obtain-40-weapon-and-armor-repair-kits-with-full",
+       "text": "Obtain 40 weapon and armor repair kits with full durability",
+       "type": "findItem",
+       "optional": true,
+       "count": 40,
+       "maps": [],
+       "parent": "wiki:the-ticket:hand-over-40-weapon-and-armor-repair-kits-to-pra"
+      }
+     ]
+    },
+    {
+     "title": "If you accept Mr. Kerman's offer and refuse to find evidence on TerraGroup",
+     "endings": [
+      "fallen"
+     ],
+     "condition": "After the completion of Prapor's tasks OR if you gave the Armored case to Prapor in Falling Skies",
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:the-ticket:hand-over-case-with-dangerous-cargo-to-prapor",
+       "text": "Hand over Case with dangerous cargo to Prapor",
+       "type": "giveQuestItem",
+       "questItem": "67c049bf6df6ad43b3005fb6",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:locate-and-obtain-the-case-with-dangerous-cargo",
+       "text": "Locate and obtain the Case with dangerous cargo",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "67c049bf6df6ad43b3005fb6",
+       "maps": [],
+       "parent": "wiki:the-ticket:hand-over-case-with-dangerous-cargo-to-prapor"
+      },
+      {
+       "id": "wiki:the-ticket:report-to-prapor-2",
+       "text": "Report to Prapor",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:hand-over-1-000-000-dollars-to-prapor",
+       "text": "Hand over 1,000,000 Dollars to Prapor",
+       "type": "giveItem",
+       "count": 1000000,
+       "items": [
+        "5696686a4bdc2da3298b456a"
+       ],
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:collect-the-required-amount-in-usd-1-000-000",
+       "text": "Collect the required amount in USD: 1,000,000",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "wiki:the-ticket:hand-over-1-000-000-dollars-to-prapor"
+      },
+      {
+       "id": "wiki:the-ticket:wait-for-the-info-from-prapor",
+       "text": "Wait for the info from Prapor",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:collect-the-updated-hash-codes-from-prapor",
+       "text": "Collect the updated hash codes from Prapor",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "wiki:the-ticket:obtain-solar-power-level-1-3",
+       "text": "Obtain Solar Power level 1",
+       "type": "findItem",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "title": "Identical for all endings",
+     "steps": [
+      {
+       "id": "wiki:the-ticket:arrive-at-the-entrance-pathway-to-the-port-termi",
+       "text": "Arrive at the entrance pathway to the port Terminal",
+       "type": "visit",
+       "maps": [
+        "65cc8f81a9aac3e77d0cfd3e"
+       ]
+      },
+      {
+       "id": "68f18b76d82c053a7f76e1cc",
+       "text": "Bring the Reprogrammed RFID keycard with Mr. Kerman's hash codes",
+       "type": "visit",
+       "optional": true,
+       "requiredKeys": [
+        [
+         "67c033fd0610e91bea056998"
+        ]
+       ],
+       "maps": [],
+       "parent": "wiki:the-ticket:arrive-at-the-entrance-pathway-to-the-port-termi"
+      },
+      {
+       "id": "wiki:the-ticket:bring-the-rfid-keycard-with-unknown-name",
+       "text": "Bring the RFID keycard with unknown name",
+       "type": "visit",
+       "optional": true,
+       "requiredKeys": [
+        [
+         "67c04dac9320f644db06f45c"
+        ]
+       ],
+       "maps": [],
+       "parent": "wiki:the-ticket:arrive-at-the-entrance-pathway-to-the-port-termi"
+      },
+      {
+       "id": "wiki:the-ticket:bring-the-prapors-letter-for-the-port-checkpoint",
+       "text": "Bring the Prapor's letter for the port checkpoint",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "wiki:the-ticket:arrive-at-the-entrance-pathway-to-the-port-termi"
+      },
+      {
+       "id": "wiki:the-ticket:bring-the-reprogrammed-rfid-keycard-with-prapors",
+       "text": "Bring the Reprogrammed RFID keycard with Prapor's hash codes",
+       "type": "visit",
+       "optional": true,
+       "requiredKeys": [
+        [
+         "67c04a6f9152fbdfa306cc66"
+        ]
+       ],
+       "maps": [],
+       "parent": "wiki:the-ticket:arrive-at-the-entrance-pathway-to-the-port-termi"
+      },
+      {
+       "id": "wiki:the-ticket:swipe-the-keycard-at-the-intercom-reader",
+       "text": "Swipe the keycard at the intercom reader",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "67bdf90c8da8324b09e0c223",
+       "text": "Access the port Terminal",
+       "type": "visit",
+       "maps": [
+        "65cc8f81a9aac3e77d0cfd3e"
+       ]
+      },
+      {
+       "id": "68f54deb15aa37c3fa481760",
+       "text": "Bring the Secure container Alpha-1 with TerraGroup evidence",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "67bdf90c8da8324b09e0c223"
+      },
+      {
+       "id": "68f7eadf2379685b4546303d",
+       "text": "Pass the security check",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f7eb1280b4d1114f1acb5e",
+       "text": "Escape from Tarkov",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "68f7eb6f5e145413afa3ab19",
+       "text": "Locate the armory with the confiscated equipment",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "6907a63ebec93c14a8a51212",
+       "text": "Retrieve the Secure container Alpha-1",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "65cc8f81a9aac3e77d0cfd3e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "65cc8f81a9aac3e77d0cfd3e",
+         "positions": [
+          {
+           "x": 188.28198,
+           "y": -59.4224,
+           "z": -246.68597
+          }
+         ]
+        }
+       ],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "68f7ec206cb96fcd5e730c2a",
+       "text": "Obtain the keycard to unlock the service passage",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "6866ad3853330f9b83064cf9"
+       ],
+       "maps": [],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "68f7ebabf77d9bba8fd60fae",
+       "text": "Locate the exit leading to the Terminal loading zone",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "65cc8f81a9aac3e77d0cfd3e"
+       ],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "68f7ebcab907501e487e44eb",
+       "text": "Unlock the service passage inside the seaport building",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "68f7ed640efeca1d4e693371",
+       "text": "Access the Terminal loading zone",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "65cc8f81a9aac3e77d0cfd3e"
+       ],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "68f7edbd3a999dffc6a47b09",
+       "text": "Locate the way into the fuel depot",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "68f8babc010865c5d0e0ae19",
+       "text": "Figure out how to restore power to the pumping station",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "65cc8f81a9aac3e77d0cfd3e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "65cc8f81a9aac3e77d0cfd3e",
+         "positions": [
+          {
+           "x": 177.857,
+           "y": -59.523,
+           "z": 256.515
+          }
+         ]
+        }
+       ],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "68f8bac80d780029e9a1e4bb",
+       "text": "Obtain the diagram of the electrical panels",
+       "type": "findQuestItem",
+       "optional": true,
+       "questItem": "68ea998f01b9ce77ac07081c",
+       "maps": [
+        "65cc8f81a9aac3e77d0cfd3e"
+       ],
+       "possibleLocations": [
+        {
+         "map": "65cc8f81a9aac3e77d0cfd3e",
+         "positions": [
+          {
+           "x": 177.84808,
+           "y": -59.524,
+           "z": 256.54114
+          }
+         ]
+        }
+       ],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "68f7ef09497ab3db747c4832",
+       "text": "Drain the water in the pumping station",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "68f7ef835b65e040bc7a1317",
+       "text": "Obtain the key to the gate blocking the road to the pier",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "6866adbe09b973bf45094339"
+       ],
+       "maps": [],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "68f7ef9e854da39746cb452b",
+       "text": "Locate the exit leading to the pier",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      },
+      {
+       "id": "6907abc1f29bc685319134b3",
+       "text": "Reach the evacuation area at the pier",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "68f7eb1280b4d1114f1acb5e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "boreas",
+   "name": "Boreas",
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Boreas",
+   "start": [
+    "Obtain a Paradigm Shipping poster or check the distress signal via the radio system at the Intelligence Center level 3 in the Hideout."
+   ],
+   "after": [],
+   "groups": [
+    {
+     "steps": [
+      {
+       "id": "69a05f6893647652e0182471",
+       "text": "Find out from traders more about the connection between TerraGroup and Paradigm Shipping/Ask Mechanic where the distress signal came from",
+       "type": "findItem",
+       "maps": []
+      },
+      {
+       "id": "69e7706fa8d4414fc6625f92",
+       "text": "Locate the equipment under the cellular tower on Woods",
+       "type": "visit",
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ]
+      },
+      {
+       "id": "69e7713495d0cd5e8bea7be6",
+       "text": "Repair the equipment under the cellular tower on Woods",
+       "type": "plantItem",
+       "items": [
+        "590c2e1186f77425357b6124"
+       ],
+       "maps": [
+        "5704e3c2d2720bac5b8b4567"
+       ]
+      },
+      {
+       "id": "69a9bc08babf5c053607fefc",
+       "text": "Report back to Mechanic",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69aaf8f00bd9f1f0803617c6",
+       "text": "Locate and obtain the Paradigm Shipping documentation",
+       "type": "findItem",
+       "items": [
+        "69bb4499957ebbdeb600393f"
+       ],
+       "maps": [
+        "5704e4dad2720bb55b8b4567"
+       ],
+       "possibleLocations": [
+        {
+         "map": "5704e4dad2720bb55b8b4567",
+         "positions": [
+          {
+           "x": 35.6381,
+           "y": 12.847803,
+           "z": -846.05145
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "69aaf0bd45c4183bf79bcb31",
+       "text": "Tell Mechanic about \"Boreas\"",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69aafc47f9577876ac3cf7e2",
+       "text": "Arrange a transport to the icebreaker",
+       "type": "visit",
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ]
+      }
+     ]
+    },
+    {
+     "condition": "If you gave the Armored case to Prapor in Falling Skies",
+     "branch": true,
+     "steps": [
+      {
+       "id": "69b2b143b6449f7050b302ed",
+       "text": "Hand over the AMG-10 fluid to Prapor",
+       "type": "giveItem",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "condition": "If you kept the Armored case from Prapor in Falling Skies",
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:boreas:hand-over-3-found-in-raid-military-power-filters",
+       "text": "Hand over 3 found in raid Military power filters to Prapor",
+       "type": "giveItem",
+       "count": 3,
+       "items": [
+        "5d0378d486f77420421a5ff4"
+       ],
+       "foundInRaid": true,
+       "maps": []
+      },
+      {
+       "id": "wiki:boreas:hand-over-the-amg-10-fluid-to-prapor",
+       "text": "Hand over the AMG-10 fluid to Prapor",
+       "type": "giveItem",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "condition": "If you have not completed Falling Skies",
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:boreas:eliminate-any-30-targets-on-reserve",
+       "text": "Eliminate any 30 targets on Reserve",
+       "type": "shoot",
+       "count": 30,
+       "maps": [
+        "5704e5fad2720bc05b8b4567"
+       ]
+      },
+      {
+       "id": "wiki:boreas:launch-a-yellow-signal-flare-at-the-woods-transi",
+       "text": "Launch a yellow signal flare at the Woods transit on Reserve",
+       "type": "useItem",
+       "maps": [
+        "5704e5fad2720bc05b8b4567"
+       ]
+      },
+      {
+       "id": "wiki:boreas:hand-over-the-amg-10-fluid-to-prapor-2",
+       "text": "Hand over the AMG-10 fluid to Prapor",
+       "type": "giveItem",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "steps": [
+      {
+       "id": "69b04db832f7814b4b7df1f3",
+       "text": "Find an alternative transport to the icebreaker",
+       "type": "findItem",
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ]
+      },
+      {
+       "id": "69c25db20ae364365b933df5",
+       "text": "Talk to the BTR Driver",
+       "type": "dialogue",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "condition": "If you have completed The Price of Independence",
+     "branch": true,
+     "steps": [
+      {
+       "id": "69b41af35e0e9ae61396da9d",
+       "text": "Return to the Hideout",
+       "type": "extract",
+       "maps": []
+      },
+      {
+       "id": "69b418d182d12863d121cdc3",
+       "text": "Return to the BTR Driver",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69b41c86118b43d3e0f5adb2",
+       "text": "Tell Mechanic that you found transport to the icebreaker",
+       "type": "dialogue",
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ]
+      }
+     ]
+    },
+    {
+     "condition": "If you have completed Choose Your Friends Wisely",
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:boreas:hand-over-200-7-62x54mm-r-bt-gzh",
+       "text": "Hand over 200 7.62x54mm R BT gzh",
+       "type": "giveItem",
+       "count": 200,
+       "items": [
+        "5e023d34e8a400319a28ed44"
+       ],
+       "maps": []
+      },
+      {
+       "id": "wiki:boreas:locate-and-obtain-skiers-reports-on-customs",
+       "text": "Locate and obtain Skier's reports on Customs",
+       "type": "findItem",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ]
+      },
+      {
+       "id": "wiki:boreas:burn-skiers-reports-on-customs",
+       "text": "Burn Skier's reports on Customs",
+       "type": "visit",
+       "maps": [
+        "56f40101d2720b2a4d8b45d6"
+       ]
+      },
+      {
+       "id": "69b2d6f684c22c8abf711981",
+       "text": "Eliminate any 15 targets at the smugglers' territories",
+       "type": "shoot",
+       "count": 15,
+       "maps": []
+      },
+      {
+       "id": "69b2e0b13587211017eb7730",
+       "text": "Report back to the BTR Driver",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "wiki:boreas:tell-mechanic-that-you-found-transport-to-the-ic",
+       "text": "Tell Mechanic that you found transport to the icebreaker",
+       "type": "dialogue",
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ]
+      }
+     ]
+    },
+    {
+     "condition": "If you have not completed either The Price of Independence or Choose Your Friends Wisely",
+     "branch": true,
+     "steps": [
+      {
+       "id": "wiki:boreas:eliminate-any-10-targets-at-the-smugglers-territ",
+       "text": "Eliminate any 10 targets at the smugglers' territories",
+       "type": "shoot",
+       "count": 10,
+       "maps": []
+      },
+      {
+       "id": "wiki:boreas:report-back-to-the-btr-driver",
+       "text": "Report back to the BTR Driver",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "wiki:boreas:tell-mechanic-that-you-found-transport-to-the-ic-2",
+       "text": "Tell Mechanic that you found transport to the icebreaker",
+       "type": "dialogue",
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ]
+      }
+     ]
+    },
+    {
+     "steps": [
+      {
+       "id": "69ba8d651b499fbada0cd5ae",
+       "text": "Board the smuggler hovercraft on Shoreline or Lighthouse",
+       "type": "visit",
+       "maps": [
+        "5704e554d2720bac5b8b456e",
+        "5704e4dad2720bb55b8b4567"
+       ]
+      },
+      {
+       "id": "wiki:boreas:bring-a-marine-repair-kit",
+       "text": "Bring a marine repair kit",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "69ba8d651b499fbada0cd5ae"
+      },
+      {
+       "id": "69e788391986fc5462bc3975",
+       "text": "Bring a green RSP signal flare",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "69ba8d651b499fbada0cd5ae"
+      },
+      {
+       "id": "69e7871c5088efad039bac2a",
+       "text": "Bring 2,400 Euros to pay for the evacuation from the icebreaker",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ],
+       "parent": "69ba8d651b499fbada0cd5ae"
+      },
+      {
+       "id": "69ba8dcbd7922704ff3ed3e2",
+       "text": "Arrive at the Icebreaker",
+       "type": "visit",
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ]
+      },
+      {
+       "id": "69d4f17c837544d785bbd4ac",
+       "text": "Check if any crew members survived on the ship",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69ba8dfa4d29dbfc39cac747",
+       "text": "Access the engine room",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "69bb3e54d6c67f6265004ab9"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "69ba8edc64dd474d456ab839",
+       "text": "Locate and obtain the engine room keycard",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "69bb3e54d6c67f6265004ab9"
+       ],
+       "maps": [],
+       "parent": "69ba8dfa4d29dbfc39cac747"
+      },
+      {
+       "id": "69bab4f68c85b53b8e473911",
+       "text": "Reach the engine room",
+       "type": "visit",
+       "optional": true,
+       "requiredKeys": [
+        [
+         "69bb3e54d6c67f6265004ab9"
+        ]
+       ],
+       "maps": [],
+       "parent": "69ba8dfa4d29dbfc39cac747"
+      },
+      {
+       "id": "69ba8ef59b8dfa643e494308",
+       "text": "Find a way into the icebreaker superstructure",
+       "type": "findItem",
+       "items": [
+        "6819f8df28294ec0730db6b4",
+        "69a0174087a75d2cbd0842e8"
+       ],
+       "maps": []
+      },
+      {
+       "id": "69ba958a2b1917db221bce57",
+       "text": "Ask Mechanic about explosives",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69baa3e897561a821460fa47",
+       "text": "Ask Prapor about explosives",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69baae00923698875e7b2941",
+       "text": "Arrive at the Icebreaker",
+       "type": "visit",
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ]
+      },
+      {
+       "id": "69bab557f31c7fb31a72591e",
+       "text": "Reach the damaged door on the roof of the engine room",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69bab5811e7544b19ccd5e90",
+       "text": "Break the chain on the door on the roof of the engine room using the SZ-1 charge",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69bab59e8e59c8f34c271c22",
+       "text": "Enter the icebreaker superstructure from the roof of the engine room",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69bab5cf10bf4e3de250480e",
+       "text": "Inspect the crew living quarters in the icebreaker superstructure",
+       "type": "visit",
+       "optional": true,
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ],
+       "possibleLocations": [
+        {
+         "map": "69af492a4819ea4ba10a69c5",
+         "positions": [
+          {
+           "x": -10.963701,
+           "y": 27.3713,
+           "z": 29.156105
+          }
+         ]
+        }
+       ],
+       "parent": "69bab59e8e59c8f34c271c22"
+      },
+      {
+       "id": "69bab5d9a808cc922348458b",
+       "text": "Find a way to the upper decks of the icebreaker superstructure",
+       "type": "findItem",
+       "maps": []
+      },
+      {
+       "id": "69c6abd4808c26f357532e2a",
+       "text": "Ask the surviving scientist how to open the code-locked door on level 6",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69babaf27ce5c2b328d6bb2e",
+       "text": "Ask Mechanic for help with finding the second part of the code for the locked door on level 6",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69bbd7d580a1ca5ec83a0da5",
+       "text": "Plant the hacking device in the server room in The Lab",
+       "type": "plantItem",
+       "items": [
+        "68e63a53371639e1e4004b6e"
+       ],
+       "maps": [
+        "5b0fc42d86f7744a585f9105"
+       ]
+      },
+      {
+       "id": "69bbd8105270cff3a16f1bd1",
+       "text": "Return to Mechanic",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69bbfae89ce356593c0e2f39",
+       "text": "Arrive at the Icebreaker",
+       "type": "visit",
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ]
+      },
+      {
+       "id": "69bbfae89ce356593c0e2f41",
+       "text": "Reach the engine room",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69bab5121a15490f84594dcb",
+       "text": "Locate and obtain the engine room keycard",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "69bb3e54d6c67f6265004ab9"
+       ],
+       "maps": [],
+       "parent": "69bbfae89ce356593c0e2f41"
+      },
+      {
+       "id": "69bbfae89ce356593c0e2f47",
+       "text": "Reach the damaged door on the roof of the engine room",
+       "type": "visit",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "condition": "After completing Stick to It",
+     "branch": true,
+     "steps": [
+      {
+       "id": "6a1051db5338d166e444483b",
+       "text": "Return to the BTR driver",
+       "type": "visit",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "condition": "After completing A Bitter Victory",
+     "branch": true,
+     "steps": [
+      {
+       "id": "6a05e06bd8462d56fffb5a31",
+       "text": "Return to the BTR driver",
+       "type": "visit",
+       "maps": []
+      }
+     ]
+    },
+    {
+     "steps": [
+      {
+       "id": "69bbfae89ce356593c0e2f45",
+       "text": "Break the chain on the door on the roof of the engine room using the SZ-1 charge",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69bbfae89ce356593c0e2f4c",
+       "text": "Reach the code-locked door",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69bbfae89ce356593c0e2f4f",
+       "text": "Use the correct access code",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69bbfd1f4a8e7c1bc4896ea2",
+       "text": "Locate compartment C-1",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "69bb3f278af9f360ee010a7a"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "69bc0278fe211e2c70fe4a6c",
+       "text": "Locate and obtain the keycard with access to compartment C-1",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "69bb3f278af9f360ee010a7a"
+       ],
+       "maps": [],
+       "parent": "69bbfd1f4a8e7c1bc4896ea2"
+      },
+      {
+       "id": "69bbfe4c4d7ec6c347262823",
+       "text": "Locate the entrance to the bridge",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "69bbfd1f4a8e7c1bc4896ea2"
+      },
+      {
+       "id": "69bbfe7abb85b612104189c4",
+       "text": "Locate an alternative path to the bridge",
+       "type": "visit",
+       "optional": true,
+       "maps": [],
+       "parent": "69bbfd1f4a8e7c1bc4896ea2"
+      },
+      {
+       "id": "6a088c7a92e688af6eff80df",
+       "text": "Reach the upper decks",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69bbfeb12980c03df915aa69",
+       "text": "Thaw the hatch on the roof of the bridge",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69bbfe997ac0792bddc9e8f8",
+       "text": "Find something to thaw the hatch on the roof of the bridge",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "67ab3d4b83869afd170fdd3f"
+       ],
+       "maps": [],
+       "parent": "69bbfeb12980c03df915aa69"
+      },
+      {
+       "id": "69c15087c6efee6666c3b4a9",
+       "text": "Rescue the icebreaker captain",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69bbfe405997a15939caf7c4",
+       "text": "Access Compartment C-1",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "69bb3f278af9f360ee010a7a"
+        ]
+       ],
+       "maps": []
+      },
+      {
+       "id": "69bc101d3367f489d59e77ca",
+       "text": "Search the shelves in compartment C-1",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "69bb3f278af9f360ee010a7a"
+        ]
+       ],
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ],
+       "possibleLocations": [
+        {
+         "map": "69af492a4819ea4ba10a69c5",
+         "positions": [
+          {
+           "x": -3.0112014,
+           "y": 35.4981,
+           "z": 31.055103
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "69bc101598f575dac79155a7",
+       "text": "Search the area near the workstation in compartment C-1",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "69bb3f278af9f360ee010a7a"
+        ]
+       ],
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ],
+       "possibleLocations": [
+        {
+         "map": "69af492a4819ea4ba10a69c5",
+         "positions": [
+          {
+           "x": -1.1245004,
+           "y": 35.0498,
+           "z": 29.427105
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "69bc102d23d5c5d97d6bdf42",
+       "text": "Search the servers in compartment C-1",
+       "type": "visit",
+       "requiredKeys": [
+        [
+         "69bb3f278af9f360ee010a7a"
+        ]
+       ],
+       "maps": [
+        "69af492a4819ea4ba10a69c5"
+       ],
+       "possibleLocations": [
+        {
+         "map": "69af492a4819ea4ba10a69c5",
+         "positions": [
+          {
+           "x": -4.012201,
+           "y": 34.8468,
+           "z": 30.685802
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "69bc0b6069651f9af0993d2c",
+       "text": "Ask Mechanic for help decoding the hard drives from the icebreaker",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69bc1373ceb4678a2e393625",
+       "text": "Hand over 3 found in raid Ultralink satellite modules to Mechanic",
+       "type": "giveItem",
+       "count": 3,
+       "items": [
+        "69bb41c03b5fb75517065960"
+       ],
+       "foundInRaid": true,
+       "maps": []
+      },
+      {
+       "id": "wiki:boreas:locate-and-obtain-ultralink-satellite-modules-on",
+       "text": "Locate and obtain Ultralink satellite modules on the icebreaker",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "69bb41c03b5fb75517065960"
+       ],
+       "maps": [],
+       "parent": "69bc1373ceb4678a2e393625"
+      },
+      {
+       "id": "wiki:boreas:hand-over-4-found-in-raid-server-ram-modules-to-",
+       "text": "Hand over 4 found in raid server RAM modules to Mechanic",
+       "type": "giveItem",
+       "count": 4,
+       "items": [
+        "69bb424e99f3fda8f107247d"
+       ],
+       "foundInRaid": true,
+       "maps": []
+      },
+      {
+       "id": "wiki:boreas:locate-and-obtain-the-server-ram-modules-on-the-",
+       "text": "Locate and obtain the server RAM modules on the icebreaker",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "69bb424e99f3fda8f107247d"
+       ],
+       "maps": [],
+       "parent": "wiki:boreas:hand-over-4-found-in-raid-server-ram-modules-to-"
+      },
+      {
+       "id": "wiki:boreas:hand-over-2-found-in-raid-cryptographic-processo",
+       "text": "Hand over 2 found in raid cryptographic processors to Mechanic",
+       "type": "giveItem",
+       "count": 2,
+       "items": [
+        "69bb4203f94327bc0f0230cd"
+       ],
+       "foundInRaid": true,
+       "maps": []
+      },
+      {
+       "id": "wiki:boreas:locate-and-obtain-the-cryptographic-processors-o",
+       "text": "Locate and obtain the cryptographic processors on the icebreaker",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "69bb4203f94327bc0f0230cd"
+       ],
+       "maps": [],
+       "parent": "wiki:boreas:hand-over-2-found-in-raid-cryptographic-processo"
+      },
+      {
+       "id": "wiki:boreas:analyse-the-data-from-the-icebreaker",
+       "text": "Analyse the data from the icebreaker",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69ca6719ce155703cfb50cd7",
+       "text": "Inform the scientist about the captain's death",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "69c15629f0bcb66897521c5f",
+       "text": "Ask the BTR driver if he can help evacuate the scientist from the icebreaker",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "6a1076bf019c012984cd2f14",
+       "text": "Assist the smugglers with their conflict against the Rogues",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "6a10769d3795c09172e840a2",
+       "text": "Return to the BTR driver",
+       "type": "visit",
+       "maps": []
+      },
+      {
+       "id": "69c15642d2d74180f90e78bb",
+       "text": "Eliminate 20 targets on the icebreaker",
+       "type": "shoot",
+       "count": 20,
+       "maps": []
+      },
+      {
+       "id": "69c159ad1ba493f9f60a66fb",
+       "text": "Hand over 5 respirators to the BTR driver",
+       "type": "giveItem",
+       "count": 5,
+       "maps": []
+      },
+      {
+       "id": "69c15a0fb61d78c89b5fe307",
+       "text": "Obtain 5 respirators for the BTR driver",
+       "type": "findItem",
+       "optional": true,
+       "count": 5,
+       "maps": [],
+       "parent": "69c159ad1ba493f9f60a66fb"
+      },
+      {
+       "id": "69c158cd9e33113cb865839b",
+       "text": "Hand over 2 class 5 or higher ballistic plates to the BTR driver",
+       "type": "giveItem",
+       "count": 2,
+       "maps": []
+      },
+      {
+       "id": "69c159ef9fa4c0e8f7d74a8e",
+       "text": "Obtain class 5+ ballistic plates for the BTR driver",
+       "type": "findItem",
+       "optional": true,
+       "maps": [],
+       "parent": "69c158cd9e33113cb865839b"
+      },
+      {
+       "id": "69c1586cffdda1085a41cded",
+       "text": "Hand over the Kirasa-N body armor to the BTR driver",
+       "type": "giveItem",
+       "items": [
+        "5b44d22286f774172b0c9de8"
+       ],
+       "maps": []
+      },
+      {
+       "id": "69c159db45b0d4bd6f227777",
+       "text": "Obtain the Kirasa-N body armor for the BTR driver",
+       "type": "findItem",
+       "optional": true,
+       "items": [
+        "5b44d22286f774172b0c9de8"
+       ],
+       "maps": [],
+       "parent": "69c1586cffdda1085a41cded"
+      },
+      {
+       "id": "wiki:boreas:inform-the-scientist-that-everything-is-ready-fo",
+       "text": "Inform the scientist that everything is ready for his evacuation",
+       "type": "dialogue",
+       "maps": []
+      },
+      {
+       "id": "wiki:boreas:ask-the-btr-driver-how-the-scientists-rescue-wen",
+       "text": "Ask the BTR driver how the scientist's rescue went",
+       "type": "dialogue",
+       "maps": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "access": {
+  "terminal": {
+   "transitOnly": true
+  },
+  "the-labyrinth": {
+   "transitOnly": true
+  },
+  "icebreaker": {
+   "quest": "Stick to It",
+   "transitChapter": "boreas"
+  },
+  "end-of-the-line": {
+   "quest": "The Guiding Hand - Invitation",
+   "transitQuest": "The Guiding Hand - In Beast's Skin"
+  }
+ },
+ "quests": {
+  "A Wedge Between Us": {
+   "chapter": "boreas",
+   "step": "69bc0b6069651f9af0993d2c",
+   "text": "Hand over the hard drives from compartment C-1 on Icebreaker to Mechanic"
+  },
+  "Fresh Stock": {
+   "chapter": "boreas",
+   "step": "69bc0b6069651f9af0993d2c",
+   "text": "Hand over the hard drives from compartment C-1 on Icebreaker to Mechanic"
+  },
+  "Oil Change": {
+   "chapter": "boreas",
+   "step": "69bc0b6069651f9af0993d2c",
+   "text": "Hand over the hard drives from compartment C-1 on Icebreaker to Mechanic"
+  },
+  "Pay the Fare!": {
+   "chapter": "boreas",
+   "step": "69b41c86118b43d3e0f5adb2",
+   "text": "Tell Mechanic that you found transport to the icebreaker"
+  },
+  "To the Light - Trust but Verify": {
+   "chapter": "tour",
+   "text": "Ask Mechanic about the possibility of working with Lightkeeper after learning about the Terminal situation"
+  },
+  "War Never Changes": {
+   "chapter": "boreas",
+   "step": "69bc0b6069651f9af0993d2c",
+   "text": "Hand over the hard drives from compartment C-1 on Icebreaker to Mechanic"
+  }
+ }
+}

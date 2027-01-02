@@ -2,7 +2,7 @@
 
 ## 1. But
 
-Site web en français et en anglais qui répertorie les quêtes d'Escape from Tarkov **en PvE uniquement** et les montre sous plusieurs angles : par marchand, par carte, par dépendances, par objets à réunir.
+Site web en français et en anglais qui répertorie les quêtes d'Escape from Tarkov **en PvE uniquement** et les montre sous plusieurs angles : par marchand, par carte, par dépendances, par objets à réunir. Les chapitres de l'histoire et les cartes qu'ils débloquent sont suivis à part.
 
 Hors périmètre v1 : PvP, comptes utilisateurs, prix du marché.
 
@@ -34,7 +34,7 @@ La génération échoue, sans toucher aux fichiers existants, si : une requête 
   - Dès que la source contient une quête ajoutée, sa version l'emporte. L'identifiant du site ne change pas, la progression est donc gardée.
   - Textes des quêtes ajoutées et des objectifs corrigés : en anglais.
 - 502 quêtes dans la source, 469 en jeu, 11 marchands, aucun prérequis cassé, aucun cycle.
-- **168 quêtes dépendent d'une variable interne du jeu** que la source n'explique pas. Chacune des 27 variables compte les quêtes terminées à un niveau d'un marchand (LL). Le wiki donne ces deux nombres par quête : 167 des 168 valeurs concordent, la dernière page n'est pas remplie mais partage une variable identifiée. `npm run loyalty` écrit la correspondance dans `scripts/loyalty.json`. Une variable non identifiée reste signalée comme condition inconnue.
+- **168 quêtes dépendent d'une variable interne du jeu** que la source n'explique pas. Chacune des 27 variables compte les quêtes terminées à un niveau d'un marchand (LL). Depuis le 02/01/2027, la source donne aussi la liste exacte des quêtes comptées (`questPool`) : elle est utilisée quand elle existe. Le wiki donne ces deux nombres par quête : 167 des 168 valeurs concordent, la dernière page n'est pas remplie mais partage une variable identifiée. `npm run loyalty` écrit la correspondance dans `scripts/loyalty.json`. Une variable non identifiée reste signalée comme condition inconnue.
 - 38 quêtes n'ont leur niveau de marchand que sur le wiki. Sans elles, les nombres de quêtes requis seraient impossibles à atteindre.
 - 99 autres quêtes ont un niveau de marchand directement dans la source.
 - 243 quêtes n'ont aucun lien de prérequis : l'arbre les affiche sous les chaînes, par niveau de marchand.
@@ -44,13 +44,14 @@ La génération échoue, sans toucher aux fichiers existants, si : une requête 
 
 ### Mise à jour automatique
 
-Chaque nuit à 03:17 UTC : niveaux et quêtes retirées d'après le wiki, corrections, extractions, fonds de carte, données, tests, puis commit et publication si les quêtes ont changé. Si le wiki est indisponible, les niveaux et corrections déjà connus sont gardés. Si l'API ou un test échoue, rien n'est publié et GitHub prévient par e-mail. La date affichée sur le site est celle du dernier changement.
+Chaque nuit à 03:17 UTC : niveaux et quêtes retirées d'après le wiki, corrections, histoire, extractions, fonds de carte, données, tests, puis commit et publication si les quêtes ont changé. Si le wiki est indisponible, les niveaux, corrections et chapitres déjà connus sont gardés. Si l'API ou un test échoue, rien n'est publié et GitHub prévient par e-mail. La date affichée sur le site est celle du dernier changement.
 
 ## 3. Vues
 
 | Route | Contenu |
 |---|---|
 | `/` | Liste des quêtes, groupée par marchand, par carte ou par niveau |
+| `/histoire/:chapitre` | Chapitres de l'histoire : étapes à cocher, branches et fins, cartes débloquées |
 | `/arbre` | Graphe des prérequis d'un marchand, de tous, ou de la chaîne d'une seule quête |
 | `/cartes/:carte` | Carte interactive, puis quêtes d'une carte, limitées aux objectifs qui s'y déroulent, avec clés et matériel à emporter |
 | `/raid/:carte` | Préparation d'un raid : quêtes proposées, équipement, objets à emporter et à rapporter |
@@ -64,13 +65,15 @@ Chaque nuit à 03:17 UTC : niveaux et quêtes retirées d'après le wiki, correc
 
 **Langue** : français ou anglais, au choix dans l'en-tête, mémorisée dans le navigateur. Au premier passage, français si le navigateur est en français, anglais sinon. Les liens et la progression sont communs aux deux langues.
 
+**Histoire** : voir la partie 10.
+
 **Profil** (barre du haut, mémorisé dans le navigateur) : niveau du joueur, niveau de chaque marchand, réputation chez Fence. Départ : niveau 1 partout, réputation 0. « Disponibles seulement » retire les quêtes verrouillées des listes, cartes et objets ; l'arbre les estompe pour garder les chaînes lisibles.
 
-Une quête est disponible si le marchand est débloqué, si le niveau du joueur, les niveaux de marchand, la réputation, le nombre de quêtes terminées et les quêtes préalables conviennent, et si aucune quête incompatible n'est terminée. Une quête en cours n'est jamais verrouillée. Jaeger et Ref se débloquent par une quête ; un niveau 2 ou plus, ou une quête déjà commencée chez eux, vaut aussi déblocage. Non pris en compte : accès à Lightkeeper et au conducteur du BTR (absent de la source), délais d'attente, dialogues, quêtes à échouer (l'échec n'est pas suivi). Un test simule une partie complète et vérifie que chaque quête devient accessible.
+Une quête est disponible si le marchand est débloqué, si le niveau du joueur, les niveaux de marchand, la réputation, le nombre de quêtes terminées et les quêtes préalables conviennent, et si aucune quête incompatible n'est terminée. Une quête en cours n'est jamais verrouillée. Jaeger et Ref se débloquent par une quête, les autres marchands par l'histoire si elle est suivie ; un niveau 2 ou plus, ou une quête déjà commencée chez eux, vaut aussi déblocage. Non pris en compte : accès à Lightkeeper et au conducteur du BTR (absent de la source), délais d'attente, dialogues, quêtes à échouer (l'échec n'est pas suivi). Un test simule une partie complète et vérifie que chaque quête devient accessible.
 
 **Progression** (dans le navigateur, `localStorage`) : chaque quête est à faire, en cours ou terminée. La faction est un réglage global.
 
-**Sauvegarde** : export et import d'un fichier JSON (progression, profil, faction, planque, stock). Une partie absente d'un ancien fichier garde sa valeur actuelle. L'import montre le contenu du fichier et demande confirmation avant de remplacer. Un fichier illisible, étranger ou d'une version plus récente est refusé sans rien modifier.
+**Sauvegarde** : export et import d'un fichier JSON (progression, profil, faction, planque, stock, histoire). Une partie absente d'un ancien fichier garde sa valeur actuelle. L'import montre le contenu du fichier et demande confirmation avant de remplacer. Un fichier illisible, étranger ou d'une version plus récente est refusé sans rien modifier.
 
 ## 4. Règles de calcul des objets
 
@@ -155,6 +158,9 @@ scripts/build-loyalty.ts  conditions de niveau de marchand et quêtes retirées,
 scripts/wiki.ts         lecture du wiki
 scripts/build-corrections.ts  compare les sources, écrit corrections.json
 scripts/corrections.ts  règles de comparaison et application (pur, testé)
+scripts/build-story.ts  lit les chapitres, écrit story.json
+scripts/story.ts        étapes, branches, déblocages (pur, testé)
+scripts/story.fr.json   textes français de l'histoire, écrits à la main
 scripts/retired.ts      écarte les quêtes retirées du jeu (pur, testé)
 scripts/build-maps.ts   fonds de carte et géométrie
 scripts/config.ts       mode de jeu, langues, variantes de carte
@@ -175,6 +181,22 @@ Points d'extension :
 - **Autre mode** : `scripts/config.ts`.
 - **Changement de l'API** : seul `scripts/transform.ts` est touché.
 
-## 10. Pistes suivantes
+## 10. Histoire
+
+- **Sources** : aucune n'a tout. `npm run story` les croise chaque nuit dans `scripts/story.json`.
+  - Le wiki donne tous les chapitres, leurs étapes dans l'ordre, les branches (« Si tu as gardé la mallette... ») et les quatre fins.
+  - TarkovTracker donne les identifiants du jeu, les positions, et ce que chaque étape débloque. tarkov.dev n'a rien sur l'histoire.
+  - Le script échoue, et le fichier précédent reste, si un chapitre disparaît, si une étape de déblocage n'est plus retrouvée ou si TarkovTracker ne répond pas.
+  - Une étape garde son identifiant même si son texte change : la progression n'est pas perdue.
+- **Français** : aucune source ne publie ces textes. Ils sont écrits à la main dans `scripts/story.fr.json` (phrase anglaise, puis française). Une nouvelle étape s'affiche en anglais en attendant, et la mise à jour la signale.
+- **Progression** : une case par étape. Les étapes facultatives ne comptent pas. Une étape détaillée est faite quand ses détails le sont. Une branche ne compte qu'une fois commencée, ou si elle mène à la fin visée. Le tutoriel est considéré comme fait.
+- **Cartes** : une carte est ouverte quand son étape est faite. « Je l'ai » coche cette étape et celles qui la précèdent forcément, avec annulation possible. Brise-glace dépend d'une quête de marchand. Le labyrinthe et Terminal ne s'atteignent que par transit. Une carte fermée porte un cadenas et dit comment l'ouvrir ou par quel transit y aller; ses quêtes restent disponibles, avec la mention « Carte fermée ».
+- **Rien n'est verrouillé** tant que le chapitre concerné n'est pas suivi : un joueur qui n'utilise pas cet écran ne voit pas ses quêtes disparaître.
+- **Marchands** : ceux que l'histoire débloque sont verrouillés jusqu'à l'étape voulue, sauf preuve contraire (niveau 2 ou plus, quête commencée).
+- **Quêtes liées** : six quêtes de marchand attendent une étape de l'histoire. Celle qui n'a pas d'étape correspondante est signalée « à vérifier en jeu ».
+- **Autres vues** : Cartes et Raid montrent les 5 prochaines étapes des chapitres suivis. Objets compte ce que l'histoire demande de remettre, déposer ou utiliser.
+- Limites : les choix d'un chapitre ne règlent pas tout seuls les branches d'un autre. Peu d'étapes ont une position (87 sur 462 le 02/01/2027).
+
+## 11. Pistes suivantes
 
 Fabrications de la planque et troc.

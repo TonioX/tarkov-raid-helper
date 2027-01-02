@@ -1,6 +1,7 @@
 import type { FactionChoice, Progress } from './filter.ts'
 import { loyaltyOf, type QuestGraph } from './graph.ts'
-import type { Quest } from './types.ts'
+import { NO_LOCKS, type StoryLocks } from './story.ts'
+import type { GameMap, Quest } from './types.ts'
 
 export const MAX_LEVEL = 79
 
@@ -21,10 +22,12 @@ export interface Situation {
   completed: Map<string, number>
   /** Traders with a started or completed quest: necessarily unlocked. */
   met: Set<string>
+  /** What the story has not opened yet. */
+  story: StoryLocks
 }
 
 export function situation(
-  profile: Profile, progress: Progress, faction: FactionChoice, graph: QuestGraph,
+  profile: Profile, progress: Progress, faction: FactionChoice, graph: QuestGraph, story = NO_LOCKS,
 ): Situation {
   const completed = new Map<string, number>()
   const met = new Set<string>()
@@ -34,7 +37,7 @@ export function situation(
     const key = `${quest.trader}:${loyaltyOf(quest)}`
     completed.set(key, (completed.get(key) ?? 0) + 1)
   }
-  return { profile, progress, faction, graph, completed, met }
+  return { profile, progress, faction, graph, completed, met, story }
 }
 
 const holds = (have: number, op: string, want: number): boolean => {
@@ -54,7 +57,9 @@ export const hasTrader = ({ profile }: Situation, r: Quest['traderReqs'][number]
   holds(r.kind === 'level' ? profile.loyalty[r.trader] ?? 1 : profile.reputation[r.trader] ?? 0, r.op, r.value)
 
 export const hasCount = (s: Situation, c: NonNullable<Quest['questCounts']>[number]) =>
-  (s.completed.get(`${c.trader}:${c.level}`) ?? 0) >= c.count
+  (c.among
+    ? c.among.filter((slug) => s.progress[s.graph.bySlug.get(slug)?.id ?? ''] === 'done').length
+    : s.completed.get(`${c.trader}:${c.level}`) ?? 0) >= c.count
 
 export function hasQuest(s: Situation, r: Quest['requires'][number]): boolean {
   const quest = s.graph.bySlug.get(r.quest)
@@ -70,9 +75,20 @@ export function hasQuest(s: Situation, r: Quest['requires'][number]): boolean {
 
 /** A loyalty level above 1 also proves that the trader is unlocked. */
 export const hasMet = (s: Situation, trader: string): boolean => {
+  if (s.met.has(trader) || (s.profile.loyalty[trader] ?? 1) > 1) return true
   const by = s.graph.traderUnlocks.get(trader)
-  return !by || s.met.has(trader) || (s.profile.loyalty[trader] ?? 1) > 1
-    || by.some((q) => s.progress[q.id] === 'done')
+  return !s.story.traders.has(trader) && (!by || by.some((q) => s.progress[q.id] === 'done'))
+}
+
+/** The story step a quest waits for. A chapter the player does not follow here blocks nothing. */
+export const hasStory = (s: Situation, quest: Quest): boolean =>
+  !quest.story?.step || !s.story.steps.has(quest.story.step)
+
+/** Is the map in the location screen? Transits may lead there before. */
+export const isMapOpen = (s: Situation, map: GameMap): boolean => {
+  const { step, quest } = map.access ?? {}
+  if (step && s.story.steps.has(step.id)) return false
+  return !quest?.slug || s.progress[s.graph.bySlug.get(quest.slug)?.id ?? ''] === 'done'
 }
 
 /** Another completed quest made this one fail for good. */
@@ -86,6 +102,7 @@ export const isExcluded = (s: Situation, quest: Quest) =>
 export const isAvailable = (s: Situation, quest: Quest): boolean =>
   hasLevel(s, quest)
   && hasMet(s, quest.trader)
+  && hasStory(s, quest)
   && quest.traderReqs.every((r) => hasTrader(s, r))
   && (quest.questCounts ?? []).every((c) => hasCount(s, c))
   && quest.requires.every((r) => hasQuest(s, r))
